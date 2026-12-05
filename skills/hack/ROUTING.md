@@ -24,6 +24,7 @@ Read this only when the task does not already identify its technical topic. Sele
 | Cryptographic construction | Substitution/transposition text: [classical](../classical-cipher-analysis/SKILL.md); cipher modes/XOR: [symmetric](../symmetric-cipher-attacks/SKILL.md); modular public-key parameters: [RSA](../rsa-attack-techniques/SKILL.md); digest/MAC: [hash](../hash-attack-techniques/SKILL.md); bounded algebra/leaked bits: [lattice](../lattice-crypto-attacks/SKILL.md) |
 | PRNG outputs, MT19937/LCG state or next-word prediction | [Symmetric/PRNG](../symmetric-cipher-attacks/SKILL.md); inspect the observation contract before selecting a recovery method |
 | Memory dump, capture, hidden data | [Memory](../memory-forensics-volatility/SKILL.md), [PCAP](../traffic-analysis-pcap/SKILL.md), [steganography](../steganography-techniques/SKILL.md) |
+| CAN bus traffic, vehicle network, or UDS diagnostic sessions | [CAN/UDS](../can-bus-uds/SKILL.md) |
 | Filesystem copy with files encrypted by ransomware | [Ransomware file recovery](../ransomware-file-recovery/SKILL.md) for local artifact analysis, known-plaintext recovery, and file validation |
 | AI application or smart contract | [AI/ML](../ai-ml-security/SKILL.md), [LLM](../llm-prompt-injection/SKILL.md), [Solidity](../smart-contract-vulnerabilities/SKILL.md), [DeFi](../defi-attack-patterns/SKILL.md) |
 

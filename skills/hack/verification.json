@@ -723,6 +723,21 @@
       "tested_environment": [],
       "tests": [],
       "limitations": "Applies to the example changes in this revision. Documentation checks cover structure and references. The engine version, configuration, and runtime behavior have not been validated."
+    },
+    {
+      "id": "can-bus-uds-service-constants",
+      "reference": "can-bus-uds/SKILL.md",
+      "status": "source-reviewed",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Unified_Diagnostic_Services",
+        "https://uds.readthedocs.io/en/stable/pages/knowledge_base/service.html",
+        "https://uds.readthedocs.io/en/stable/pages/knowledge_base/diagnostic_message.html"
+      ],
+      "sources_reviewed_on": "2026-12-05",
+      "validated_on": null,
+      "tested_environment": [],
+      "tests": [],
+      "limitations": "SID/RSID pairs, negative-response format, and the cited NRC values follow the ISO 14229 tables in the sources on the review date; not exercised against a live ECU or lab bench. Functional-address examples (0x7DF and broadcast patterns), response-latency defaults, and OEM DID conventions are targets to confirm per engagement."
     }
   ]
 }

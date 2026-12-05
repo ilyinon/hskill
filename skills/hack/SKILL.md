@@ -28,6 +28,7 @@ Use this as the shared entry point. Read only the branch needed for the current 
 | OAuth/OIDC callback, PKCE, or account binding | [OAuth/OIDC](../oauth-oidc-misconfiguration/SKILL.md) |
 | ELF binary, firmware, or pwn task | [Stack overflow/ROP](../stack-overflow-and-rop/SKILL.md) or [protection bypass](../binary-protection-bypass/SKILL.md) as applicable; keep disassembly out of the conversation per [context budget](./references/context-budget.md) |
 | OSINT | [Archives, media search, and geolocation](./ROUTING.md#osint) |
+| CAN bus, vehicle network, or UDS diagnostic task | [CAN/UDS](../can-bus-uds/SKILL.md) |
 | Other technical question or artifact | Choose a [topic](./ROUTING.md) |
 | Broad assessment coverage | [Test matrix](./TEST_MATRIX.md), limited to observed surfaces and requested coverage |
 | Requested report or finding ready to preserve | Relevant template in [evidence/report](./EVIDENCE_REPORT.md) |
@@ -47,5 +48,7 @@ For local image processing, check required commands and Python imports once. Use
 Maintain a compact working record only when task size warrants it: scope, known facts, hypotheses, checks already tried, evidence locations, and next action. Reuse it after context compaction. Match the final answer to the user's requested deliverable.
 
 Keep bulk tool output (disassembly, dumps, logs, pcaps, large responses) in files and extract answers from it locally; load only decision-changing slices into the conversation. See [context budget](./references/context-budget.md).
+
+Budget wall-clock time like context: price sweeps by measured per-item cost, run an expensive wait as one blocking command with a deadline, and poll background jobs in seconds rather than minutes. See [time budget](./references/time-budget.md).
 
 When stuck, use topic diagnostics or the relevant part of [solving decisions](./SOLVING.md).

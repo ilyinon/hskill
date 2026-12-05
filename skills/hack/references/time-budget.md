@@ -1,0 +1,42 @@
+# Do not spend the clock on waiting
+
+Use this for long-running jobs such as builds, test suites, and offline data
+processing. Count time spent waiting toward the task's wall-clock budget.
+
+## Estimate the run
+
+For a serial batch, bound the time spent on attempts and retry delays with
+`items × ((1 + retries) × attempt_timeout + retries × max_retry_wait)`.
+`retries` counts repeats after the first attempt. Allow separately for setup,
+teardown, and any work outside those limits.
+
+Run a small, representative pilot within the budget. Estimate elapsed time from
+the measured throughput at the intended concurrency, including any retry
+delays. Reduce the batch or change the approach if the estimate exceeds the
+remaining budget.
+
+Save completed results so a rerun can reuse them for the same inputs and
+relevant settings. Record timeouts and transient failures separately. Leave
+those items eligible for another attempt within the retry and time limits.
+
+## Wait for completion within a deadline
+
+Run the job with an enforced wall-clock deadline and send progress to a log.
+Use the job's session to wait for completion if the wait returns as soon as
+the job finishes. If the tool only supports status polling, choose an interval
+based on how soon you need to act and stop when the deadline is reached.
+
+Check the final exit status before using the result summary. On a timeout or
+failure, inspect the log and treat the run as incomplete.
+
+## Run independent jobs within the budget
+
+Run independent jobs together when capacity allows. Keep a separate log for
+each job. Set each deadline from the estimate plus a margin, within the
+remaining task budget. If a dependency stays unavailable, cap the retries and
+move on to work that can proceed.
+
+## Know when to stop
+
+Stop a job when its result can no longer change the next decision. If two
+attempts yield no new information, change the approach before trying again.
