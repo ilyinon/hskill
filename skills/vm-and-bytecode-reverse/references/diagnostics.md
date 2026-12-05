@@ -15,6 +15,7 @@ Read only the branch supported by this task's evidence.
 | Observation | Competing explanations | Next discriminating check |
 |---|---|---|
 | Native disassembler gives nonsense | Custom bytecode or wrong native architecture | Identify the fetch/decode/dispatch loop and bytecode region. |
+| Reversible stages depend on separate groups of puzzle inputs | Full enumeration or a smaller meet-in-the-middle search | Verify the inverse transitions at the actual bit width. Match intermediate states computed forward from the start and backward from the expected result, then check candidates against all constraints and the original program. |
 | Emulator output differs | Operand decoding, PC width, initialization or side-effect error | Find the first divergent instruction, not just final output. |
 
 ## Interpret failure and finish the task

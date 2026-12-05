@@ -321,6 +321,11 @@ multimon-ng -t wav -a DTMF audio.wav
 
 ### Password Recovery for Steghide
 
+For authorized offline files, try an explicit empty passphrase (`-p ''`) and
+plausible values from accompanying clues or labels. If Steghide is still
+plausible, use `stegseek --seed` to check for a candidate payload and its
+encryption mode. Confirm the result by extracting and checking the payload.
+
 ```bash
 # Fast: stegseek
 stegseek image.jpg /usr/share/wordlists/rockyou.txt

@@ -3,7 +3,8 @@ name: code-obfuscation-deobfuscation
 description: >-
   Code obfuscation analysis and deobfuscation playbook. Use when reversing
   binaries protected by junk code, opaque predicates, self-modifying code,
-  control flow flattening, VM protection, or string encryption.
+  control flow flattening, VM protection, or string encryption. Also covers
+static analysis of raw 16-bit x86 BIOS boot sectors.
 ---
 
 # Code Obfuscation Deobfuscation
@@ -33,3 +34,4 @@ Choose the reference matching the current step; do not preload the catalog. Orig
 | 1. JUNK CODE & OPAQUE PREDICATES; 2. SELF-MODIFYING CODE (SMC); 3. CONTROL FLOW FLATTENING (CFF); 4. MOVFUSCATOR | [Read](./references/01-junk-code-opaque-predicates.md) |
 | 5. VM PROTECTION (VMProtect / Themida / Code Virtualizer); 6. STRING ENCRYPTION; 7. IMPORT HIDING; 8. ANTI-DISASSEMBLY TRICKS; 9. DECISION TREE | [Read](./references/02-vm-protection-vmprotect-themida-code-virtualizer.md) |
 | 10. TOOLBOX | [Read](./references/03-toolbox.md) |
+| Legacy BIOS boot sector or raw 16-bit x86 loader | [Read](./references/16-bit-boot-sector.md) |

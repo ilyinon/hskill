@@ -495,6 +495,12 @@
       ]
     },
     {
+      "topic": "ransomware-file-recovery",
+      "diagnostics": "ransomware-file-recovery/references/diagnostics.md",
+      "worked_case": "ransomware-file-recovery/references/worked-cases.md",
+      "offline_tests": []
+    },
+    {
       "topic": "recon-and-methodology",
       "diagnostics": "recon-and-methodology/references/diagnostics.md",
       "worked_case": "recon-and-methodology/references/worked-cases.md",

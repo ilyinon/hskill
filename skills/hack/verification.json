@@ -3,6 +3,24 @@
   "coverage": "Partial registry for reviewed techniques. Absence of a record means untracked verification, not validated or invalid. Source review and offline fixture tests do not certify every example or affected software version.",
   "techniques": [
     {
+      "id": "ransomware-file-recovery-guidance",
+      "reference": "ransomware-file-recovery/references/diagnostics.md",
+      "status": "source-reviewed",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+        "https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf",
+        "https://www.nomoreransom.org/en/decryption-tools.html",
+        "https://www.europol.europa.eu/operations-services-and-innovation/public-awareness-and-prevention-guides/no-more-ransom-do-you-need-help-unlocking-your-digital-life",
+        "https://docs.python.org/3/library/zipfile.html#zipfile.ZipFile.testzip",
+        "https://www.w3.org/TR/png-3/"
+      ],
+      "sources_reviewed_on": "2026-11-26",
+      "validated_on": null,
+      "tested_environment": [],
+      "tests": [],
+      "limitations": "This record covers source review of recovery guidance. The separate GeckoDriver worked case records a manual offline replay on supplied challenge inputs. No external decryptor or live incident environment was exercised."
+    },
+    {
       "id": "archived-image-provenance",
       "reference": "osint-web-archives/references/diagnostics.md",
       "status": "offline-tested",

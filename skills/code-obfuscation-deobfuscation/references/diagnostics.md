@@ -8,12 +8,14 @@ Read only the branch supported by this task's evidence.
 | Required fact | Smallest useful check |
 |---|---|
 | Observable semantics | Define input/output and reachable side effects that the simplified version must preserve. |
+| Runtime compatibility | Check executable format, target OS, architecture, and linkage before choosing an isolated runtime. |
 | Bit width and state | Record signedness, overflow, initialization and self-modifying/VM stages before folding predicates. |
 
 ## Distinguish the explanations
 
 | Observation | Competing explanations | Next discriminating check |
 |---|---|---|
+| Recognizable prompt or status message | Input matching and output decoding may happen in separate routines | Trace string references and available symbols to the accepted input and the output transformation. Preserve exact input bytes, including punctuation. |
 | Predicate looks algebraically constant | Mathematical integers or machine-width behavior | Evaluate it using the actual bit-vector contract. |
 | Simplified output differs | Wrong predicate, missing state or bad emulator | Find the first divergence against the original trace. |
 

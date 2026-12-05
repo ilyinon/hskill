@@ -137,6 +137,20 @@ gifsicle --color-info image.gif          # palette details
 sox audio.wav -n spectrogram -o spectro.png
 ```
 
+### Paired WAVs and low-frequency spectrograms
+
+If two WAVs sound alike and a clue suggests noise cancellation, match sample rates and channel layouts, then align the shared waveform in time. Subtract corresponding samples. For aligned inputs, FFmpeg inverts the second file and adds it to the first without normalization. Float WAV preserves differences beyond the integer PCM range.
+
+```bash
+ffmpeg -i a.wav -i b.wav \
+  -filter_complex '[1:a]aeval=-val(ch):c=same[inv];[0:a][inv]amix=inputs=2:normalize=0:duration=shortest' \
+  -c:a pcm_f32le difference.wav
+```
+
+Plot the difference on a linear 0–30 Hz axis. With an `N`-sample Hann window, FFT bin spacing is `sample_rate / N`. At 44.1 kHz, start with `N = 65536` (1.49 s, 0.67 Hz per bin) and about 90% overlap. Use a longer window if frequency strokes merge or a shorter one if transitions blur in time.
+
+In *band kid intensifies*, subtracting the WAVs suppressed the shared music and revealed two lines of text below about 20 Hz.
+
 ### Audio LSB
 
 ```bash

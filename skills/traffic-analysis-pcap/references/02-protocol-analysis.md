@@ -134,6 +134,9 @@ binwalk -e exported_stream.bin
 foremost -i exported_stream.bin -o carved/
 ```
 
+If recovered content points to another object, use captured requests, filenames,
+and page context to identify the candidate. Record the stream or frame for each object.
+
 ### Credential Harvesting
 
 ```bash

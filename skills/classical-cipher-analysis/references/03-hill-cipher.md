@@ -133,6 +133,38 @@ def xor_known_plaintext(ciphertext, known_plain, offset=0):
     return key_fragment
 ```
 
+### 8.4 Long XOR Periods in Raw Bytes
+
+If the format or decoder suggests repeating XOR, look for repeated byte windows
+in the suspected payload. Equal plaintext windows at the same key phase can
+produce equal ciphertext windows. Keep the original byte offsets. Sample
+several bounded regions that each span multiple plausible periods.
+
+```python
+from collections import Counter
+
+def period_candidates(sample: bytes):
+    width = 8
+    last_seen = {}
+    gaps = Counter()
+    for offset in range(len(sample) - width + 1):
+        window = sample[offset:offset + width]
+        previous = last_seen.get(window)
+        if previous is not None and offset - previous >= width:
+            gaps[offset - previous] += 1
+        last_seen[window] = offset
+    return gaps.most_common(10)
+
+with open("payload.bin", "rb") as payload:
+    sample = payload.read(1 << 20)
+print(period_candidates(sample))
+```
+
+Treat frequent gaps as candidates. Repeated records can create the same
+signal, and missing repeats can hide the fundamental period behind a multiple.
+Check adjacent shifts and smaller divisors in another sample. Confirm the
+period with the decoder's wraparound or independently known decoded structure.
+
 ---
 
 ## 9. SPECIAL CIPHERS
