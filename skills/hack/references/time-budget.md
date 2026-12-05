@@ -1,7 +1,10 @@
 # Do not spend the clock on waiting
 
-Use this for long-running jobs such as builds, test suites, and offline data
-processing. Count time spent waiting toward the task's wall-clock budget.
+Use whenever a plan involves sweeps, brute force, long jobs, or an unstable
+service. Runs that take hours usually spent most of it waiting: on a scan whose
+per-item cost was never measured, on minute-scale sleeps between polls, or on
+re-scanning space the cache already covered. Waiting is not progress; price it,
+cap it, or parallelize it before starting.
 
 ## Estimate the run
 
