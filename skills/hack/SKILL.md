@@ -27,6 +27,7 @@ Use this as the shared entry point. Read only the branch needed for the current 
 | JWT signature, signing key, or token claims | [JWT validation](../jwt-oauth-token-attacks/SKILL.md) |
 | OAuth/OIDC callback, PKCE, or account binding | [OAuth/OIDC](../oauth-oidc-misconfiguration/SKILL.md) |
 | ELF binary, firmware, or pwn task | [Stack overflow/ROP](../stack-overflow-and-rop/SKILL.md) or [protection bypass](../binary-protection-bypass/SKILL.md) as applicable; keep disassembly out of the conversation per [context budget](./references/context-budget.md) |
+| Custom VM, WebAssembly, or proprietary bytecode task | [VM reversing](../vm-and-bytecode-reverse/SKILL.md); heavy state spaces: [symbolic execution](../symbolic-execution-tools/SKILL.md) |
 | OSINT | [Archives, media search, and geolocation](./ROUTING.md#osint) |
 | CAN bus, vehicle network, or UDS diagnostic task | [CAN/UDS](../can-bus-uds/SKILL.md) |
 | Other technical question or artifact | Choose a [topic](./ROUTING.md) |
