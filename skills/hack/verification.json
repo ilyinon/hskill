@@ -705,24 +705,34 @@
     {
       "id": "ssti-scenario-examples",
       "reference": "ssti-server-side-template-injection/SCENARIOS.md",
-      "status": "unverified",
-      "sources": [],
-      "sources_reviewed_on": null,
+      "status": "source-reviewed",
+      "sources": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-11581",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-22947",
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-5638",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-26084",
+        "https://www.cnpanda.net/en/codeaudit/660.html",
+        "https://book.hacktricks.xyz/pentesting-web/ssti-server-side-template-injection"
+      ],
+      "sources_reviewed_on": "2026-12-09",
       "validated_on": null,
       "tested_environment": [],
       "tests": [],
-      "limitations": "Applies to the example changes in this revision. Documentation checks cover structure and references. The engine version, configuration, and runtime behavior have not been validated."
+      "limitations": "CVE cases were traced to NVD descriptions (Jira ContactAdministrators SSTI, Spring Cloud Gateway actuator code injection, Struts2 Content-Type RCE, Confluence OGNL); the Maccms search-module template flow was traced to a public code audit, but its exact payload syntax is not traced. The ASP.NET/EEx/JS engine appendices and all payload strings, version boundaries, and runtime behavior were not validated against live targets."
     },
     {
       "id": "freemarker-reference-examples",
       "reference": "ssti-server-side-template-injection/references/02-freemarker-java-rce.md",
-      "status": "unverified",
-      "sources": [],
-      "sources_reviewed_on": null,
+      "status": "source-reviewed",
+      "sources": [
+        "https://book.hacktricks.xyz/pentesting-web/ssti-server-side-template-injection",
+        "https://portswigger.net/web-security/server-side-template-injection"
+      ],
+      "sources_reviewed_on": "2026-12-09",
       "validated_on": null,
       "tested_environment": [],
       "tests": [],
-      "limitations": "Applies to the example changes in this revision. Documentation checks cover structure and references. The engine version, configuration, and runtime behavior have not been validated."
+      "limitations": "The FreeMarker, Twig, Velocity, Thymeleaf, and ERB RCE chains and detection payloads were traced to the HackTricks and PortSwigger SSTI documentation. The AngularJS client-side section, Flask PIN calculation, and blind-technique sections are not traced to a source in this review. Nothing was executed against live targets; engine versions, sandbox configuration, and runtime behavior are unvalidated."
     },
     {
       "id": "can-bus-uds-service-constants",
