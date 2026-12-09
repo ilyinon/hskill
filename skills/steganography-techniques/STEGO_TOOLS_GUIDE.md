@@ -207,8 +207,8 @@ exiftool -b -ThumbnailImage image.jpg > thumbnail.jpg
 # Verbose structure
 exiftool -v3 image.jpg
 
-# Strip all metadata
-exiftool -all= image.jpg
+# Write a metadata-free copy
+exiftool -all= -o stripped.jpg image.jpg
 ```
 
 ---

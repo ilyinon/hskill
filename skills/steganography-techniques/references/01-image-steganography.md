@@ -48,6 +48,8 @@ stegoveritas image.png
 # Runs: exiftool, binwalk, zsteg, foremost, color plane extraction
 ```
 
+If the clue suggests cycling between channels and standard LSB scans return noise, choose a bit index per channel (e.g. R0/G1/B2). Record channel order, pixel traversal, and bit packing so the bytes can be reproduced. [Worked case](https://github.com/ljagiello/ctf-skills/blob/main/ctf-forensics/stego-advanced.md#cross-channel-multi-bit-lsb-steganography-apoorvctf-2026)
+
 ### PNG Specific
 
 ```bash
@@ -77,6 +79,12 @@ for h in range(1,2000):
 # Use apngdis to extract all frames: apngdis image.png
 ```
 
+For indexed PNGs opened as Pillow mode `P`, keep the original indices. Compare the indices in `im.getcolors()` with the entries in `im.getpalette()`, then inspect unused RGB triples in palette order. [Worked case](https://github.com/ljagiello/ctf-skills/blob/main/ctf-forensics/stego-image.md#png-unused-palette-entry-steganography-apoorvctf-2026)
+
+### Image frequency analysis
+
+If the clue points to frequency or the image shows regular interference, visualize the centered 2D FFT of a single channel with `np.log1p(np.abs(np.fft.fftshift(np.fft.fft2(plane))))`. Look for a grid, rings, or lettering in the spectrum. Measure spacing from the artifact. [Worked case](https://github.com/ljagiello/ctf-skills/blob/main/ctf-forensics/stego-advanced.md#fft-frequency-domain-steganography-pragyan-2026)
+
 ### JPEG Specific
 
 ```bash
@@ -102,7 +110,6 @@ jpegdump image.jpg           # raw JPEG marker analysis
 # exiftool — comprehensive metadata extraction
 exiftool image.jpg
 exiftool -b -ThumbnailImage image.jpg > thumb.jpg   # extract thumbnail
-exiftool -all= image.jpg                             # strip all metadata
 
 # Hidden data in EXIF fields (comment, artist, copyright, etc.)
 exiftool -Comment image.jpg
@@ -138,7 +145,16 @@ If glyphs are faint, crop to their time and frequency range and increase contras
 
 ### Paired WAVs and low-frequency spectrograms
 
-If two WAVs sound alike and a clue suggests noise cancellation, match sample rates and channel layouts, then align the shared waveform in time. Subtract corresponding samples. For aligned inputs, FFmpeg inverts the second file and adds it to the first without normalization. Float WAV preserves differences beyond the integer PCM range.
+For similar audio tracks in a single container, list audio streams and export the pair before subtraction. The number after `0:a:` is the zero-based position among audio streams. [Worked case](https://github.com/ljagiello/ctf-skills/blob/main/ctf-forensics/stego-advanced.md#multi-track-audio-differential-subtraction-ehax-2026)
+
+```bash
+ffprobe -v error -select_streams a -show_entries stream=index,codec_name,sample_rate,channels input.mkv
+ffmpeg -i input.mkv -map 0:a:0 -c:a pcm_f32le a.wav -map 0:a:1 -c:a pcm_f32le b.wav
+```
+
+If the left and right channels of one stereo track sound alike, inspect them separately and try their difference with `ffmpeg -i audio.wav -af 'pan=mono|c0=FL-FR' -c:a pcm_f32le difference.wav`.
+
+For two similar WAVs and a cancellation clue, match sample rates and channel layouts, then align the shared waveform in time. Subtract corresponding samples. For aligned inputs, FFmpeg inverts the second file and adds it to the first without normalization. Float WAV preserves differences beyond the integer PCM range.
 
 ```bash
 ffmpeg -i a.wav -i b.wav \
@@ -146,7 +162,7 @@ ffmpeg -i a.wav -i b.wav \
   -c:a pcm_f32le difference.wav
 ```
 
-Plot the difference on a linear 0–30 Hz axis. With an `N`-sample Hann window, FFT bin spacing is `sample_rate / N`. At 44.1 kHz, start with `N = 65536` (1.49 s, 0.67 Hz per bin) and about 90% overlap. Use a longer window if frequency strokes merge or a shorter one if transitions blur in time.
+Render a spectrogram of the difference. Use a linear 0–30 Hz axis if the clue suggests near-DC content. With an `N`-sample Hann window, FFT bin spacing is `sample_rate / N`. At 44.1 kHz, start with `N = 65536` (1.49 s, 0.67 Hz per bin) and about 90% overlap. Use a longer window if frequency strokes merge or a shorter one if transitions blur in time.
 
 In *band kid intensifies*, subtracting the WAVs suppressed the shared music and revealed two lines of text below about 20 Hz.
 
@@ -170,27 +186,14 @@ multimon-ng -t wav -a DTMF audio.wav
 # Morse code
 # Audacity → visual inspection of on/off pattern
 # Online decoder or manual: .- = A, -... = B, etc.
-
-# SSTV (Slow-Scan Television) — image in audio
-qsstv                    # GUI decoder
-# Or: RX-SSTV (Windows)
 ```
 
-### WAV Header Manipulation
+### SSTV
 
-```bash
-# Check for data appended after WAV audio data
-# WAV data chunk size vs actual file size
-python3 -c "
-import wave
-w = wave.open('audio.wav','rb')
-print(f'Frames: {w.getnframes()}, Channels: {w.getnchannels()}, Width: {w.getsampwidth()}')
-expected = w.getnframes() * w.getnchannels() * w.getsampwidth() + 44  # 44 = WAV header
-import os
-actual = os.path.getsize('audio.wav')
-if actual > expected:
-    print(f'Extra data: {actual - expected} bytes appended')
-"
-```
+If the spectrogram shows a likely VIS header or recurring line sync pulses, try `sstv -d audio.wav -o image.png` for supported Martin, Scottie, and Robot modes. Use QSSTV or RX-SSTV for GUI decoding. [SSTV CLI](https://github.com/colaclanth/sstv#usage)
+
+### WAV Container Boundaries
+
+For little-endian RIFF/WAVE, inspect `xxd -l 12 audio.wav`. The declared container end is `8 + uint32_le(header[4:8])`. Compare it with the actual file size. Inspect a positive tail at that offset and treat a shorter file as truncated. For chunks inside RIFF, parse each chunk length and its even-byte padding. [RIFF format](https://learn.microsoft.com/en-us/windows/win32/xaudio2/resource-interchange-file-format--riff-)
 
 ---
