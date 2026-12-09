@@ -4,7 +4,8 @@ description: >-
   Classical cipher analysis playbook. Use when encountering substitution
   ciphers, Vigenere, transposition, XOR, or encoded text in CTF challenges
   that requires frequency analysis, Kasiski examination, or known-plaintext
-  cryptanalysis.
+  cryptanalysis. Also use for offline OpenSSL enc files with incomplete or
+  misleading cipher hints.
 ---
 
 # Classical Cipher Analysis
@@ -13,6 +14,8 @@ description: >-
 
 - Preserve the original representation and identify the alphabet, separators, and expected format.
 - Start with the clue or known plaintext. Use the [decision tree](./references/04-decision-tree.md#10-decision-tree) to test competing encodings or cipher families and reclassify each decoded layer.
+- For an offline `openssl enc` challenge, treat the named cipher as a hypothesis. Decode any Base64 wrapper, check for `Salted__`, then use the ciphertext length and repeated blocks to narrow the modes. Start passphrase tests with a small ready-made list such as John the Ripper's `password.lst`. If the hint fails, test common alternatives such as AES-CBC before expanding the password search. Check `-k` (passphrase) vs `-K` (raw key) and the plausible KDF/digest settings separately.
+- Treat valid padding as a filter. Confirm the result with the expected flag syntax or a full file-format parse, then re-encrypt with the original parameters and compare the ciphertext. With OpenSSL 3, encryption with explicit `-S` emits only the ciphertext body. For a `Salted__` file, compare bodies or restore the original header and salt before comparing whole files.
 - Verify the complete candidate against independent structure or known plaintext, then reproduce the ciphertext.
 
 ## Evidence and limits
