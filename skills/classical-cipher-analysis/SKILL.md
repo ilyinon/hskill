@@ -11,9 +11,9 @@ description: >-
 
 ## Working approach
 
-- Identify encoding versus encryption, alphabet, length, statistics, and likely structure
-- Select substitution, polyalphabetic, transposition, algebraic, or XOR analysis
-- Test candidates against independent structure or known plaintext.
+- Preserve the original representation and identify the alphabet, separators, and expected format.
+- Start with the clue or known plaintext. Use the [decision tree](./references/04-decision-tree.md#10-decision-tree) to test competing encodings or cipher families and reclassify each decoded layer.
+- Verify the complete candidate against independent structure or known plaintext, then reproduce the ciphertext.
 
 ## Evidence and limits
 

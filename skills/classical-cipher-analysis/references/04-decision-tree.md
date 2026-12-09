@@ -1,85 +1,28 @@
-# classical-cipher-analysis technical reference
+# Classical cipher decision tree
 
-For other original section numbers, use the [entry index](../SKILL.md#references).
+For other sections, use the [entry index](../SKILL.md#references).
 
 ## 10. DECISION TREE
 
-```
-Unknown ciphertext — how to identify and break?
-│
-├─ Step 1: Check encoding
-│  ├─ Base64 alphabet with padding? → Decode first, then re-analyze
-│  ├─ Hex string? → Convert to bytes, re-analyze
-│  ├─ Binary (01)? → Convert to ASCII
-│  ├─ Morse (.-/)? → Decode Morse
-│  └─ Printable text? → Continue to Step 2
-│
-├─ Step 2: Character set
-│  ├─ Only letters (A-Z)?
-│  │  ├─ Compute IC
-│  │  │  ├─ IC ≈ 0.065 → Monoalphabetic
-│  │  │  │  ├─ Uniform shift in freq? → Caesar → brute force 25
-│  │  │  │  ├─ Random-looking mapping? → Simple substitution → frequency analysis
-│  │  │  │  └─ Digraph patterns? → Playfair → digraph analysis
-│  │  │  │
-│  │  │  ├─ IC ≈ 0.04-0.05 → Polyalphabetic
-│  │  │  │  ├─ Kasiski → find key length
-│  │  │  │  └─ Per-position frequency → crack Vigenere
-│  │  │  │
-│  │  │  └─ IC ≈ 0.038 → Very long key or one-time pad
-│  │  │     └─ Look for key reuse or weak key generation
-│  │  │
-│  │  └─ Letters appear scrambled (right freq, wrong order)?
-│  │     └─ Transposition
-│  │        ├─ Rail fence → brute force rail count
-│  │        └─ Columnar → try common key lengths
-│  │
-│  ├─ Numbers (digit pairs)?
-│  │  ├─ Pairs in range 11-55 → Polybius square
-│  │  └─ Numbers mod 26 → numeric substitution
-│  │
-│  ├─ Mixed case with pattern?
-│  │  └─ Upper/lower encodes binary → Bacon cipher
-│  │
-│  └─ Non-printable bytes?
-│     └─ XOR cipher
-│        ├─ Single-byte key → brute force 256
-│        ├─ Repeating key → xortool / Hamming distance
-│        └─ Known plaintext → direct key recovery
-│
-└─ Step 3: Apply specific attack
-   ├─ Substitution → quipqiup.com / frequency analysis
-   ├─ Caesar → dcode.fr / brute force
-   ├─ Vigenere → Kasiski + per-column Caesar
-   ├─ Affine → brute force 312 combinations
-   ├─ Hill → known-plaintext matrix attack
-   ├─ Transposition → pattern analysis + brute force
-   └─ XOR → xortool / crib dragging
-```
+1. Preserve the original bytes, alphabet, and separators. Record any known text, format, or transformation clue.
+2. For possible encodings, try a strict decoder and inspect the result. Reclassify a valid decoded layer as text, a structured file, or another ciphertext. Retain alternate hypotheses when evidence is weak. [Encoding checks](./01-cipher-identification-methodology.md#11-step-1-character-set-analysis)
+3. Choose a candidate technique from the best evidence. Validate the complete output against an independent crib, checksum, or file parser, and reproduce the original ciphertext.
 
----
+| Evidence | First check |
+|---|---|
+| Rotation, mirror, or linear letter clue | Enumerate [Caesar shifts](./02-caesar-rot-ciphers.md#31-brute-force), try [Atbash](./01-cipher-identification-methodology.md#23-atbash), or enumerate [affine keys](./02-caesar-rot-ciphers.md#52-brute-force-312-combinations). |
+| Repeated word pattern or known letters | Test a [substitution crib](./01-cipher-identification-methodology.md#22-known-plaintext-crib-dragging) in both directions. |
+| Periodic shifts or a keyword clue | Try a [Vigenère crib](./02-caesar-rot-ciphers.md#44-known-plaintext) or rank periods with Kasiski and column IC. |
+| Original letter counts with scrambled order | Check [rail fence, columnar, or grid permutations](./03-hill-cipher.md#7-transposition-ciphers). |
+| Two styles, pairs of coordinates, or digraphs | Check [Bacon, Polybius, or Playfair](./03-hill-cipher.md#9-special-ciphers). |
+| Aligned blocks and a matrix clue | Recover the [Hill matrix](./03-hill-cipher.md#61-known-plaintext-attack). |
+| Bytewise XOR clue, repeating byte structure, or expected file header | Test [XOR](./03-hill-cipher.md#8-xor-cipher) with the smallest supported key model. |
 
 ## 11. TOOLS
 
-| Tool | Purpose | URL/Usage |
-|---|---|---|
-| **CyberChef** | Universal encoding/cipher Swiss army knife | gchq.github.io/CyberChef |
-| **dcode.fr** | 200+ cipher solvers online | dcode.fr |
-| **quipqiup** | Automated substitution cipher solver | quipqiup.com |
-| **xortool** | XOR cipher analysis and cracking | `pip install xortool` |
-| **RsaCtfTool** | RSA + some classical cipher support | GitHub |
-| **Ciphey** | Automated cipher detection and decryption | `pip install ciphey` |
-| **hashID** | Identify hash types | `pip install hashid` |
-| **Python** | Custom frequency analysis and scripting | All attacks above |
-
-### CyberChef Recipes (Common)
-
-```
-ROT13:               ROT13
-Caesar brute force:   ROT13 (with offset slider)
-Base64 decode:        From Base64
-Hex decode:           From Hex
-XOR:                  XOR (key as hex/utf8)
-Vigenere:             Vigenère Decode
-Morse:                From Morse Code
-```
+| Tool | Use |
+|---|---|
+| Python | Run the examples or test a custom alphabet and padding convention. |
+| [CyberChef](https://github.com/gchq/CyberChef) | Inspect encoding layers with From Base64, From Hex, or From Morse Code. For Caesar, use ROT13 Brute Force and check shift zero separately. |
+| [xortool](https://github.com/hellman/xortool#usage) | Analyze repeating XOR periods and test byte-frequency hypotheses. |
+| [quipqiup](https://quipqiup.com) | Rank candidates for a monoalphabetic substitution puzzle. |

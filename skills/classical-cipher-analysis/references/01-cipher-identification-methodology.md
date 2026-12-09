@@ -1,193 +1,155 @@
-For other original section numbers, use the [entry index](../SKILL.md#references).
+# Cipher identification and substitution
 
-
-# SKILL: Classical Cipher Analysis — Expert Cryptanalysis Playbook
-
-> **AI LOAD INSTRUCTION**: Expert classical cipher identification and breaking techniques for CTF. Covers cipher identification methodology (frequency analysis, IC, Kasiski), monoalphabetic substitution, Caesar/ROT, Vigenere, Enigma, affine, Hill, transposition ciphers, Bacon/Polybius/Playfair, and XOR ciphers. Base models often skip the identification step and jump to the wrong cipher type, or fail to recognize encoded (base64/hex) ciphertext that needs decoding before analysis.
+For other sections, use the [entry index](../SKILL.md#references).
 
 ## 0. RELATED ROUTING
 
-- [symmetric-cipher-attacks](../../symmetric-cipher-attacks/SKILL.md) when dealing with modern symmetric ciphers (AES/DES) rather than classical
-- [hash-attack-techniques](../../hash-attack-techniques/SKILL.md) when the challenge involves hash-based constructions
-- [lattice-crypto-attacks](../../lattice-crypto-attacks/SKILL.md) when knapsack-based ciphers are encountered
-
-### Quick identification guide
-
-| Observation | Likely Cipher | First Action |
-|---|---|---|
-| All uppercase letters, uneven frequency | Monoalphabetic substitution | Frequency analysis |
-| All uppercase, flat frequency distribution | Polyalphabetic (Vigenere) | IC + Kasiski |
-| Only A-Z shifted uniformly | Caesar/ROT | Brute force 25 shifts |
-| Base64 alphabet (A-Za-z0-9+/=) | Base64 encoded (decode first) | Base64 decode |
-| Hex string (0-9a-f) | Hex encoded (decode first) | Hex decode |
-| Binary (0s and 1s) | Binary encoded | Convert to ASCII |
-| Dots and dashes | Morse code | Morse decode |
-| Raised/normal text pattern | Bacon cipher | Map to A/B, decode |
-| 2-digit number pairs (11-55) | Polybius square | Grid lookup |
-| Text appears scrambled (right letters, wrong order) | Transposition | Anagram analysis |
-| Non-printable bytes XOR-like | XOR cipher | Single/repeating key XOR analysis |
-
----
+- [symmetric-cipher-attacks](../../symmetric-cipher-attacks/SKILL.md) for modern symmetric ciphers.
+- [hash-attack-techniques](../../hash-attack-techniques/SKILL.md) for hash-based constructions.
+- [lattice-crypto-attacks](../../lattice-crypto-attacks/SKILL.md) for knapsack-based ciphers.
 
 ## 1. CIPHER IDENTIFICATION METHODOLOGY
 
 ### 1.1 Step 1: Character Set Analysis
 
+Record the original bytes and separators. A legal alphabet only makes an encoding possible. Try strict decoding, check the result for text, a known file structure, or another cipher, and keep the original hypothesis in play. Repeat this after each validated layer. [Crypto CTF Workflow](https://github.com/abelrguezr/hacktricks-skills/blob/main/skills/crypto/ctf-workflow/ctf-workflow/SKILL.MD#workflow-summary)
+
 ```python
+from base64 import b64decode, b64encode
+from string import ascii_letters, hexdigits
+
 def analyze_charset(ciphertext):
-    """Identify encoding/cipher by character set."""
-    chars = set(ciphertext.strip())
+    data = "".join(ciphertext.split())
+    if not data:
+        return []
+    symbols = set(data)
+    candidates = []
+    if symbols <= set(ascii_letters):
+        candidates.append("letters")
+    if len(data) % 2 == 0 and symbols <= set(hexdigits):
+        candidates.append("hex")
+    if len(data) % 8 == 0 and symbols <= set("01"):
+        candidates.append("byte-aligned binary")
+    if symbols <= set(".-/"):
+        candidates.append("Morse")
+    if len(data) % 2 == 0 and symbols <= set("12345"):
+        candidates.append("Polybius coordinates")
 
-    if chars <= set('01 \n'):
-        return "Binary encoding"
-    if chars <= set('.-/ \n'):
-        return "Morse code"
-    if chars <= set('0123456789abcdef \n'):
-        return "Hex encoding"
-    if chars <= set('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\n'):
-        if '=' in ciphertext or len(ciphertext) % 4 == 0:
-            return "Base64 encoding"
-    if chars <= set('ABCDEFGHIJKLMNOPQRSTUVWXYZ \n'):
-        return "Uppercase only — classical cipher"
-    if all(c in '12345' for c in ciphertext.replace(' ', '').replace('\n', '')):
-        return "Polybius square (digits 1-5)"
-
-    return "Mixed charset — needs further analysis"
+    padded = data if "=" in data else data + "=" * (-len(data) % 4)
+    for name, alternate in (("Base64", None), ("Base64url", b"-_")):
+        if alternate and symbols.isdisjoint("-_"):
+            continue
+        try:
+            decoded = b64decode(padded, altchars=alternate, validate=True)
+        except ValueError:
+            continue
+        if b64encode(decoded, altchars=alternate).decode("ascii") == padded:
+            candidates.append(name)
+    return candidates
 ```
 
 ### 1.2 Step 2: Frequency Analysis
 
+Compare the distribution against the expected alphabet and language. Transposition preserves symbol counts, and simple substitution permutes those counts.
+
 ```python
 from collections import Counter
+from string import ascii_letters
 
 def frequency_analysis(text):
-    """Compute letter frequency distribution."""
-    text = text.upper()
-    letters = [c for c in text if c.isalpha()]
-    total = len(letters)
-    freq = Counter(letters)
-
-    print("Letter frequencies:")
-    for letter, count in freq.most_common():
-        pct = count / total * 100
-        bar = '#' * int(pct)
-        print(f"  {letter}: {pct:5.1f}% {bar}")
-
-    return freq
-
-# English letter frequency (for comparison):
-# E T A O I N S H R D L C U M W F G Y P B V K J X Q Z
-# 12.7 9.1 8.2 7.5 7.0 6.7 6.3 6.1 6.0 4.3 4.0 2.8 ...
+    return Counter(c.upper() for c in text if c in ascii_letters)
 ```
 
 ### 1.3 Step 3: Index of Coincidence (IC)
 
+For English A–Z text, IC around 0.065 is roughly language-like and 1/26 is the uniform baseline. Use IC as a clue for sufficiently long samples. Language, sample length, and grouping affect it. For digraph ciphers such as Playfair, inspect pair structure separately.
+
 ```python
+from collections import Counter
+from string import ascii_letters
+
 def index_of_coincidence(text):
-    """
-    IC ≈ 0.065 → English / monoalphabetic substitution
-    IC ≈ 0.038 → random / polyalphabetic cipher
-    """
-    text = [c for c in text.upper() if c.isalpha()]
-    N = len(text)
-    freq = Counter(text)
-
-    ic = sum(f * (f - 1) for f in freq.values()) / (N * (N - 1))
-    return ic
-
-# Interpretation:
-# IC > 0.060 → monoalphabetic (Caesar, simple substitution, Playfair)
-# IC ≈ 0.045-0.055 → polyalphabetic with short key (Vigenere key < 10)
-# IC ≈ 0.038-0.042 → polyalphabetic with long key or random
+    counts = Counter(c.upper() for c in text if c in ascii_letters)
+    length = sum(counts.values())
+    if length < 2:
+        return None
+    return sum(n * (n - 1) for n in counts.values()) / (length * (length - 1))
 ```
 
 ### 1.4 Step 4: Kasiski Examination (for Polyalphabetic)
 
+Vote on divisors of repeated groups' distances. Compare leading periods, divisors, and multiples with column IC and full-text checks. Chance repeats can vote for the wrong period.
+
 ```python
-from math import gcd
-from functools import reduce
+from collections import Counter
+from string import ascii_letters
 
-def kasiski(ciphertext, min_len=3):
-    """Find repeated sequences and their distances → key length."""
-    text = ''.join(c for c in ciphertext.upper() if c.isalpha())
-    distances = []
-
-    for length in range(min_len, min(20, len(text) // 3)):
-        for i in range(len(text) - length):
-            seq = text[i:i+length]
-            j = text.find(seq, i + 1)
-            while j != -1:
-                distances.append(j - i)
-                j = text.find(seq, j + 1)
-
-    if not distances:
-        return None
-
-    # Key length is likely GCD of common distances
-    common_gcds = Counter()
-    for d in distances:
-        for factor in range(2, min(d + 1, 30)):
-            if d % factor == 0:
-                common_gcds[factor] += 1
-
-    print("Likely key lengths (by frequency):")
-    for length, count in common_gcds.most_common(5):
-        print(f"  Key length {length}: {count} occurrences")
-
-    return common_gcds.most_common(1)[0][0]
+def kasiski(ciphertext, min_len=3, max_period=40):
+    text = "".join(c.upper() for c in ciphertext if c in ascii_letters)
+    last_seen = {}
+    votes = Counter()
+    for start in range(len(text) - min_len + 1):
+        group = text[start:start + min_len]
+        if group in last_seen:
+            gap = start - last_seen[group]
+            for period in range(2, min(gap, max_period) + 1):
+                if gap % period == 0:
+                    votes[period] += 1
+        last_seen[group] = start
+    return votes.most_common()
 ```
-
----
 
 ## 2. MONOALPHABETIC SUBSTITUTION
 
 ### 2.1 Frequency Analysis Attack
 
+Use frequency order only to seed a key. Refine it with repeated-word patterns, cribs, or n-gram scores for the expected language. Preserve both directions of the mapping when filling in letters.
+
 ```python
-def solve_substitution(ciphertext, interactive=False):
-    """Solve monoalphabetic substitution via frequency analysis."""
-    freq = frequency_analysis(ciphertext)
+from collections import Counter
+from string import ascii_letters
 
-    # English frequency order
-    eng_order = "ETAOINSRHLDCUMWFGYPBVKJXQZ"
-    cipher_order = ''.join(c for c, _ in freq.most_common())
-
-    # Initial mapping (frequency-based guess)
-    mapping = {}
-    for i, c in enumerate(cipher_order):
-        if i < len(eng_order):
-            mapping[c] = eng_order[i]
-
-    # Apply mapping
-    result = ""
-    for c in ciphertext.upper():
-        result += mapping.get(c, c)
-
-    return result, mapping
-
-# Better approach: use automated solvers
-# quipqiup.com — online substitution solver
-# dcode.fr/monoalphabetic-substitution — with word pattern matching
+def solve_substitution(ciphertext):
+    english_order = "ETAOINSHRDLCUMWFGYPBVKJXQZ"
+    counts = Counter(c.upper() for c in ciphertext if c in ascii_letters)
+    mapping = dict(zip((c for c, _ in counts.most_common()), english_order))
+    translation = {**mapping, **{c.lower(): p.lower() for c, p in mapping.items()}}
+    return ciphertext.translate(str.maketrans(translation)), mapping
 ```
 
 ### 2.2 Known Plaintext (Crib Dragging)
 
-If part of the plaintext is known (e.g., "flag{" prefix):
+Try plausible alignments of the crib. Reject a placement when either side would map a letter to two different letters.
 
 ```python
+from string import ascii_letters
+
 def crib_drag_substitution(ciphertext, known_plain, known_cipher):
-    """Build partial mapping from known plaintext-ciphertext pair."""
-    mapping = {}
-    for p, c in zip(known_plain.upper(), known_cipher.upper()):
-        mapping[c] = p
+    if len(known_plain) != len(known_cipher) or not known_plain:
+        return None
 
-    # Apply partial mapping
-    result = ""
-    for c in ciphertext.upper():
-        result += mapping.get(c, '?')
+    mapping, reverse = {}, {}
+    for plain, cipher in zip(known_plain, known_cipher):
+        if plain not in ascii_letters or cipher not in ascii_letters:
+            if plain != cipher:
+                return None
+            continue
+        plain, cipher = plain.upper(), cipher.upper()
+        if mapping.get(cipher, plain) != plain or reverse.get(plain, cipher) != cipher:
+            return None
+        mapping[cipher], reverse[plain] = plain, cipher
 
+    result = "".join(mapping.get(c.upper(), "?") if c in ascii_letters else c for c in ciphertext)
     return result, mapping
 ```
 
----
+### 2.3 Atbash
 
+Try alphabet reversal when a clue mentions mirrors, reversal, or Atbash. [Classical cipher cases](https://github.com/ljagiello/ctf-skills/blob/main/ctf-crypto/classic-ciphers.md#atbash-cipher)
+
+```python
+from string import ascii_letters, ascii_lowercase, ascii_uppercase
+
+def atbash(text):
+    return text.translate(str.maketrans(ascii_letters, ascii_lowercase[::-1] + ascii_uppercase[::-1]))
+```

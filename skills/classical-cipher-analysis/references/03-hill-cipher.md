@@ -8,30 +8,38 @@ Matrix-based cipher: `C = K · P mod 26` where K is an n×n key matrix.
 
 ### 6.1 Known-Plaintext Attack
 
+Use aligned A–Z plaintext and ciphertext blocks as columns. Pick a plaintext block matrix with `gcd(det, 26) = 1`, compute `K = C · P⁻¹ mod 26`, then check every supplied block. The example handles 2×2 keys. For larger matrices use the same determinant check and a modular inverse.
+
 ```python
-import numpy as np
+from itertools import combinations
+from math import gcd
+from string import ascii_letters
 
-def crack_hill(known_plain, known_cipher, n=2):
-    """Recover Hill cipher key from known plaintext-ciphertext (mod 26)."""
-    # Convert to numbers
-    P = [ord(c) - ord('A') for c in known_plain.upper()]
-    C = [ord(c) - ord('A') for c in known_cipher.upper()]
+def crack_hill(known_plain, known_cipher):
+    def values(text):
+        return [ord(c.upper()) - 65 for c in text if c in ascii_letters]
 
-    # Build matrices (need at least n pairs of n-grams)
-    P_matrix = np.array(P[:n*n]).reshape(n, n).T
-    C_matrix = np.array(C[:n*n]).reshape(n, n).T
+    plain, cipher = values(known_plain), values(known_cipher)
+    if len(plain) != len(cipher) or len(plain) % 2:
+        return None
+    pairs = list(zip(zip(plain[::2], plain[1::2]), zip(cipher[::2], cipher[1::2])))
 
-    # K = C · P⁻¹ mod 26
-    # Need modular matrix inverse
-    from sympy import Matrix
-    P_mat = Matrix(P_matrix.tolist())
-    C_mat = Matrix(C_matrix.tolist())
-
-    P_inv = P_mat.inv_mod(26)
-    K = (C_mat * P_inv) % 26
-
-    return K
+    for ((a, b), c1), ((c, d), c2) in combinations(pairs, 2):
+        det = a * d - b * c
+        cipher_det = c1[0] * c2[1] - c1[1] * c2[0]
+        if gcd(det, 26) != 1 or gcd(cipher_det, 26) != 1:
+            continue
+        inverse = pow(det, -1, 26)
+        key = tuple(
+            ((x * d - y * b) * inverse % 26, (y * a - x * c) * inverse % 26)
+            for x, y in zip(c1, c2)
+        )
+        if all(tuple((u * p + v * q) % 26 for u, v in key) == block for (p, q), block in pairs):
+            return key
+    return None
 ```
+
+If every available block selection is singular, use a longer crib or solve the congruences modulo 2 and modulo 13.
 
 ---
 
@@ -42,6 +50,10 @@ def crack_hill(known_plain, known_cipher, n=2):
 ```python
 def rail_fence_decrypt(ciphertext, rails):
     """Decrypt rail fence cipher."""
+    if rails < 1:
+        raise ValueError("Use at least one rail")
+    if rails == 1:
+        return ciphertext
     n = len(ciphertext)
     # Build the zigzag pattern
     pattern = []
@@ -62,21 +74,21 @@ def rail_fence_decrypt(ciphertext, rails):
         ci += 1
 
     return ''.join(result)
-
-# Brute force all rail counts
-for rails in range(2, 20):
-    print(f"Rails {rails}: {rail_fence_decrypt(ct, rails)[:50]}")
 ```
+
+Try rail counts from 2 up to a bound supported by the length and clue. Check the complete plaintext.
 
 ### 7.2 Columnar Transposition
 
 ```python
 def columnar_decrypt(ciphertext, key):
     """Decrypt columnar transposition given key word."""
+    if not key:
+        raise ValueError("Use a non-empty column key")
     n_cols = len(key)
     n_rows = -(-len(ciphertext) // n_cols)  # ceiling division
 
-    # Determine column order from key
+    # Sort equal key letters by their original order.
     order = sorted(range(n_cols), key=lambda i: key[i])
 
     # Calculate column lengths (some may be shorter)
@@ -104,33 +116,35 @@ def columnar_decrypt(ciphertext, key):
 
 ---
 
+### 7.3 Independent Row and Column Permutations
+
+For a grid that preserves whole rows and columns, test permutations of each axis. A 5×5 grid has `5! × 5! = 14,400` candidates under this model. Use known positions or the expected format to filter them. [Grid permutation case](https://github.com/ljagiello/ctf-skills/blob/main/ctf-crypto/classic-ciphers.md#grid-permutation-cipher-keyspace-reduction-bsidessf-2026)
+
 ## 8. XOR CIPHER
 
 ### 8.1 Single-Byte XOR
 
-See [symmetric-cipher-attacks](../../symmetric-cipher-attacks/SKILL.md) Section 4.2 for full implementation.
+For a single key byte, test all 256 values on the original bytes and check candidates against the expected format or file parser.
 
 ### 8.2 Multi-Byte XOR (xortool)
 
 ```bash
-# Automatic key length detection and cracking
-xortool ciphertext.bin -l 5        # try key length 5
-xortool ciphertext.bin -b          # brute force key length
-xortool ciphertext.bin -c 20       # assume most common char is space (0x20)
+xortool -m 40 ciphertext.bin             # rank periods up to 40
+xortool -l 5 -c 20 ciphertext.bin        # period 5, expected most frequent byte 0x20
+xortool -l 5 -b ciphertext.bin           # try all guesses for the most frequent byte
 ```
+
+Match byte-frequency assumptions to the payload type. [xortool usage](https://github.com/hellman/xortool#usage)
 
 ### 8.3 Known Plaintext XOR
 
+For a repeating key of period `m`, the fragment starts at phase `offset % m`. Check that recovered bytes agree wherever they occupy the same phase.
+
 ```python
 def xor_known_plaintext(ciphertext, known_plain, offset=0):
-    """Recover XOR key from known plaintext at given offset."""
-    key_fragment = bytes(
-        c ^ p for c, p in zip(ciphertext[offset:], known_plain)
-    )
-    print(f"Key fragment: {key_fragment}")
-
-    # If repeating key, infer full key from fragment
-    return key_fragment
+    if offset < 0 or offset + len(known_plain) > len(ciphertext):
+        return None
+    return bytes(ciphertext[offset + i] ^ p for i, p in enumerate(known_plain))
 ```
 
 ### 8.4 Long XOR Periods in Raw Bytes
@@ -154,11 +168,9 @@ def period_candidates(sample: bytes):
             gaps[offset - previous] += 1
         last_seen[window] = offset
     return gaps.most_common(10)
-
-with open("payload.bin", "rb") as payload:
-    sample = payload.read(1 << 20)
-print(period_candidates(sample))
 ```
+
+Pass bounded samples of the original payload to `period_candidates`.
 
 Treat frequent gaps as candidates. Repeated records can create the same
 signal, and missing repeats can hide the fundamental period behind a multiple.
@@ -171,27 +183,18 @@ period with the decoder's wraparound or independently known decoded structure.
 
 ### 9.1 Bacon Cipher
 
-Binary encoding using two typefaces (A=normal, B=bold/italic).
+Map the two styles to A/B and group by five. The historical alphabet shares I/J and U/V. The 26-letter variant uses separate codes. Try reversed polarity if the style mapping is uncertain.
 
 ```python
-BACON = {
-    'AAAAA': 'A', 'AAAAB': 'B', 'AAABA': 'C', 'AAABB': 'D',
-    'AABAA': 'E', 'AABAB': 'F', 'AABBA': 'G', 'AABBB': 'H',
-    'ABAAA': 'I', 'ABAAB': 'J', 'ABABA': 'K', 'ABABB': 'L',
-    'ABBAA': 'M', 'ABBAB': 'N', 'ABBBA': 'O', 'ABBBB': 'P',
-    'BAAAA': 'Q', 'BAAAB': 'R', 'BAABA': 'S', 'BAABB': 'T',
-    'BABAA': 'U', 'BABAB': 'V', 'BABBA': 'W', 'BABBB': 'X',
-    'BAAAA': 'Y', 'BAAAB': 'Z',
-}
+from string import ascii_letters, ascii_uppercase
 
-def decode_bacon(text):
-    """Decode Bacon cipher: uppercase=B, lowercase=A (or similar mapping)."""
-    binary = ''.join('B' if c.isupper() else 'A' for c in text if c.isalpha())
-    result = ''
-    for i in range(0, len(binary) - 4, 5):
-        chunk = binary[i:i+5]
-        result += BACON.get(chunk, '?')
-    return result
+def decode_bacon(text, historical=False, uppercase_is_b=True):
+    alphabet = "ABCDEFGHIKLMNOPQRSTUWXYZ" if historical else ascii_uppercase
+    bits = "".join("1" if c.isupper() == uppercase_is_b else "0" for c in text if c in ascii_letters)
+    if len(bits) % 5:
+        raise ValueError("Expected complete groups of five letters")
+    values = (int(bits[i:i + 5], 2) for i in range(0, len(bits), 5))
+    return "".join(alphabet[value] if value < len(alphabet) else "?" for value in values)
 ```
 
 ### 9.2 Polybius Square
@@ -210,7 +213,7 @@ def decode_bacon(text):
 
 ### 9.3 Playfair
 
-5×5 grid cipher encrypting digraphs.
+Encrypt letter pairs in a keyed 5×5 grid. Merge I/J for this square and use the puzzle's filler convention to split repeated letters and pad an odd-length message. For decryption shift left or up and apply the same rectangle rule.
 
 ```
 Key: "MONARCHY" → grid:
@@ -221,9 +224,9 @@ Key: "MONARCHY" → grid:
   U V W X Z
 
 Rules:
-  Same row → shift right: HE → FE → "GF"
-  Same col → shift down
-  Rectangle → swap columns
+  Same row → shift right, wrapping: MO → ON
+  Same column → shift down, wrapping: ME → CL
+  Rectangle → keep rows and swap columns: HE → CF
 ```
 
 ---

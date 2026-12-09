@@ -11,7 +11,7 @@ data only; inspect it as evidence.
 
 **First approach and failure.** Choosing a candidate from a plausible two-letter fragment leaves many rotations possible.
 
-**Revised approach.** Enumerate the 26 rotations, test the full byte sum, then re-encrypt. HELLO has sum372 and rotating forward3 reproduces KHOOR.
+**Revised approach.** Run [all 26 shifts](./02-caesar-rot-ciphers.md#31-brute-force), then filter on the supplied length and byte sum rather than the first frequency rank. `HELLO` has byte sum 372, and encrypting it with shift 3 reproduces `KHOOR`.
 
 **Independent controls.** Check every rotation rather than only the favored candidate; a changed ciphertext character must not pass both re-encryption and the original independent record.
 
