@@ -11,6 +11,7 @@ description: >-
 - Preserve the original and identify the actual file/container format
 - Inspect metadata, structure, appended data, and modality-specific channels
 - Select bit-plane, coefficient, spectrogram, archive, or text analysis from observed evidence.
+- If an audio challenge hints at a hidden image, start with the [spectrogram recipe](./references/01-image-steganography.md#spectrogram-analysis).
 
 ## Periodic patterns in PNGs
 

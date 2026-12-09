@@ -125,17 +125,16 @@ gifsicle --color-info image.gif          # palette details
 
 ### Spectrogram Analysis
 
+If a clue points to a hidden image or text, render the full recording at its original sample rate and open the PNG.
+
 ```bash
-# Sonic Visualiser — best for spectrogram viewing
-# Layer → Add Spectrogram → look for visual patterns (text/images)
-
-# Audacity
-# Analyze → Plot Spectrum
-# Select audio → change view to Spectrogram
-
-# sox for command-line spectrogram generation
-sox audio.wav -n spectrogram -o spectro.png
+ffmpeg -i audio.wav -lavfi 'showspectrumpic=s=1800x620:legend=1:color=channel:scale=log' \
+  -frames:v 1 spectro.png
 ```
+
+If FFmpeg is unavailable, use `sox audio.wav -n spectrogram -o spectro.png` or spectrogram view in Sonic Visualiser or Audacity.
+
+If glyphs are faint, crop to their time and frequency range and increase contrast. Compare ambiguous glyphs at full size and transcribe the flag exactly, preserving digits, case, and punctuation.
 
 ### Paired WAVs and low-frequency spectrograms
 
