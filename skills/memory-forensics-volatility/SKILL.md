@@ -8,9 +8,9 @@ description: >-
 
 ## Working approach
 
-- Preserve image provenance, hash, acquisition context, and time basis
-- Identify OS/symbol compatibility before selecting plugins
-- Correlate process, connection, module, and persistence artifacts across independent views.
+- Preserve image provenance, hash, acquisition context, and time basis. Use the [decision tree](./references/02-linux-memory-analysis.md#6-decision-tree) to distinguish full-system, VM, and process-only captures.
+- Start with Volatility 3 for supported full-system images. Check the installed plugin help and establish OS/symbol compatibility before interpreting results.
+- Correlate process, connection, module, and persistence artifacts by object identity, address space, and lifetime.
 
 ## Evidence and limits
 

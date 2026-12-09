@@ -29,12 +29,11 @@ Also load [VOLATILITY_CHEATSHEET.md](../VOLATILITY_CHEATSHEET.md) when you need:
 # LiME (Linux Memory Extractor) — kernel module
 insmod lime.ko "path=/tmp/mem.lime format=lime"
 
-# /proc/kcore (if available)
-dd if=/proc/kcore of=/tmp/mem.raw bs=1M
-
 # AVML (Microsoft's open-source)
 ./avml /tmp/mem.lime
 ```
+
+`/proc/kcore` exposes an ELF view of kernel memory. Use a validated acquisition tool for physical RAM. [Linux kcore implementation](https://github.com/torvalds/linux/blob/master/fs/proc/kcore.c)
 
 ### Windows
 
@@ -60,6 +59,8 @@ MagnetRAMCapture.exe /output memdump.raw
 # Hyper-V: checkpoint VM → inspect .bin files
 ```
 
+For supplied VMware snapshots, keep the matching `.vmem` and `.vmss` or `.vmsn` together. Inspect the snapshot metadata and select a compatible conversion path if Volatility cannot read the original pair. Work from copies and record any conversion. [VMware snapshot case](https://github.com/ljagiello/ctf-skills/blob/main/ctf-forensics/disk-and-memory.md#vmware-snapshot-forensics)
+
 ---
 
 ## 2. VOLATILITY 2 vs 3
@@ -67,11 +68,11 @@ MagnetRAMCapture.exe /output memdump.raw
 | Concept | Volatility 2 | Volatility 3 |
 |---|---|---|
 | Profile system | `--profile=Win10x64_19041` | Auto-detected (symbol tables) |
-| Image info | `imageinfo` | `windows.info` / `linux.info` |
+| Image info | `imageinfo` | `windows.info` or `banners.Banners` for a Linux banner |
 | Process list | `pslist` | `windows.pslist` |
 | Network | `netscan` / `connections` | `windows.netscan` / `windows.netstat` |
 | DLLs | `dlllist` | `windows.dlllist` |
-| Injection | `malfind` | `windows.malfind` |
+| Suspicious process memory | `malfind` | `windows.malware.malfind.Malfind` |
 | Hashes | `hashdump` | `windows.hashdump` |
 | Files | `filescan` | `windows.filescan` |
 | Registry | `hivelist` / `printkey` | `windows.registry.hivelist` / `windows.registry.printkey` |
@@ -81,7 +82,9 @@ MagnetRAMCapture.exe /output memdump.raw
 
 ## 3. ANALYSIS METHODOLOGY
 
-### Step 1: Identify OS
+### Step 1: Identify the Capture and OS
+
+Verify the container and architecture. A supported full-system crash dump can go to Volatility. A single-process minidump or core needs a debugger or parser for that format. For Volatility 3, check `vol -h` and `vol <plugin> -h` for the installed release. Establish a basic inventory before interpreting an empty specialized result. [Volatility 3 Memdump Analysis](https://github.com/NUSGreyhats/ctf-agent-workstation/blob/main/skills/forensics/volatility3-memdump/SKILL.md#identify-the-os)
 
 ```bash
 # Vol2
@@ -105,9 +108,10 @@ vol.py -f mem.raw --profile=PROFILE pstree       # parent-child hierarchy
 vol -f mem.raw windows.pslist
 vol -f mem.raw windows.psscan
 vol -f mem.raw windows.pstree
+vol -f mem.raw windows.malware.psxview.PsXView  # additional enumeration views
 ```
 
-**Red flags**: Process in `psscan` but not `pslist` = DKOM (Direct Kernel Object Manipulation) hiding.
+Treat a scan-only process as a lead. Check its creation and exit times, object address in the same address space, and independent thread or handle evidence. Exited processes, stale allocations, and capture gaps can explain discrepancies. [PsXView source](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/plugins/windows/malware/psxview.html)
 
 ### Step 3: Network Connections
 
@@ -131,9 +135,10 @@ vol.py -f mem.raw --profile=PROFILE ldrmodules -p PID   # find unlinked DLLs
 
 # Vol3
 vol -f mem.raw windows.dlllist --pid PID
+vol -f mem.raw windows.malware.ldrmodules.LdrModules --pid PID
 ```
 
-**Red flags**: DLL in `dlllist` but `False` in all three `ldrmodules` columns = reflective DLL injection.
+Compare the mapped region with each loader list for the same process. Confirm readability and inspect the mapping and backing file before attributing injection. [LdrModules source](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/plugins/windows/malware/ldrmodules.html)
 
 ### Step 5: Code Injection Detection (Malfind)
 
@@ -143,10 +148,10 @@ vol.py -f mem.raw --profile=PROFILE malfind -p PID
 vol.py -f mem.raw --profile=PROFILE malfind -D /tmp/dump/   # dump injected sections
 
 # Vol3
-vol -f mem.raw windows.malfind --pid PID
+vol -f mem.raw windows.malware.malfind.Malfind --pid PID
 ```
 
-**What malfind detects**: Memory regions with `PAGE_EXECUTE_READWRITE` that don't map to a file on disk — classic shellcode/injection indicator.
+Check candidate regions against VAD permissions, mapping, readable bytes, and process context. Correlate with thread or module evidence before attributing injection. [Malfind source](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/plugins/windows/malware/malfind.html)
 
 ### Step 6: Credential Extraction
 
@@ -165,6 +170,8 @@ vol -f mem.raw windows.cachedump
 
 ### Step 7: File Extraction
 
+Set `file_object` to the verified `_FILE_OBJECT` address and record its plugin and address space.
+
 ```bash
 # Vol2
 vol.py -f mem.raw --profile=PROFILE filescan | grep -i "password\|secret\|flag"
@@ -172,8 +179,12 @@ vol.py -f mem.raw --profile=PROFILE dumpfiles -Q OFFSET -D /tmp/dump/
 
 # Vol3
 vol -f mem.raw windows.filescan
-vol -f mem.raw windows.dumpfiles --virtaddr OFFSET
+mkdir -p extracted
+vol -f mem.raw -o extracted windows.dumpfiles --virtaddr "$file_object"
+# Use --physaddr instead for a verified physical _FILE_OBJECT address.
 ```
+
+A file name match can survive when its cached pages are missing. Record partial recoveries and validate usable bytes with the expected format parser. [DumpFiles source](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/plugins/windows/dumpfiles.html)
 
 ### Step 8: Registry Analysis
 
@@ -196,7 +207,8 @@ vol.py -f mem.raw --profile=PROFILE cmdscan       # cmd.exe history
 vol.py -f mem.raw --profile=PROFILE consoles       # full console output
 
 # Vol3
-vol -f mem.raw windows.cmdline
+vol -f mem.raw windows.cmdline  # process launch arguments
+vol -f mem.raw windows.cmdscan.CmdScan  # console history on supported builds
 ```
 
 ### Step 10: Timeline Generation

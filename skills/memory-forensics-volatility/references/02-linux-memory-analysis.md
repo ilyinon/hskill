@@ -4,6 +4,32 @@ For other original section numbers, use the [entry index](../SKILL.md#references
 
 ## 4. LINUX MEMORY ANALYSIS
 
+### Volatility 3 Symbols
+
+Read the full kernel banner from the image. Use an ISF whose banner matches exactly, including the build. If a trusted matching ISF is unavailable, generate one from that build's debug `vmlinux` and, when available, matching `System.map`. Keep it under a separate symbol root. After provisioning symbols locally, run a baseline inventory offline before specialized plugins. [Public recipe](https://github.com/NUSGreyhats/ctf-agent-workstation/blob/main/skills/forensics/volatility3-memdump/SKILL.md#symbol-fallback-for-linux-dumps) · [Volatility Linux tutorial](https://volatility3.readthedocs.io/en/stable/getting-started-linux-tutorial.html)
+
+```bash
+vol --offline -f mem.lime banners.Banners
+mkdir -p symbols/linux
+# Generation fallback. Use files from the captured build and omit --system-map if unavailable.
+dwarf2json linux --elf vmlinux --system-map System.map > symbols/linux/kernel.json
+vol --offline -s ./symbols -f mem.lime linux.pslist.PsList
+```
+
+If symbol or layer validation fails, record the banner and exact error. A banner hit by itself establishes a candidate kernel build. Verify it with a basic inventory.
+
+### Recover a File from Linux Page Cache
+
+Use `Files` to locate a specific path and inode. Check `CachedPages` and `InodeSize`. Recover the selected file with `InodePages` and inspect the page listing and output with the expected format parser. Missing pages can leave holes, so the logical file length alone does not establish completeness. [Page-cache plugin source](https://volatility3.readthedocs.io/en/stable/_modules/volatility3/plugins/linux/pagecache.html)
+
+```bash
+vol --offline -s ./symbols -f mem.lime linux.pagecache.Files
+mkdir -p extracted
+vol --offline -s ./symbols -f mem.lime -o extracted linux.pagecache.InodePages --find /absolute/path/in/image --dump
+```
+
+### Process and Kernel Inventory
+
 ```bash
 # Vol2 (requires Linux profile)
 vol.py -f mem.lime --profile=LinuxProfile linux_pslist
@@ -15,12 +41,12 @@ vol.py -f mem.lime --profile=LinuxProfile linux_proc_maps -p PID
 vol.py -f mem.lime --profile=LinuxProfile linux_malfind
 
 # Vol3
-vol -f mem.lime linux.pslist
-vol -f mem.lime linux.pstree
-vol -f mem.lime linux.bash
-vol -f mem.lime linux.check_afinfo     # rootkit detection
-vol -f mem.lime linux.check_syscall    # syscall hooking
-vol -f mem.lime linux.tty_check        # TTY hooking
+vol --offline -s ./symbols -f mem.lime linux.pslist
+vol --offline -s ./symbols -f mem.lime linux.pstree
+vol --offline -s ./symbols -f mem.lime linux.bash
+vol --offline -s ./symbols -f mem.lime linux.malware.check_afinfo     # protocol function pointers
+vol --offline -s ./symbols -f mem.lime linux.malware.check_syscall    # syscall table
+vol --offline -s ./symbols -f mem.lime linux.malware.tty_check        # TTY callbacks
 ```
 
 ### Building Linux Profiles (Vol2)
@@ -37,17 +63,15 @@ zip LinuxProfile.zip module.dwarf /boot/System.map-$(uname -r)
 
 ## 5. MALWARE INDICATORS IN MEMORY
 
-| Indicator | Detection Method | What It Means |
-|---|---|---|
-| Process in psscan but not pslist | Compare pslist vs psscan | DKOM — process hiding |
-| Unexpected parent-child | pstree analysis | e.g., svchost spawned by cmd.exe |
-| MZ header in non-image memory | malfind | Reflective DLL / PE injection |
-| RWX memory without backing file | malfind | Shellcode injection |
-| DLL unlinked from all PEB lists | ldrmodules (all False) | Stealth DLL loading |
-| svchost.exe not child of services.exe | pstree | Fake svchost (malware) |
-| Unusual network connections | netscan + PID correlation | C2 communication |
-| Hooking in SSDT/IDT | ssdt / idt plugins | Rootkit |
-| Modified kernel objects | linux_check_syscall | Linux rootkit |
+| Lead | Corroborating check |
+|---|---|
+| Process present only in a scanning view | Compare object addresses in the same space, lifetimes, thread or handle evidence, and coverage. |
+| Unexpected parent or process name | Check executable path, arguments, creation time, and possible parent exit or PID reuse. |
+| Private executable range, PE header, or loader-list mismatch | Check VAD backing, readable bytes, module and thread context, and benign sources of executable memory. |
+| Unusual connection | Match the owning process instance and connection time. Compare with supplied PCAP, DNS, firewall, or event records. |
+| Unexpected kernel callback or syscall entry | Check symbol compatibility and map the address to known kernel or module ranges. |
+
+[Forensic correlation scenarios](https://github.com/autohandai/community-skills/blob/main/performing-memory-forensics-with-volatility3/SKILL.md#common-scenarios)
 
 ### Normal Parent-Child Relationships (Windows)
 
@@ -72,16 +96,19 @@ System (4)
 ```
 Memory dump acquired — need to analyze
 │
-├── What OS?
-│   ├── Windows → vol imageinfo / windows.info (§3 Step 1)
-│   └── Linux → build profile or use Vol3 auto-detect (§4)
+├── What was captured?
+│   ├── Process-only dump → debugger or parser for that format
+│   ├── VM snapshot → keep memory and matching metadata together (§1)
+│   └── Full-system image
+│       ├── Windows → windows.info then a process baseline (§3)
+│       └── Linux → banners.Banners, exact ISF, then a process baseline (§4)
 │
 ├── Malware investigation?
-│   ├── Check processes: pslist vs psscan (hidden?) (§3 Step 2)
+│   ├── Compare process views and verify the instance and lifetime (§3 Step 2)
 │   ├── Check parent-child: pstree (suspicious spawning?) (§5)
-│   ├── Check injections: malfind (RWX memory?) (§3 Step 5)
+│   ├── Correlate malfind leads with VAD and process context (§3 Step 5)
 │   ├── Check DLLs: ldrmodules (unlinked?) (§3 Step 4)
-│   ├── Check network: netscan (C2 connections?) (§3 Step 3)
+│   ├── Attribute network artifacts by process instance and time (§3 Step 3)
 │   └── Extract suspicious files: dumpfiles (§3 Step 7)
 │
 ├── Credential recovery?
@@ -97,14 +124,15 @@ Memory dump acquired — need to analyze
 │   └── Cross-reference with PCAP timeline (→ traffic-analysis-pcap)
 │
 ├── CTF / flag hunting?
-│   ├── filescan + grep for flag patterns (§3 Step 7)
-│   ├── cmdscan for typed flags/passwords (§3 Step 9)
+│   ├── Known flag prefix → try a targeted string search and verify context
+│   ├── Windows file clue → filescan and a verified object address (§3 Step 7)
+│   ├── Console clue → cmdscan on a supported Windows build (§3 Step 9)
 │   ├── Clipboard: clipboard plugin
 │   ├── Screenshots: screenshot plugin
 │   └── Environment vars: envars plugin
 │
 └── Linux-specific?
-    ├── linux_bash for shell history (§4)
-    ├── linux_check_syscall for rootkit (§4)
-    └── linux_netstat for connections (§4)
+    ├── linux.bash for shell history (§4)
+    ├── linux.malware.check_syscall for syscall table checks (§4)
+    └── linux.pagecache.Files and InodePages for cached files (§4)
 ```

@@ -6,7 +6,7 @@ description: >-
 
 # VOLATILITY CHEATSHEET — Vol2 / Vol3 Command Reference
 
-> Supplementary reference for [memory-forensics-volatility](./SKILL.md). Quick-access command tables.
+> Supplementary reference for [memory-forensics-volatility](./SKILL.md). Check the installed Volatility 3 plugin names and options with `vol -h` and `vol <plugin> -h`.
 
 ---
 
@@ -26,6 +26,7 @@ description: >-
 |---|---|---|
 | Process list (linked) | `pslist` | `windows.pslist` |
 | Process list (scan) | `psscan` | `windows.psscan` |
+| Process cross-view | `psxview` | `windows.malware.psxview.PsXView` |
 | Process tree | `pstree` | `windows.pstree` |
 | Process command line | `cmdline` | `windows.cmdline` |
 | Process environment | `envars` | `windows.envars` |
@@ -38,8 +39,8 @@ description: >-
 | Purpose | Volatility 2 | Volatility 3 |
 |---|---|---|
 | Loaded DLLs | `dlllist` | `windows.dlllist` |
-| Unlinked DLL detection | `ldrmodules` | `windows.ldrmodules` |
-| Code injection | `malfind` | `windows.malfind` |
+| Loader-list comparison | `ldrmodules` | `windows.malware.ldrmodules.LdrModules` |
+| Candidate injected memory | `malfind` | `windows.malware.malfind.Malfind` |
 | VAD tree | `vadinfo` | `windows.vadinfo` |
 | Dump process memory | `memdump -p PID` | `windows.memmap --dump --pid PID` |
 | Dump DLLs | `dlldump -p PID` | `windows.dlllist --pid PID --dump` |
@@ -68,7 +69,7 @@ description: >-
 | Purpose | Volatility 2 | Volatility 3 |
 |---|---|---|
 | File scan | `filescan` | `windows.filescan` |
-| File dump | `dumpfiles -Q OFFSET` | `windows.dumpfiles --virtaddr ADDR` |
+| File dump | `dumpfiles -Q OFFSET` | `windows.dumpfiles --virtaddr ADDR` or `--physaddr ADDR`, depending on address space |
 | MFT analysis | `mftparser` | `windows.mftscan` |
 
 ### Registry
@@ -84,7 +85,7 @@ description: >-
 
 | Purpose | Volatility 2 | Volatility 3 |
 |---|---|---|
-| CMD history | `cmdscan` | `windows.cmdline` |
+| CMD history | `cmdscan` | `windows.cmdscan.CmdScan` on supported builds |
 | Console output | `consoles` | `windows.consoles` |
 | Clipboard | `clipboard` | `windows.clipboard` |
 | Screenshots | `screenshot` | N/A |
@@ -117,7 +118,7 @@ description: >-
 # Vol3
 vol -f mem.raw windows.info
 vol -f mem.raw windows.pstree
-vol -f mem.raw windows.malfind
+vol -f mem.raw windows.malware.malfind.Malfind
 vol -f mem.raw windows.netscan
 ```
 
@@ -127,15 +128,15 @@ vol -f mem.raw windows.netscan
 # Vol3
 vol -f mem.raw windows.info
 vol -f mem.raw windows.pslist
-vol -f mem.raw windows.psscan         # compare with pslist
+vol -f mem.raw windows.psscan         # compare lifetimes and object addresses with pslist
 vol -f mem.raw windows.pstree         # check parent-child
 vol -f mem.raw windows.cmdline        # command lines
-vol -f mem.raw windows.netscan        # C2 connections
-vol -f mem.raw windows.malfind        # code injection
+vol -f mem.raw windows.netscan        # network objects, including scan residues
+vol -f mem.raw windows.malware.malfind.Malfind  # inspect candidate ranges
 vol -f mem.raw windows.dlllist --pid SUSPICIOUS_PID
 vol -f mem.raw windows.handles --pid SUSPICIOUS_PID
 vol -f mem.raw windows.filescan | grep -i "suspicious_name"
-vol -f mem.raw windows.dumpfiles --virtaddr OFFSET
+# Use the verified address space and output path. See the file extraction recipe.
 ```
 
 ### Credential Extraction
@@ -165,23 +166,27 @@ vol -f mem.raw windows.filescan
 # Vol3
 vol -f mem.raw windows.info           # or banners.Banners
 vol -f mem.raw windows.filescan | grep -iE "flag|secret|password|key"
-vol -f mem.raw windows.cmdline        # look for typed commands
+vol -f mem.raw windows.cmdscan.CmdScan  # console history on supported builds
 vol -f mem.raw windows.pslist         # find interesting processes
 vol -f mem.raw windows.netscan        # find interesting connections
-vol -f mem.raw windows.dumpfiles --virtaddr OFFSET  # extract files
+# Recover the selected file using its verified _FILE_OBJECT address.
 vol -f mem.raw windows.hashdump       # extract hashes
 ```
 
+See the [file recovery recipe](./references/01-memory-acquisition.md#step-7-file-extraction) for address-space selection.
+
 ### Linux Rootkit Detection
+
+Use a [matching ISF](./references/02-linux-memory-analysis.md#volatility-3-symbols) under `./symbols`.
 
 ```bash
 # Vol3
-vol -f mem.lime linux.pslist
-vol -f mem.lime linux.check_syscall
-vol -f mem.lime linux.check_afinfo
-vol -f mem.lime linux.tty_check
-vol -f mem.lime linux.bash
-vol -f mem.lime linux.elfs            # find injected ELFs
+vol --offline -s ./symbols -f mem.lime linux.pslist
+vol --offline -s ./symbols -f mem.lime linux.malware.check_syscall
+vol --offline -s ./symbols -f mem.lime linux.malware.check_afinfo
+vol --offline -s ./symbols -f mem.lime linux.malware.tty_check
+vol --offline -s ./symbols -f mem.lime linux.bash
+vol --offline -s ./symbols -f mem.lime linux.elfs            # find injected ELFs
 ```
 
 ---
