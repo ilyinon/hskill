@@ -13,15 +13,12 @@ For other original section numbers, use the [entry index](../SKILL.md#references
 
 ### Quick identification picks
 
-| Symptom in IDA/Ghidra | Likely Obfuscation | Start With |
-|---|---|---|
-| Flat CFG, single giant switch | Control flow flattening | Symbolic execution to recover CFG |
-| Only `mov` instructions | movfuscator | demovfuscation / trace-based lifting |
-| pushad/pushfd → VM entry | VM protector | Handler table extraction |
-| XOR loop before code execution | SMC / string encryption | Dynamic analysis, breakpoint after decode |
-| Impossible conditions (opaque predicates) | Junk code insertion | Pattern-based removal |
-| All strings unreadable | String encryption | Hook decryption routine, or emulate |
-| No imports in IAT | Import hiding | Trace GetProcAddress / hash resolution |
+| Observation | First check |
+|---|---|
+| Large switch or loop with many incoming edges | Trace the selector and where case blocks write it. Check for an ordinary compiler switch before attributing flattening. |
+| Repeated `mov` instructions | Look for lookup tables and data-dependent selection before attributing movfuscation. |
+| Buffer writes before execution or string use | Identify writes, bounds, and the buffer's consumer. |
+| Sparse imports or unreadable strings | Check format, linkage, encodings, and references before concluding concealment. |
 
 ---
 
@@ -29,83 +26,40 @@ For other original section numbers, use the [entry index](../SKILL.md#references
 
 ### 1.1 Junk Code Insertion
 
-Dead code that never affects program output, added to increase analysis time.
-
-**Identification**:
-- Instructions that write to registers/memory never read afterward
-- Function calls whose return values are discarded and have no side effects
-- Loops with invariant bounds that compute unused results
-
-**Removal strategy**:
-1. Compute def-use chains (IDA/Ghidra data flow analysis)
-2. Mark instructions with no downstream use as dead
-3. Verify removal doesn't change program behavior (trace comparison)
+Use def-use chains to identify instructions whose results are unused. Before removing a reachable instruction, check flags, memory writes, calls, exceptions, and whether later behavior depends on them.
 
 ### 1.2 Opaque Predicates
 
-Conditional branches where the condition is always true or always false, but this is non-obvious.
+Fix width, signedness, and path constraints before simplification. For example, `x² ≥ 0` holds for mathematical integers. With a signed 32-bit wrapped product, `46341²` is `-2147479015`. A trace shows which path occurred on its inputs. A solver check can rule out the opposite condition under the stated model.
 
-| Type | Example | Always Evaluates To |
-|---|---|---|
-| Arithmetic | `x² ≥ 0` | True |
-| Number theory | `x*(x+1) % 2 == 0` | True (product of consecutive ints) |
-| Pointer-based | `ptr == ptr` after aliasing | True |
-| Hash-based | `CRC32(constant) == known_value` | True |
+This Z3 example asks for an odd low bit in the 32-bit product of consecutive values. The result is `unsat`.
 
-**Deobfuscation**:
-- Abstract interpretation: prove the condition is constant
-- Symbolic execution: Z3 proves `∀x: predicate(x) = True`
-- Pattern matching: recognize known opaque predicate families
-- Dynamic: trace and observe the branch is never taken / always taken
-
-```python
-import z3
-x = z3.BitVec('x', 32)
-s = z3.Solver()
-s.add(x * (x + 1) % 2 != 0)
-print(s.check())  # unsat → always true
+```sh
+z3 -in <<'SMT'
+(set-logic QF_BV)
+(declare-const x (_ BitVec 32))
+(assert (= ((_ extract 0 0) (bvmul x (bvadd x #x00000001))) #b1))
+(check-sat)
+SMT
 ```
+
+[Eight-bit wraparound example](./worked-cases.md)
 
 ---
 
 ## 2. SELF-MODIFYING CODE (SMC)
 
-Runtime code patching: encrypted code is decrypted just before execution.
+Self-modifying code writes bytes that later become instructions. Follow the writes and the first transfer into the modified region. A string decoder can have the same loop shape, with a data consumer instead.
 
-### 2.1 XOR Decryption Loop (Most Common)
+### 2.1 Recover bytes from a confirmed transform
 
-```asm
-lea esi, [encrypted_code]
-mov ecx, code_length
-mov al, xor_key
-decrypt_loop:
-    xor byte [esi], al
-    inc esi
-    loop decrypt_loop
-    jmp encrypted_code  ; now decrypted
-```
-
-### 2.2 Analysis Strategy
-
-```
-1. Identify the decryption routine (look for XOR/ADD/SUB in loops writing to .text)
-2. Set breakpoint AFTER the loop completes
-3. At breakpoint: dump the decrypted memory region
-4. Re-analyze the dumped code in IDA/Ghidra
-5. For multi-layer: repeat for each decryption stage
-```
-
-### 2.3 Automated Unpacking via Emulation
+Record the written range and reconstruct the smallest confirmed transform on inert bytes. Keep the result separate and inspect it as data.
 
 ```python
-from unicorn import *
-from unicorn.x86_const import *
+def xor_bytes(data, key):
+    return bytes(value ^ key for value in data)
 
-mu = Uc(UC_ARCH_X86, UC_MODE_32)
-mu.mem_map(0x400000, 0x10000)
-mu.mem_write(0x400000, binary_code)
-mu.emu_start(decrypt_entry, decrypt_end)
-decrypted = mu.mem_read(code_start, code_length)
+assert xor_bytes(bytes.fromhex("15 11"), 0x5A) == b"OK"
 ```
 
 ---
@@ -134,28 +88,29 @@ Each block sets `state = next_state` before jumping back to the dispatcher.
 
 ### 3.2 Recovery Techniques
 
-| Technique | Tool | Effectiveness |
-|---|---|---|
-| Symbolic execution | angr, Triton, miasm | High — traces all state transitions |
-| Trace-based recovery | Pin/DynamoRIO trace → reconstruct CFG | Medium — covers executed paths only |
-| Pattern matching | Custom IDA/Ghidra script | Medium — works for known flatteners |
-| D-810 (IDA plugin) | IDA Pro | High — specifically designed for CFF |
+Start within the candidate function. A shared dispatcher is supported by a selector feeding a branch or jump table and assignments to that selector in returning blocks. Record each transition with its guard and evidence. Normal switch tables and shared epilogues can also have many incoming edges. [Binary Analysis Patterns](https://github.com/wshobson/agents/blob/main/plugins/reverse-engineering/skills/binary-analysis-patterns/SKILL.md#control-flow-patterns)
 
-### 3.3 Symbolic Deflattening (angr approach)
+### 3.3 Summarize a Partial State Graph
+
+Use recovered edges to organize the evidence. An empty successor list marks a confirmed terminal state. A state absent from the table remains unresolved.
 
 ```python
-import angr, claripy
+def summarize_states(entry, successors):
+    pending = [entry]
+    visited, unresolved = set(), set()
+    while pending:
+        state = pending.pop()
+        if state in visited:
+            continue
+        visited.add(state)
+        if state in successors:
+            pending.extend(successors[state])
+        else:
+            unresolved.add(state)
+    return visited, unresolved
 
-proj = angr.Project('./obfuscated')
-cfg = proj.analyses.CFGFast()
-
-# Find dispatcher block (highest in-degree basic block)
-dispatcher = max(cfg.graph.nodes(), key=lambda n: cfg.graph.in_degree(n))
-
-# For each case block, symbolically determine successor
-for block in case_blocks:
-    state = proj.factory.blank_state(addr=block.addr)
-    # ... solve state variable to find real successor
+edges = {0: (1, 2), 1: (3,), 3: (), 9: ()}
+assert summarize_states(0, edges) == ({0, 1, 2, 3}, {2})
 ```
 
 ---
@@ -177,7 +132,7 @@ All computation reduced to `mov` instructions only (Turing-complete via memory-m
 | Approach | Description |
 |---|---|
 | demovfuscator (tool) | Static analysis, recovers original operations from mov patterns |
-| Trace + taint analysis | Run with Pin/DynamoRIO, taint inputs, observe computation |
+| Supplied trace | Track input-dependent operations and record path coverage |
 | Symbolic execution | Treat entire function as constraint system |
 
 ---

@@ -6,22 +6,11 @@ For other original section numbers, use the [entry index](../SKILL.md#references
 
 ### 5.1 VM Architecture
 
-```
-Protected code → bytecode compiler → custom bytecode
-Runtime: VM entry (pushad/pushfd) → fetch → decode → execute → VM exit (popad/popfd)
-```
+Look for a separate virtual instruction stream and state. The usual loop fetches a bytecode instruction, decodes it, runs a handler, and updates the virtual instruction pointer.
 
 ### 5.2 VM Entry Point Identification
 
-```asm
-; Typical VMProtect entry
-pushad                    ; save all registers
-pushfd                    ; save flags
-mov ebp, esp              ; VM stack frame
-sub esp, VM_LOCALS_SIZE   ; allocate VM context
-mov esi, bytecode_addr    ; bytecode instruction pointer
-jmp vm_dispatcher         ; enter VM loop
-```
+Register saves can be clues. On 32-bit x86, a prologue with `pushad` and `pushfd` gains meaning only when the subsequent code initializes virtual state and starts fetching bytecode.
 
 ### 5.3 Handler Table Extraction
 
@@ -40,7 +29,7 @@ jmp vm_dispatcher         ; enter VM loop
 | Method | Description | Tool |
 |---|---|---|
 | Manual handler mapping | Reverse each handler, build ISA spec | IDA + scripting |
-| Trace recording | Record all handler executions, reconstruct program | REVEN, Pin |
+| Supplied trace | Map observed handler executions and record coverage | REVEN, Pin |
 | Symbolic lifting | Symbolically execute handlers, lift to IR | Triton, miasm |
 | Pattern matching | Match handler patterns to known VM families | Custom scripts |
 
@@ -59,132 +48,59 @@ jmp vm_dispatcher         ; enter VM loop
 
 | Pattern | Example | Recovery |
 |---|---|---|
-| XOR loop | `for (i=0; i<len; i++) s[i] ^= key;` | Hook or emulate XOR function |
-| Stack strings | `mov [esp+0], 'H'; mov [esp+1], 'e'; ...` | IDA FLIRT / Ghidra script to reassemble |
+| XOR loop | `for (i=0; i<len; i++) s[i] ^= key;` | Reconstruct the verified byte transform |
+| Stack strings | Adjacent immediate stores | Reconstruct ordered writes on one path |
 | RC4 encrypted | Encrypted blob + RC4 key in binary | Extract key, decrypt offline |
-| AES encrypted | Encrypted blob + AES key derived at runtime | Hook after decryption |
-| Custom encoding | Base64 + XOR + reverse | Trace the decode function, replicate |
+| AES encrypted | Encrypted blob + AES key derived at runtime | Trace key provenance statically or use supplied observations |
+| Custom encoding | Base64 + XOR + reverse | Identify and verify each decoding step on inert bytes |
 
-### 6.2 Automated String Decryption
+### 6.2 Recover a String from Verified Writes
+
+In Ghidra, locate the routine at a verified entry with `getFunctionAt(address)`. If looking it up by name, `getGlobalFunctions(name)` yields candidates to disambiguate by address. Check references with `getReferencesTo(entry)` and verify the call site or stores in disassembly. [Ghidra API](https://ghidra.re/ghidra_docs/api/ghidra/program/flatapi/FlatProgramAPI.html)
+
+For a little-endian stack string, replay only confirmed writes from one path in execution order. Missing bytes leave the requested range unresolved.
 
 ```python
-# Ghidra script: find XOR decryption calls, emulate them
-from ghidra.program.model.symbol import SourceType
+def recover_stack_bytes(writes, start, length):
+    memory = {}
+    for offset, width, value in writes:
+        raw = (value % (1 << (width * 8))).to_bytes(width, "little")
+        memory.update((offset + i, byte) for i, byte in enumerate(raw))
+    result = [memory.get(offset) for offset in range(start, start + length)]
+    return bytes(result) if None not in result else None
 
-decrypt_func = getFunction("decrypt_string")
-refs = getReferencesTo(decrypt_func.getEntryPoint())
-
-for ref in refs:
-    call_addr = ref.getFromAddress()
-    # extract arguments (encrypted buffer ptr, key, length)
-    # emulate decryption, add comment with plaintext
+writes = [(-4, 4, 0x00005858), (-4, 2, 0x4B4F)]
+assert recover_stack_bytes(writes, -4, 3) == b"OK\x00"
+assert recover_stack_bytes(writes, -5, 2) is None
 ```
 
 ---
 
 ## 7. IMPORT HIDING
 
-### 7.1 GetProcAddress + Hash Lookup
-
-```c
-FARPROC resolve(DWORD hash) {
-    // Walk PEB → LDR → InMemoryOrderModuleList
-    // For each DLL, walk export table
-    // Hash each export name, compare with target hash
-    // Return matching function pointer
-}
-```
-
-### 7.2 Recovery
-
-1. Identify the hash algorithm (common: CRC32, djb2, ROR13+ADD)
-2. Compute hashes for all known API names
-3. Build hash → API name lookup table
-4. Annotate resolved calls in IDA/Ghidra
-
-### 7.3 Common Hash Algorithms
-
-| Name | Algorithm | Used By |
-|---|---|---|
-| ROR13 | `hash = (hash >> 13 \| hash << 19) + char` | Metasploit shellcode |
-| djb2 | `hash = hash * 33 + char` | Various malware |
-| CRC32 | Standard CRC32 of function name | Sophisticated packers |
-| FNV-1a | `hash = (hash ^ char) * 0x01000193` | Modern malware |
+In a PE, a sparse import table can reflect linkage or deferred resolution. Follow the indirect call back to its source. If a resolver hashes names, record the accumulator width, byte order, case normalization, seed, and module name handling. Match against available export names and retain collisions until the call site resolves them.
 
 ---
 
 ## 8. ANTI-DISASSEMBLY TRICKS
 
-### 8.1 Techniques
-
-| Trick | Mechanism | Fix |
-|---|---|---|
-| Overlapping instructions | `jmp $+2; db 0xE8` (fake call prefix) | Manual re-analysis from correct offset |
-| Misaligned jumps | Jump into middle of multi-byte instruction | Force IDA to re-analyze at target |
-| Conditional jump pair | `jz $+5; jnz $+3` (always jumps, confuses linear disasm) | Convert to unconditional jmp |
-| Return address manipulation | `push addr; ret` instead of `jmp addr` | Recognize push+ret as jump |
-| Exception-based flow | Trigger exception, real code in handler | Analyze exception handler chain |
-| Call + add [esp] | `call $+5; add [esp], N; ret` (computed jump) | Calculate actual target |
-
-### 8.2 IDA Fixes
-
-```
-Right-click → Undefine (U)
-Right-click → Code (C) at correct offset
-Edit → Patch → Assemble (for permanent fix)
-```
+Compare the decompiler output with raw bytes at verified branch targets. Check instruction mode, branch guards, flags, stack effects, and exception handling before redefining code ranges. Put interpretation changes in analysis annotations and keep original bytes available for comparison. [Binary Analysis Patterns](https://github.com/wshobson/agents/blob/main/plugins/reverse-engineering/skills/binary-analysis-patterns/SKILL.md#control-flow-patterns)
 
 ---
 
 ## 9. DECISION TREE
 
-```
-Obfuscated binary — how to approach?
-│
-├─ Can you run it?
-│  ├─ Yes → Dynamic analysis first
-│  │  ├─ Set BP on interesting APIs (file, network, crypto)
-│  │  ├─ Trace execution to understand real behavior
-│  │  └─ Dump decrypted code/strings at runtime
-│  │
-│  └─ No (embedded/firmware/exotic arch) → Static only
-│     └─ Identify obfuscation type from patterns below
-│
-├─ What does the code look like?
-│  │
-│  ├─ Giant flat switch/dispatcher loop?
-│  │  ├─ State variable drives control flow → CFF
-│  │  │  └─ Use D-810 or symbolic deflattening
-│  │  └─ Bytecode fetch-decode-execute → VM protection
-│  │     └─ Extract handlers, build disassembler
-│  │
-│  ├─ Only mov instructions?
-│  │  └─ movfuscator → demovfuscator tool
-│  │
-│  ├─ XOR/ADD loop writing to .text section?
-│  │  └─ SMC → breakpoint after decode, dump
-│  │
-│  ├─ Impossible conditions in branches?
-│  │  └─ Opaque predicates → Z3 proving or pattern removal
-│  │
-│  ├─ Disassembly looks wrong / functions overlap?
-│  │  └─ Anti-disassembly → manual re-analysis at correct offsets
-│  │
-│  ├─ No readable strings?
-│  │  └─ String encryption → hook decrypt function or emulate
-│  │
-│  ├─ No imports in IAT?
-│  │  └─ Import hiding → identify hash, build lookup table
-│  │
-│  └─ pushad/pushfd → complex code → popad/popfd?
-│     └─ VM protector entry/exit → full VM analysis
-│
-└─ What tool to use?
-   ├─ Known protector (VMProtect/Themida) → specific deprotection guide
-   ├─ Custom obfuscation → combine: IDA scripting + Triton + manual
-   ├─ CTF challenge → angr symbolic execution often fastest
-   └─ Malware analysis → dynamic (debugger + API monitor) first
-```
+1. Preserve the original bytes. Identify file format, architecture or language, and the behavior or output in question. Start with static inspection for untrusted input.
+2. Choose the smallest analysis supported by the evidence.
 
----
+| Observation | First check |
+|---|---|
+| JavaScript source map, minified code, or module table | Check the [JavaScript branch](./javascript.md). |
+| Raw legacy BIOS boot sector | Verify the sector layout and use the [16-bit reference](./16-bit-boot-sector.md). |
+| Suspicious branch or unused computation | Compare instruction semantics and observable effects. See [opaque predicates](./01-junk-code-opaque-predicates.md#12-opaque-predicates). |
+| Large switch or shared dispatcher | Track the selector and check compiler-generated switches. See [flattened control flow](./01-junk-code-opaque-predicates.md#3-control-flow-flattening-cff). |
+| Separate bytecode stream and evolving virtual state | Map [the observed handlers](#53-handler-table-extraction) and their effects. |
+| Repeated buffer writes, unreadable strings, or sparse imports | Follow the buffer or call target to its consumer. See [strings](#6-string-encryption) and [imports](#7-import-hiding). |
+| Conflicting disassembly | Recheck raw bytes, instruction mode, and verified branch targets. |
 
+3. If static evidence leaves a gap, evaluate the smallest relevant expression on inert data or compare against a supplied trace. Record the input range, the transformation or inference, and the check. Mark uncovered paths as unresolved. [Static analysis workflow](https://github.com/guelfoweb/malware-analysis-static/blob/main/SKILL.md#case-layout)
