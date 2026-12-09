@@ -18,7 +18,7 @@ Read only the reference matching the current question.
 | Current question | Read |
 |---|---|
 | What token structure or claims are present? | [Format and decoding](./references/jwt-format.md) |
-| Unsigned acceptance, algorithm confusion, weak HMAC key | [Signature policy](./references/jwt-signature-policy.md) |
+| Unsigned acceptance, algorithm confusion, weak HMAC key, ECDSA zero-signature | [Signature policy](./references/jwt-signature-policy.md) |
 | Key lookup or remote key trust: `kid`, `jku`, `x5u` | [Key selection](./references/jwt-key-selection.md) |
 | Issuer, audience, token kind, expiration, revocation | [Claims and lifecycle](./references/jwt-claims-lifecycle.md) |
 | URL, script, history, or logging exposure | [Token exposure](./references/token-exposure.md) |

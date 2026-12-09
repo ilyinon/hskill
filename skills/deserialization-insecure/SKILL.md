@@ -33,3 +33,4 @@ Choose the reference matching the current step; do not preload the catalog. Orig
 | 9. .NET DESERIALIZATION; 10. NODE.JS DESERIALIZATION; RUBY DESERIALIZATION; .NET DESERIALIZATION | [Read](./references/03-net-deserialization.md) |
 | NODE.JS DESERIALIZATION; 11. RUBY DESERIALIZATION; 12. .NET DESERIALIZATION; 13. NODE.JS DESERIALIZATION | [Read](./references/04-node-js-deserialization.md) |
 | Advanced: Java Gadget Chains & Cross-Language Deserialization Deep Dive | [Read](./JAVA_GADGET_CHAINS.md) |
+| Fastjson autoType: ≤1.2.47 cache bypass, CVE-2022-25845 Throwable bypass, SafeMode | [Read](./references/fastjson-autotype.md) |

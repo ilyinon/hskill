@@ -26,3 +26,4 @@ For other sections, use the [entry index](../SKILL.md#references).
 | [CyberChef](https://github.com/gchq/CyberChef) | Inspect encoding layers with From Base64, From Hex, or From Morse Code. For Caesar, use ROT13 Brute Force and check shift zero separately. |
 | [xortool](https://github.com/hellman/xortool#usage) | Analyze repeating XOR periods and test byte-frequency hypotheses. |
 | [quipqiup](https://quipqiup.com) | Rank candidates for a monoalphabetic substitution puzzle. |
+| [Ciphey](https://github.com/bee-san/Ciphey) | Automated solver: searches decoder chains (Base64/Hex/Morse, Caesar, Atbash, Vigenère with key recovery, rail fence) without knowing the cipher. Use `-r 'flag\{'` to accept only a crib match, `-d` to take the first plaintext candidate, `-f` for file input. Near-miss keys (Vigenère in particular) can pass its English check — still validate against known plaintext. Original Python 5.x remains on [PyPI](https://pypi.org/project/ciphey/). |

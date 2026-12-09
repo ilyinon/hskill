@@ -31,11 +31,19 @@ curl https://target/app.js | grep -oE '(/api|/rest|/graphql)[^"'\'' ]+' | sort -
 /swagger.json
 /openapi.json
 /api-docs
+/v2/api-docs
+/v3/api-docs
+/swagger-ui.html
+/swagger-resources
 /docs
 /.well-known/
 /graphql
 /gql
 ```
+
+Library defaults differ: springfox serves `/api-docs` (Swagger 1.x) and `/v2/api-docs` (2.0); springdoc serves `/v3/api-docs`, `/v3/api-docs.yaml`, and `/swagger-ui.html` ([springfox](https://springfox.github.io/springfox/docs/current/), [springdoc](https://springdoc.org/getting-started.html)). Both paths are overridable by config, so a miss is not conclusive.
+
+API-aware route brute force with parameterized-route wordlists built from internet-wide Swagger scans: [kiterunner](https://github.com/assetnote/kiterunner) (`kr scan target.com -A=apiroutes-210228:20000 -x 10`).
 
 ### Version and product drift
 

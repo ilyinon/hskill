@@ -74,6 +74,12 @@ Intel CET adds two mechanisms:
 - JOP with ENDBR-prefixed gadgets
 - Target structures outside CFI scope (modprobe_path, function pointer arrays)
 
+### Shadow-stack caveat: sigreturn restores SSP
+
+The kernel treats the shadow stack as part of the signal context: on signal entry it saves SSP, and `rt_sigreturn` restores RIP/RSP/SSP **from the signal frame on the regular stack** — memory the attacker can forge. If a forged `rt_sigframe` can be placed (stack overflow writing a fake frame, or an arbitrary write), SSP is reset to an attacker-chosen value and classic ROP resumes; the shadow stack is not an absolute barrier. Recent academic work ("Crashing Through Defenses: Exploiting Segfaults and Chaining around Intel CET", IEEE S&P 2026) chains sigframe pivoting with crafted signal handlers (bSFOP) to groom the shadow stack and defeat CET in practice.
+
+- Source: <https://syssec.cispa.de/papers/sfop-ieeesp2026.pdf>
+
 ---
 
 ## 9. MTE (Memory Tagging Extension, ARM)
@@ -140,6 +146,7 @@ Binary analysis: checksec output
 │
 ├── CET (shadow stack)?
 │   ├── ROP blocked → data-only attack or JOP
+│   ├── Forged signal frame → rt_sigreturn resets SSP → classic ROP again
 │   └── ENDBR-gadget chaining
 │
 └── MTE (ARM)?

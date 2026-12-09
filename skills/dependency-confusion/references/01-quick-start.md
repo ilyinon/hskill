@@ -40,6 +40,7 @@ This is a **supply-chain** class issue: impact is often **broad** (many consumer
 | **Maven** | `pom.xml` | **Repository** declaration **order** and **mirror** settings; a public repo publishing the same `groupId:artifactId` under a higher version can win if policy allows. |
 | **Composer** | `composer.json` | **Packagist** is default; private packages without **`repositories`**/`canonical` discipline may collide with public names. |
 | **Docker** | `FROM`, image tags | **Typosquatting** on container registries (e.g. public hub) for images with names similar to internal base images. |
+| **NuGet** | `*.csproj`, `nuget.config` | With multiple `<packageSources>`, a package can be downloaded from **any** configured feed; Microsoft recommends `<packageSourceMapping>` to pin packages to trusted sources against exactly this class of attack ([security best practices](https://learn.microsoft.com/en-us/nuget/concepts/security-best-practices)). |
 
 ---
 
@@ -50,6 +51,7 @@ This is a **supply-chain** class issue: impact is often **broad** (many consumer
 - Committed **`package.json`**, **`requirements.txt`**, **`Gemfile`**, **`pom.xml`**, **`composer.json`** in repos or forks.
 - **JavaScript source maps**, bundled assets, or **error stack traces** referencing package paths.
 - **`.npmrc`**, **`.pypirc`**, **CI logs** showing install URLs or mirror endpoints.
+- **`nuget.config`** committed with `<packageSources>` (and no `<packageSourceMapping>`) revealing internal feed URLs ([Microsoft docs](https://learn.microsoft.com/en-us/nuget/concepts/security-best-practices)).
 - **Issue trackers**, **gist snippets**, and **dependency graphs** from SBOM exports.
 
 **Check public squatting / claimability (read-only)**

@@ -30,4 +30,5 @@ Choose the reference matching the current step; do not preload the catalog. Orig
 |---|---|
 | 1. DISCOVERY — PORT SCANNING; 2. REDIS (PORT 6379); 3. RSYNC (PORT 873); 4. PHP-FPM / FASTCGI (PORT 9000); 5. GHOSTCAT — AJP (PORT 8009) — CVE-2020-1938 | [Read](./references/01-discovery-port-scanning.md) |
 | 6. HADOOP YARN RESOURCEMANAGER (PORT 8088); 7. H2 DATABASE CONSOLE; 8. QUICK REFERENCE; 9. REVERSE PROXY MISCONFIGURATION | [Read](./references/02-hadoop-yarn-resourcemanager-port-8088.md) |
+| Cloud-native unauth defaults — Docker daemon API (2375/2376), etcd (2379), Apache Solr (8983) | [Read](./references/03-cloud-native-unauth-interfaces.md) |
 | Advanced: PORT / SERVICE EXPLOITATION MATRIX | [Read](./PORT_SERVICE_MATRIX.md) |

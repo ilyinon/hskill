@@ -42,6 +42,8 @@ Loading `torch.load('model.pt')` executes the embedded command. Applies to:
 | `.safetensors` | **Safe** — tensor-only format, no code execution | Preferred format |
 | `.onnx` | **Safe** — graph definition only, no arbitrary code | Preferred for inference |
 
+> **Version note:** PyTorch 2.6 changed the `torch.load` default to `weights_only=True`, so on ≥ 2.6 arbitrary classes are no longer unpickled by default ([torch.load docs, 2.6](https://docs.pytorch.org/docs/2.6/generated/torch.load.html)). Pickle payloads still achieve RCE against targets pinned to PyTorch < 2.6 or code that explicitly passes `weights_only=False`.
+
 ### 1.2 Hugging Face Model Poisoning
 
 ```

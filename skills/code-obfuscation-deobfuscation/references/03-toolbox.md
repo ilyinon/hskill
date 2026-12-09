@@ -18,3 +18,7 @@ For other original section numbers, use the [entry index](../SKILL.md#references
 | Capstone | Disassembly library | Custom tooling |
 | IDA FLIRT | Function signature matching | Identify library code in stripped binaries |
 | Binary Ninja | Alternative disassembler with MLIL/HLIL | Automated analysis |
+| Detect It Easy (DIE) | Pack/protector/compiler identification via signatures + entropy | First-pass triage of packed/protected samples before deeper RE |
+| Scylla | Post-unpack process dump + IAT reconstruction (rebuild imports) | Rebuilding a valid import table after manual unpacking |
+
+Sources: [horsicq/Detect-It-Easy](https://github.com/horsicq/Detect-It-Easy), [NtQuery/Scylla](https://github.com/NtQuery/Scylla)

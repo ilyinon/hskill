@@ -46,3 +46,13 @@ Load when:
 ## Solving decisions
 
 For unclear prerequisites or failed attempts, use [diagnostics](./references/diagnostics.md). Read the [worked case](./references/worked-cases.md) when a change of approach needs an example; recheck its assumptions.
+
+## References
+
+Read only the reference matching the current question.
+
+| Current need | Read |
+|---|---|
+| Unclear prerequisites or failed attempts | [Diagnostics](./references/diagnostics.md) |
+| Change of approach needing a worked example | [Worked cases](./references/worked-cases.md) |
+| Signature wrapping XSW #1–#8, removal/fail-open, certificate faking, recipient confusion, CVE-2024-45409, XXE/XSLT | [Signature trust attacks](./references/signature-trust-attacks.md) |

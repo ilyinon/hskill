@@ -35,6 +35,37 @@ firefox https://target.com
 # → Add: IP, Port, Protocol, Key file (.pem)
 ```
 
+QUIC/HTTP3 derives its keys from the same TLS 1.3 handshake, so the same
+(Pre)-Master-Secret log file also decrypts QUIC captures — no extra setting
+([Wireshark TLS wiki](https://wiki.wireshark.org/TLS)). QUIC *Initial* packets
+are readable even without a key log: their protection keys derive from a public
+version-specific salt and the client's Destination Connection ID
+([RFC 9001 §5.2](https://www.rfc-editor.org/rfc/rfc9001#section-5.2)), so the
+ClientHello is visible in any capture. Filter with `quic`.
+
+### TLS Client Fingerprinting (JA3 / JA4)
+
+Group encrypted connections by client without decrypting. JA3 hashes five
+ClientHello fields (version, ciphers, extensions, curves, point formats) into
+an MD5 ([salesforce/ja3](https://github.com/salesforce/ja3)); JA4 is the newer
+FoxIO specification with a readable field layout
+([FoxIO-LLC/ja4](https://github.com/FoxIO-LLC/ja4)).
+
+Wireshark computes both from ClientHello packets; display filter fields are
+`tls.handshake.ja3`/`ja3_full` (since 3.6.0) and `tls.handshake.ja4`/`ja4_r`
+(since 4.2.0) — candidate, verify field availability against your Wireshark
+version ([display filter reference](https://www.wireshark.org/docs/dfref/t/tls.html)).
+
+```bash
+# One fingerprint per client in a capture:
+tshark -r capture.pcap -Y "tls.handshake.type==1" \
+  -T fields -e ip.src -e tls.handshake.ja3 | sort -u
+```
+
+One unfamiliar fingerprint repeated across many hosts is a C2/beacon lead;
+proxies and antivirus can share a fingerprint, so corroborate before
+attributing it to malware.
+
 ### DNS — Tunneling Detection
 
 ```bash

@@ -1,6 +1,6 @@
 # JWT signature and algorithm policy
 
-Read for unsigned-token acceptance, asymmetric/HMAC key confusion, or weak HMAC keys. Confirm the configured algorithm policy first. Status and limits: see the named record in the [verification registry](../../hack/verification.json). Records: `jwt-algorithm-policy`, `jwt-key-confusion`.
+Read for unsigned-token acceptance, asymmetric/HMAC key confusion, weak HMAC keys, or ECDSA verification bypass. Confirm the configured algorithm policy first. Status and limits: see the named record in the [verification registry](../../hack/verification.json). Records: `jwt-algorithm-policy`, `jwt-key-confusion`.
 
 ## 2. ATTACK 1 — ALGORITHM NONE (alg:none)
 
@@ -72,3 +72,16 @@ python3 jwt_tool.py JWT_TOKEN -C -d /path/to/wordlist.txt
 secret, password, 123456, qwerty, changeme, your-256-bit-secret,
 APP_NAME, app_name, production, jwt_secret, SECRET_KEY
 ```
+
+
+## ECDSA zero-signature acceptance (CVE-2022-21449, "psychic signatures")
+
+Java 15–18 before the April 2022 Critical Patch Update omitted the ECDSA verification checks that r and s must both be ≥ 1 and < n: an all-zero signature verifies as valid for any message and any public key when the runtime delegates ECDSA to the JCA provider. The same flaw forges SAML assertions, OIDC id_tokens, TLS certificates, and WebAuthn assertions on affected runtimes.
+
+**Test (candidate — verify against target Java version):**
+
+1. Capture a baseline JWT signed with ES256/ES384/ES512 and confirm the verifier requires that algorithm (RS256/HS256 targets are unaffected).
+2. Replace the signature segment with base64url of all-zero bytes of the algorithm's length (ES256 → 64 × 0x00; JWTs use raw IEEE P1363 encoding); keep header and payload unchanged.
+3. Acceptance of the blank signature = unpatched Java verifier; correct rejection proves the checks exist.
+
+Sources: Neil Madden (discoverer) — <https://neilmadden.blog/2022/04/19/psychic-signatures-in-java/> ; OpenJDK advisory — <https://openjdk.java.net/groups/vulnerability/advisories/2022-04-19> ; GHSA-cj8x-r9fp-q656 — <https://github.com/advisories/GHSA-cj8x-r9fp-q656>

@@ -17,6 +17,8 @@ High-value paths to probe first (GET or HEAD, respect rate limits):
 /.hg/requires
 /.bzr/README
 /.DS_Store
+/.idea/workspace.xml
+/.vscode/sftp.json
 /.env
 ```
 
@@ -66,6 +68,10 @@ A **403 on the directory** plus **200 on `HEAD`** is a candidate. Confirm authen
 | `.git/refs/heads/*` | Branch tips, commit SHAs |
 | `.git/packed-refs` | Packed branch/tag refs |
 | `.git/objects/**` | Object blobs for reconstruction |
+
+### Smart HTTP endpoints (server-side Git)
+
+When `/.git/` file probes are blocked but the application (or a co-hosted service) serves Git over smart HTTP, ref discovery is `GET $GIT_URL/info/refs?service=git-upload-pack` and the fetch is `POST $GIT_URL/git-upload-pack` ([gitprotocol-http](https://git-scm.com/docs/gitprotocol-http)). An anonymous `git clone <repo-url>.git` may succeed where individual file URLs 403/404 — test clone access against any repository URL the target exposes, within scope.
 
 ---
 
@@ -131,6 +137,12 @@ Probe (adjust for app root and naming conventions):
 /config.php.bak
 /.config.php.swp
 ```
+
+### IDE and editor artifacts
+
+- **`/.idea/workspace.xml`** — JetBrains workspace settings (VCS/history state, changed-file list); **`/.idea/dataSources.ids`** has carried database connection details in real disclosures ([HackerOne #80990](https://hackerone.com/reports/80990), [Invicti](https://www.invicti.com/web-application-vulnerabilities/jetbrains-idea-project-directory)).
+- **`/.vscode/sftp.json`** — VS Code SFTP-extension config storing deploy host, username, and sometimes plaintext passwords; actively scanned on the internet ([SANS ISC](https://isc.sans.edu/diary/Hackers+Love+This+VSCode+Extension%3A+What+You+Can+Do+to+Stay+Safe/29610)).
+- Probe both on app root and parent paths; treat any 200 as candidate exposure pending content inspection and a nonexistent-path control.
 
 ### Web server misconfiguration signal (example: NGINX)
 

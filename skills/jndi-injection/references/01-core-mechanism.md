@@ -196,7 +196,7 @@ GraphQL variables   SOAP/XML elements     JSON values
 ### Affected Versions
 
 - Log4j2 2.0-beta9 through 2.14.1
-- Fixed in 2.15.0 (partial), fully fixed in 2.17.0
+- Fixed in 2.15.0 (partial); lookups disabled by default from 2.16.0. **Correction:** NOT "fully fixed in 2.17.0" — CVE-2021-44832 (JDBC Appender RCE; requires attacker write access to logging config) affects `>= 2.13.0, < 2.17.1`, patched in 2.17.1 (Java 8+), 2.12.4 (Java 7), 2.3.2 (Java 6). Safe floor for the whole Log4Shell family: 2.17.1 / 2.12.4 / 2.3.2 ([GHSA-8489-44mv-ggj8](https://github.com/advisories/GHSA-8489-44mv-ggj8), [NVD CVE-2021-44832](https://nvd.nist.gov/vuln/detail/CVE-2021-44832))
 - Log4j 1.x is NOT affected (different lookup mechanism)
 
 ---

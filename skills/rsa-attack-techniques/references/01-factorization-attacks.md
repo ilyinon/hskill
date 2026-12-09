@@ -29,6 +29,7 @@ Also load [RSA_ATTACK_CATALOG.md](../RSA_ATTACK_CATALOG.md) when you need:
 | Partial p knowledge | Coppersmith small roots | SageMath |
 | Same n, different e | Common modulus | Extended GCD |
 | Multiple n values | Batch GCD (shared factor) | Python/SageMath |
+| Key from Infineon RSALib (TPM, smart card, YubiKey 4 < 4.3.5 PGP) | ROCA fingerprint, then factor | [crocs-muni/roca](https://github.com/crocs-muni/roca), `RsaCtfTool --isroca` |
 | Padding error oracle | Bleichenbacher | Custom script |
 | LSB parity oracle | LSB oracle attack | Custom script |
 | Fault in CRT computation | RSA-CRT fault | Single faulty signature |
@@ -100,6 +101,10 @@ def batch_gcd(moduli):
             results[i] = (g, n // g)
     return results
 ```
+
+### 1.5 Weak Key Generation: ROCA (CVE-2017-15361)
+
+Infineon's RSALib (TPM firmware, smart cards, YubiKey 4 before 4.3.5 for on-chip OpenPGP/PIV keys, BitLocker with TPM 1.2) built primes of the form p = k·M + (65537·a mod M), where M is the product of the first n small primes — low-entropy keys. 512/1024/2048-bit RSALib keys are considered vulnerable to practical factorization (Coppersmith-method variant; full recovery reported in weeks to months). Fingerprint first — it takes microseconds: test whether the discrete log of the public exponent (base 65537) mod M exists; Pohlig–Hellman makes this fast because M is smooth. Checkers: [crocs-muni/roca](https://github.com/crocs-muni/roca); [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool) has `--isroca`. [NVD CVE-2017-15361](https://nvd.nist.gov/vuln/detail/CVE-2017-15361) · [Wikipedia: ROCA vulnerability](https://en.wikipedia.org/wiki/ROCA_vulnerability)
 
 ---
 

@@ -52,6 +52,12 @@ Look for:
 - If GraphQL batching changes auth or rate behavior: [api auth and jwt abuse](../api-auth-and-jwt-abuse/SKILL.md)
 - If endpoint discovery is incomplete: [api recon and docs](../api-recon-and-docs/SKILL.md)
 
+## 5. TOOLING AND BATCHING
+
+| Need | Read |
+|---|---|
+| Schema recovery without introspection; batching payloads and detection | [tooling and batching](./references/tooling-and-batching.md) |
+
 ## Solving decisions
 
 For unclear prerequisites or failed attempts, use [diagnostics](./references/diagnostics.md). Read the [worked case](./references/worked-cases.md) when a change of approach needs an example; recheck its assumptions.

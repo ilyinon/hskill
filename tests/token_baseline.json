@@ -1,6 +1,6 @@
 {
-  "skills": 106,
-  "markdown_files": 617,
+  "skills": 110,
+  "markdown_files": 638,
   "full_yaml_validation": true,
   "errors": [],
   "warnings": [],
@@ -8,19 +8,35 @@
   "entry_tokens": [
     {
       "skill": "hack",
-      "tokens": 1043
+      "tokens": 1208
+    },
+    {
+      "skill": "can-bus-uds",
+      "tokens": 964
     },
     {
       "skill": "api-sec",
       "tokens": 736
     },
     {
+      "skill": "api-recon-and-docs",
+      "tokens": 697
+    },
+    {
+      "skill": "orm-search-injection",
+      "tokens": 685
+    },
+    {
+      "skill": "injection-checking",
+      "tokens": 675
+    },
+    {
       "skill": "ghost-bits-cast-attack",
       "tokens": 656
     },
     {
-      "skill": "injection-checking",
-      "tokens": 649
+      "skill": "saml-sso-assertion-attacks",
+      "tokens": 651
     },
     {
       "skill": "path-traversal-lfi",
@@ -35,36 +51,44 @@
       "tokens": 615
     },
     {
+      "skill": "ssti-server-side-template-injection",
+      "tokens": 594
+    },
+    {
       "skill": "xxe-xml-external-entity",
       "tokens": 589
+    },
+    {
+      "skill": "deserialization-insecure",
+      "tokens": 576
+    },
+    {
+      "skill": "code-obfuscation-deobfuscation",
+      "tokens": 571
     },
     {
       "skill": "sqli-sql-injection",
       "tokens": 556
     },
     {
-      "skill": "ssti-server-side-template-injection",
-      "tokens": 555
-    },
-    {
       "skill": "csrf-cross-site-request-forgery",
       "tokens": 542
-    },
-    {
-      "skill": "deserialization-insecure",
-      "tokens": 534
-    },
-    {
-      "skill": "saml-sso-assertion-attacks",
-      "tokens": 533
     },
     {
       "skill": "ssrf-server-side-request-forgery",
       "tokens": 532
     },
     {
-      "skill": "api-recon-and-docs",
+      "skill": "graphql-and-hidden-parameters",
+      "tokens": 524
+    },
+    {
+      "skill": "osint-media-search",
       "tokens": 518
+    },
+    {
+      "skill": "unauthorized-access-common-services",
+      "tokens": 511
     },
     {
       "skill": "stack-overflow-and-rop",
@@ -77,6 +101,10 @@
     {
       "skill": "upload-insecure-files",
       "tokens": 508
+    },
+    {
+      "skill": "steganography-techniques",
+      "tokens": 506
     },
     {
       "skill": "idor-broken-object-authorization",
@@ -119,8 +147,8 @@
       "tokens": 477
     },
     {
-      "skill": "graphql-and-hidden-parameters",
-      "tokens": 474
+      "skill": "classical-cipher-analysis",
+      "tokens": 470
     },
     {
       "skill": "windows-privilege-escalation",
@@ -129,10 +157,6 @@
     {
       "skill": "ios-pentesting-tricks",
       "tokens": 464
-    },
-    {
-      "skill": "unauthorized-access-common-services",
-      "tokens": 463
     },
     {
       "skill": "lattice-crypto-attacks",
@@ -145,6 +169,14 @@
     {
       "skill": "windows-av-evasion",
       "tokens": 460
+    },
+    {
+      "skill": "jwt-oauth-token-attacks",
+      "tokens": 459
+    },
+    {
+      "skill": "ransomware-file-recovery",
+      "tokens": 459
     },
     {
       "skill": "network-protocol-attacks",
@@ -171,10 +203,6 @@
       "tokens": 452
     },
     {
-      "skill": "jwt-oauth-token-attacks",
-      "tokens": 452
-    },
-    {
       "skill": "container-escape-techniques",
       "tokens": 451
     },
@@ -195,15 +223,15 @@
       "tokens": 448
     },
     {
-      "skill": "code-obfuscation-deobfuscation",
-      "tokens": 447
-    },
-    {
       "skill": "email-header-injection",
       "tokens": 445
     },
     {
       "skill": "http2-specific-attacks",
+      "tokens": 444
+    },
+    {
+      "skill": "memory-forensics-volatility",
       "tokens": 444
     },
     {
@@ -240,10 +268,6 @@
     },
     {
       "skill": "android-pentesting-tricks",
-      "tokens": 436
-    },
-    {
-      "skill": "classical-cipher-analysis",
       "tokens": 436
     },
     {
@@ -348,7 +372,7 @@
     },
     {
       "skill": "vm-and-bytecode-reverse",
-      "tokens": 399
+      "tokens": 403
     },
     {
       "skill": "jndi-injection",
@@ -367,20 +391,12 @@
       "tokens": 393
     },
     {
-      "skill": "steganography-techniques",
-      "tokens": 392
+      "skill": "osint-geolocation",
+      "tokens": 390
     },
     {
       "skill": "linux-security-bypass",
       "tokens": 389
-    },
-    {
-      "skill": "memory-forensics-volatility",
-      "tokens": 388
-    },
-    {
-      "skill": "osint-media-search",
-      "tokens": 382
     },
     {
       "skill": "web-cache-deception",
@@ -403,16 +419,16 @@
       "tokens": 368
     },
     {
-      "skill": "osint-geolocation",
-      "tokens": 358
-    },
-    {
       "skill": "http-parameter-pollution",
       "tokens": 349
     },
     {
       "skill": "business-logic-vuln",
       "tokens": 331
+    },
+    {
+      "skill": "dotenv-set-key-injection",
+      "tokens": 285
     },
     {
       "skill": "csv-formula-injection",
@@ -530,7 +546,7 @@
     },
     {
       "path": "ai-ml-security/references/01-model-supply-chain-attacks.md",
-      "tokens": 1718
+      "tokens": 1815
     },
     {
       "path": "ai-ml-security/references/02-model-stealing-extraction.md",
@@ -562,7 +578,7 @@
     },
     {
       "path": "android-pentesting-tricks/references/02-root-detection-bypass.md",
-      "tokens": 1460
+      "tokens": 1566
     },
     {
       "path": "android-pentesting-tricks/references/diagnostics.md",
@@ -630,7 +646,7 @@
     },
     {
       "path": "api-recon-and-docs/SKILL.md",
-      "tokens": 518
+      "tokens": 697
     },
     {
       "path": "api-recon-and-docs/references/diagnostics.md",
@@ -754,7 +770,7 @@
     },
     {
       "path": "binary-protection-bypass/references/02-canary-bypass.md",
-      "tokens": 1482
+      "tokens": 1691
     },
     {
       "path": "binary-protection-bypass/references/diagnostics.md",
@@ -845,24 +861,28 @@
       "tokens": 323
     },
     {
+      "path": "can-bus-uds/SKILL.md",
+      "tokens": 964
+    },
+    {
       "path": "classical-cipher-analysis/SKILL.md",
-      "tokens": 436
+      "tokens": 470
     },
     {
       "path": "classical-cipher-analysis/references/01-cipher-identification-methodology.md",
-      "tokens": 1723
+      "tokens": 1470
     },
     {
       "path": "classical-cipher-analysis/references/02-caesar-rot-ciphers.md",
-      "tokens": 1672
+      "tokens": 1683
     },
     {
       "path": "classical-cipher-analysis/references/03-hill-cipher.md",
-      "tokens": 1486
+      "tokens": 2043
     },
     {
       "path": "classical-cipher-analysis/references/04-decision-tree.md",
-      "tokens": 959
+      "tokens": 746
     },
     {
       "path": "classical-cipher-analysis/references/diagnostics.md",
@@ -870,7 +890,7 @@
     },
     {
       "path": "classical-cipher-analysis/references/worked-cases.md",
-      "tokens": 253
+      "tokens": 283
     },
     {
       "path": "clickjacking/SKILL.md",
@@ -918,23 +938,31 @@
     },
     {
       "path": "code-obfuscation-deobfuscation/SKILL.md",
-      "tokens": 447
+      "tokens": 571
     },
     {
       "path": "code-obfuscation-deobfuscation/references/01-junk-code-opaque-predicates.md",
-      "tokens": 1576
+      "tokens": 1336
     },
     {
       "path": "code-obfuscation-deobfuscation/references/02-vm-protection-vmprotect-themida-code-virtualizer.md",
-      "tokens": 1710
+      "tokens": 1366
     },
     {
       "path": "code-obfuscation-deobfuscation/references/03-toolbox.md",
-      "tokens": 257
+      "tokens": 367
+    },
+    {
+      "path": "code-obfuscation-deobfuscation/references/16-bit-boot-sector.md",
+      "tokens": 418
     },
     {
       "path": "code-obfuscation-deobfuscation/references/diagnostics.md",
-      "tokens": 340
+      "tokens": 405
+    },
+    {
+      "path": "code-obfuscation-deobfuscation/references/javascript.md",
+      "tokens": 420
     },
     {
       "path": "code-obfuscation-deobfuscation/references/worked-cases.md",
@@ -954,7 +982,7 @@
     },
     {
       "path": "container-escape-techniques/references/02-runtime-vulnerabilities.md",
-      "tokens": 957
+      "tokens": 1895
     },
     {
       "path": "container-escape-techniques/references/diagnostics.md",
@@ -1098,7 +1126,7 @@
     },
     {
       "path": "defi-attack-patterns/references/02-governance-attacks.md",
-      "tokens": 1615
+      "tokens": 1772
     },
     {
       "path": "defi-attack-patterns/references/diagnostics.md",
@@ -1114,7 +1142,7 @@
     },
     {
       "path": "dependency-confusion/references/01-quick-start.md",
-      "tokens": 1791
+      "tokens": 1919
     },
     {
       "path": "dependency-confusion/references/02-defense.md",
@@ -1134,7 +1162,7 @@
     },
     {
       "path": "deserialization-insecure/SKILL.md",
-      "tokens": 534
+      "tokens": 576
     },
     {
       "path": "deserialization-insecure/references/01-traffic-fingerprinting-is-it-deserialization.md",
@@ -1155,6 +1183,10 @@
     {
       "path": "deserialization-insecure/references/diagnostics.md",
       "tokens": 367
+    },
+    {
+      "path": "deserialization-insecure/references/fastjson-autotype.md",
+      "tokens": 1294
     },
     {
       "path": "deserialization-insecure/references/worked-cases.md",
@@ -1179,6 +1211,22 @@
     {
       "path": "dns-rebinding-attacks/references/worked-cases.md",
       "tokens": 262
+    },
+    {
+      "path": "dotenv-set-key-injection/SKILL.md",
+      "tokens": 285
+    },
+    {
+      "path": "dotenv-set-key-injection/references/diagnostics.md",
+      "tokens": 284
+    },
+    {
+      "path": "dotenv-set-key-injection/references/legacy-playbook.md",
+      "tokens": 466
+    },
+    {
+      "path": "dotenv-set-key-injection/references/worked-cases.md",
+      "tokens": 307
     },
     {
       "path": "email-header-injection/SKILL.md",
@@ -1210,7 +1258,7 @@
     },
     {
       "path": "expression-language-injection/references/01-detection-polyglot-probes.md",
-      "tokens": 1817
+      "tokens": 2098
     },
     {
       "path": "expression-language-injection/references/02-detection-methodology.md",
@@ -1298,11 +1346,15 @@
     },
     {
       "path": "graphql-and-hidden-parameters/SKILL.md",
-      "tokens": 474
+      "tokens": 524
     },
     {
       "path": "graphql-and-hidden-parameters/references/diagnostics.md",
       "tokens": 367
+    },
+    {
+      "path": "graphql-and-hidden-parameters/references/tooling-and-batching.md",
+      "tokens": 1007
     },
     {
       "path": "graphql-and-hidden-parameters/references/worked-cases.md",
@@ -1326,11 +1378,11 @@
     },
     {
       "path": "hack/ROUTING.md",
-      "tokens": 1310
+      "tokens": 1455
     },
     {
       "path": "hack/SKILL.md",
-      "tokens": 1043
+      "tokens": 1208
     },
     {
       "path": "hack/SOLVING.md",
@@ -1358,7 +1410,7 @@
     },
     {
       "path": "hack/references/evidence-state.md",
-      "tokens": 574
+      "tokens": 632
     },
     {
       "path": "hack/references/executable-models.md",
@@ -1379,6 +1431,10 @@
     {
       "path": "hack/references/staged-progress.md",
       "tokens": 347
+    },
+    {
+      "path": "hack/references/time-budget.md",
+      "tokens": 443
     },
     {
       "path": "hack/references/tool-contracts.md",
@@ -1410,7 +1466,7 @@
     },
     {
       "path": "heap-exploitation/HOUSE_OF_TECHNIQUES.md",
-      "tokens": 2582
+      "tokens": 3232
     },
     {
       "path": "heap-exploitation/IO_FILE_EXPLOITATION.md",
@@ -1518,7 +1574,7 @@
     },
     {
       "path": "injection-checking/SKILL.md",
-      "tokens": 649
+      "tokens": 675
     },
     {
       "path": "injection-checking/references/diagnostics.md",
@@ -1538,7 +1594,7 @@
     },
     {
       "path": "insecure-source-code-management/references/legacy-playbook.md",
-      "tokens": 1356
+      "tokens": 1690
     },
     {
       "path": "insecure-source-code-management/references/worked-cases.md",
@@ -1578,7 +1634,7 @@
     },
     {
       "path": "jndi-injection/references/01-core-mechanism.md",
-      "tokens": 1740
+      "tokens": 1932
     },
     {
       "path": "jndi-injection/references/02-other-jndi-sinks-beyond-log4j.md",
@@ -1594,7 +1650,7 @@
     },
     {
       "path": "jwt-oauth-token-attacks/SKILL.md",
-      "tokens": 452
+      "tokens": 459
     },
     {
       "path": "jwt-oauth-token-attacks/references/01-jwt-anatomy.md",
@@ -1622,7 +1678,7 @@
     },
     {
       "path": "jwt-oauth-token-attacks/references/jwt-signature-policy.md",
-      "tokens": 870
+      "tokens": 1192
     },
     {
       "path": "jwt-oauth-token-attacks/references/token-exposure.md",
@@ -1782,7 +1838,7 @@
     },
     {
       "path": "llm-prompt-injection/references/01-direct-prompt-injection.md",
-      "tokens": 1552
+      "tokens": 1903
     },
     {
       "path": "llm-prompt-injection/references/02-mcp-model-context-protocol-security-risks.md",
@@ -1846,19 +1902,19 @@
     },
     {
       "path": "memory-forensics-volatility/SKILL.md",
-      "tokens": 388
+      "tokens": 444
     },
     {
       "path": "memory-forensics-volatility/VOLATILITY_CHEATSHEET.md",
-      "tokens": 1946
+      "tokens": 2145
     },
     {
       "path": "memory-forensics-volatility/references/01-memory-acquisition.md",
-      "tokens": 1714
+      "tokens": 2254
     },
     {
       "path": "memory-forensics-volatility/references/02-linux-memory-analysis.md",
-      "tokens": 1094
+      "tokens": 1652
     },
     {
       "path": "memory-forensics-volatility/references/diagnostics.md",
@@ -2013,8 +2069,24 @@
       "tokens": 241
     },
     {
+      "path": "orm-search-injection/SKILL.md",
+      "tokens": 685
+    },
+    {
+      "path": "orm-search-injection/references/diagnostics.md",
+      "tokens": 488
+    },
+    {
+      "path": "orm-search-injection/references/oracle-extraction.md",
+      "tokens": 770
+    },
+    {
+      "path": "orm-search-injection/references/worked-cases.md",
+      "tokens": 511
+    },
+    {
       "path": "osint-geolocation/SKILL.md",
-      "tokens": 358
+      "tokens": 390
     },
     {
       "path": "osint-geolocation/references/diagnostics.md",
@@ -2026,11 +2098,15 @@
     },
     {
       "path": "osint-media-search/SKILL.md",
-      "tokens": 382
+      "tokens": 518
     },
     {
       "path": "osint-media-search/references/diagnostics.md",
       "tokens": 512
+    },
+    {
+      "path": "osint-media-search/references/identifier-trails.md",
+      "tokens": 746
     },
     {
       "path": "osint-media-search/references/worked-cases.md",
@@ -2149,6 +2225,18 @@
       "tokens": 256
     },
     {
+      "path": "ransomware-file-recovery/SKILL.md",
+      "tokens": 459
+    },
+    {
+      "path": "ransomware-file-recovery/references/diagnostics.md",
+      "tokens": 734
+    },
+    {
+      "path": "ransomware-file-recovery/references/worked-cases.md",
+      "tokens": 1420
+    },
+    {
       "path": "recon-and-methodology/SKILL.md",
       "tokens": 442
     },
@@ -2238,7 +2326,7 @@
     },
     {
       "path": "rsa-attack-techniques/references/01-factorization-attacks.md",
-      "tokens": 1705
+      "tokens": 2062
     },
     {
       "path": "rsa-attack-techniques/references/02-coppersmith-s-method.md",
@@ -2258,11 +2346,15 @@
     },
     {
       "path": "saml-sso-assertion-attacks/SKILL.md",
-      "tokens": 533
+      "tokens": 651
     },
     {
       "path": "saml-sso-assertion-attacks/references/diagnostics.md",
       "tokens": 345
+    },
+    {
+      "path": "saml-sso-assertion-attacks/references/signature-trust-attacks.md",
+      "tokens": 1430
     },
     {
       "path": "saml-sso-assertion-attacks/references/worked-cases.md",
@@ -2386,15 +2478,15 @@
     },
     {
       "path": "ssti-server-side-template-injection/ENGINE_PAYLOADS.md",
-      "tokens": 3112
+      "tokens": 3170
     },
     {
       "path": "ssti-server-side-template-injection/SCENARIOS.md",
-      "tokens": 2655
+      "tokens": 2661
     },
     {
       "path": "ssti-server-side-template-injection/SKILL.md",
-      "tokens": 555
+      "tokens": 594
     },
     {
       "path": "ssti-server-side-template-injection/references/01-detection-polyglot-probe-sequence.md",
@@ -2402,7 +2494,7 @@
     },
     {
       "path": "ssti-server-side-template-injection/references/02-freemarker-java-rce.md",
-      "tokens": 1521
+      "tokens": 1549
     },
     {
       "path": "ssti-server-side-template-injection/references/diagnostics.md",
@@ -2438,23 +2530,27 @@
     },
     {
       "path": "steganography-techniques/SKILL.md",
-      "tokens": 392
+      "tokens": 506
     },
     {
       "path": "steganography-techniques/STEGO_TOOLS_GUIDE.md",
-      "tokens": 1869
+      "tokens": 1945
     },
     {
       "path": "steganography-techniques/references/01-image-steganography.md",
-      "tokens": 1572
+      "tokens": 2423
     },
     {
       "path": "steganography-techniques/references/02-file-steganography.md",
-      "tokens": 1474
+      "tokens": 2002
     },
     {
       "path": "steganography-techniques/references/diagnostics.md",
       "tokens": 354
+    },
+    {
+      "path": "steganography-techniques/references/periodic-png-patterns.md",
+      "tokens": 852
     },
     {
       "path": "steganography-techniques/references/worked-cases.md",
@@ -2542,7 +2638,7 @@
     },
     {
       "path": "traffic-analysis-pcap/references/02-protocol-analysis.md",
-      "tokens": 1480
+      "tokens": 1942
     },
     {
       "path": "traffic-analysis-pcap/references/03-decision-tree.md",
@@ -2602,7 +2698,7 @@
     },
     {
       "path": "unauthorized-access-common-services/SKILL.md",
-      "tokens": 463
+      "tokens": 511
     },
     {
       "path": "unauthorized-access-common-services/references/01-discovery-port-scanning.md",
@@ -2611,6 +2707,10 @@
     {
       "path": "unauthorized-access-common-services/references/02-hadoop-yarn-resourcemanager-port-8088.md",
       "tokens": 1018
+    },
+    {
+      "path": "unauthorized-access-common-services/references/03-cloud-native-unauth-interfaces.md",
+      "tokens": 863
     },
     {
       "path": "unauthorized-access-common-services/references/diagnostics.md",
@@ -2650,7 +2750,7 @@
     },
     {
       "path": "vm-and-bytecode-reverse/SKILL.md",
-      "tokens": 399
+      "tokens": 403
     },
     {
       "path": "vm-and-bytecode-reverse/references/01-custom-vm-identification.md",
@@ -2666,7 +2766,7 @@
     },
     {
       "path": "vm-and-bytecode-reverse/references/diagnostics.md",
-      "tokens": 362
+      "tokens": 422
     },
     {
       "path": "vm-and-bytecode-reverse/references/worked-cases.md",

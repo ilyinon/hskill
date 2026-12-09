@@ -123,6 +123,10 @@ Tokens that automatically adjust balances (e.g., Aave aTokens, stETH). Protocols
 | Mango Markets | Oct 2022 | $114M | Oracle manipulation |
 | Euler Finance | Mar 2023 | $197M | Donation attack + liquidation logic |
 | Curve (reentrancy) | Jul 2023 | $73M | Vyper compiler reentrancy bug |
+| Radiant Capital | Oct 2024 | ~$53M | 3-of-11 Safe multisig signers tricked via malware-spoofed Safe UI (blind signing) |
+| Bybit (Safe cold wallet) | Feb 2025 | ~$1.4B | Supply-chain compromise of Safe UI JS (social engineering of a Safe developer) → malicious multisig approvals |
+
+Sources for last two rows: [Radiant post-mortem (Halborn)](https://www.halborn.com/blog/post/explained-the-radiant-capital-hack-october-2024), [Bybit post-mortem (Halborn)](https://www.halborn.com/blog/post/explained-the-bybit-hack-revisited).
 
 ---
 
