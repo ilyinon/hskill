@@ -38,6 +38,11 @@ with a plausible alternative using a [refutation pass](references/refutation.md)
 | Missing prerequisite | Technique inapplicable under observed conditions | Choose a compatible method; keep unrelated boundaries open. |
 | Controlled negative | Tested path failed under those conditions | Update the hypothesis or conclude within scope. |
 | Missing/noisy evidence | Outcome unknown | Obtain the smallest missing fact or state the limit. |
+| Generic rejection from a template-constrained checker | Payload correctness untested | Diff against the original template: the checker may reject edits outside the editable region or filtered syntax before judging the change. |
+
+A code-check task that rejects every submission with the same generic error is
+usually validating the untouched template or a syntax filter, not your payload;
+diff first, then change one dimension.
 
 Change one causal dimension at a time. Retry when a new hypothesis predicts an
 informative outcome. Equivalent failures do not justify unbounded search; a

@@ -30,6 +30,7 @@ Use this as the shared entry point. Read only the branch needed for the current 
 | Custom VM, WebAssembly, or proprietary bytecode task | [VM reversing](../vm-and-bytecode-reverse/SKILL.md); heavy state spaces: [symbolic execution](../symbolic-execution-tools/SKILL.md) |
 | OSINT | [Archives, media search, and geolocation](./ROUTING.md#osint) |
 | CAN bus, vehicle network, or UDS diagnostic task | [CAN/UDS](../can-bus-uds/SKILL.md) |
+| Platform-provided instance that will not come up or keeps dying | [Ephemeral instances](./references/ephemeral-instances.md) |
 | Other technical question or artifact | Choose a [topic](./ROUTING.md) |
 | Broad assessment coverage | [Test matrix](./TEST_MATRIX.md), limited to observed surfaces and requested coverage |
 | Requested report or finding ready to preserve | Relevant template in [evidence/report](./EVIDENCE_REPORT.md) |

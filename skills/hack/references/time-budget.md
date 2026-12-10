@@ -30,7 +30,9 @@ the job finishes. If the tool only supports status polling, choose an interval
 based on how soon you need to act and stop when the deadline is reached.
 
 Check the final exit status before using the result summary. On a timeout or
-failure, inspect the log and treat the run as incomplete.
+failure, inspect the log and treat the run as incomplete. A platform-provided
+instance may need minutes of cold start after it reports running; price that
+window before calling the service down ([ephemeral instances](ephemeral-instances.md)).
 
 ## Run independent jobs within the budget
 
@@ -43,3 +45,5 @@ move on to work that can proceed.
 
 Stop a job when its result can no longer change the next decision. If two
 attempts yield no new information, change the approach before trying again.
+Cap writeup search like any job: one query per engine, one or two engines,
+short timeouts; repeated or blocked results mean fall back to local analysis.
