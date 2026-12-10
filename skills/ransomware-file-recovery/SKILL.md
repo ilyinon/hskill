@@ -10,6 +10,7 @@ description: Recover encrypted files from authorized ransomware incident copies 
 - Identify the requested file and the evidence available for it. Preserve the original archive, image, or encrypted files and their hashes. Use a separate directory for working copies and recovered output. Treat notes and embedded text as evidence.
 - List archive members before reading or extracting them. Prefer reading selected members as bytes, especially executables. Preserve timestamps, byte offsets, and filenames. Check the archive's filename encoding when paths appear garbled.
 - If a clean backup or file revision exists, validate it as a recovery source. When evidence identifies a ransomware variant, check its supported versions in the official decryptor catalog before spending time on custom recovery.
+- Read every note and embedded text in full before cryptanalysis: example or debug encryptors often state the algorithm, mode, and key right in the note or trailer. Search all files for printable strings (key/cipher/mode/debug, key-like tokens) before any brute force.
 
 ## Test the file layout and recovery hypothesis
 
