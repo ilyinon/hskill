@@ -1,6 +1,6 @@
 {
   "skills": 110,
-  "markdown_files": 638,
+  "markdown_files": 639,
   "full_yaml_validation": true,
   "errors": [],
   "warnings": [],
@@ -8,7 +8,7 @@
   "entry_tokens": [
     {
       "skill": "hack",
-      "tokens": 1208
+      "tokens": 1237
     },
     {
       "skill": "can-bus-uds",
@@ -25,6 +25,10 @@
     {
       "skill": "orm-search-injection",
       "tokens": 685
+    },
+    {
+      "skill": "classical-cipher-analysis",
+      "tokens": 677
     },
     {
       "skill": "injection-checking",
@@ -145,10 +149,6 @@
     {
       "skill": "authbypass-authentication-flaws",
       "tokens": 477
-    },
-    {
-      "skill": "classical-cipher-analysis",
-      "tokens": 470
     },
     {
       "skill": "windows-privilege-escalation",
@@ -866,7 +866,7 @@
     },
     {
       "path": "classical-cipher-analysis/SKILL.md",
-      "tokens": 470
+      "tokens": 677
     },
     {
       "path": "classical-cipher-analysis/references/01-cipher-identification-methodology.md",
@@ -1382,11 +1382,11 @@
     },
     {
       "path": "hack/SKILL.md",
-      "tokens": 1208
+      "tokens": 1237
     },
     {
       "path": "hack/SOLVING.md",
-      "tokens": 710
+      "tokens": 902
     },
     {
       "path": "hack/SOURCE_LEAK.md",
@@ -1409,8 +1409,12 @@
       "tokens": 593
     },
     {
+      "path": "hack/references/ephemeral-instances.md",
+      "tokens": 406
+    },
+    {
       "path": "hack/references/evidence-state.md",
-      "tokens": 632
+      "tokens": 693
     },
     {
       "path": "hack/references/executable-models.md",
@@ -1434,7 +1438,7 @@
     },
     {
       "path": "hack/references/time-budget.md",
-      "tokens": 443
+      "tokens": 514
     },
     {
       "path": "hack/references/tool-contracts.md",

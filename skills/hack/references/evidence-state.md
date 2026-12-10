@@ -2,6 +2,10 @@
 
 For long runs, changed inputs, or handoffs, keep a short record in the task's
 notes. Store necessary facts and links to originals. Redact sensitive values.
+The conversation is the least durable storage in a run: write each finding —
+candidate values, credentials, endpoints, ruled-out branches — into the record
+when it appears, not at wrap-up. After a reset, reorientation is a read, not a
+re-run of the analysis that produced it.
 
 ```text
 goal: recover the requested bytes for r17 revision 5

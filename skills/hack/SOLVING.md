@@ -15,7 +15,9 @@ require another full workflow.
 
 Keep the user's criterion. An intermediate needs remaining prerequisites;
 sufficient source evidence can complete an audit. A requested proof need not
-expand into further impact. For competing routes,
+expand into further impact. For a graded template or report, identify which
+answer the grader consumes before deep analysis; a flag-like string found in
+data is a candidate, not the answer. For competing routes,
 [work backward from the result](references/backward-planning.md).
 
 ## Choose a discriminating check
@@ -46,7 +48,12 @@ diff first, then change one dimension.
 
 Change one causal dimension at a time. Retry when a new hypothesis predicts an
 informative outcome. Equivalent failures do not justify unbounded search; a
-malformed attempt does not establish class-wide safety.
+malformed attempt does not establish class-wide safety. A tool that fails for
+environmental reasons (paths, home directory, permissions) earns one
+environment fix or one equivalent tool; rebuilding the algorithm by hand is a
+last resort reserved for a target that justifies it. A tangent that answers no
+open completion question — cracking a hash "just in case" — is recorded, not
+pursued; finish or abandon the main path first.
 
 ## Join capabilities toward the goal
 
