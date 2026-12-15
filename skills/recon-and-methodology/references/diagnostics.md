@@ -16,6 +16,7 @@ Read only the branch supported by this task's evidence.
 |---|---|---|
 | Scanner labels a product/CVE | Heuristic fingerprint or actual affected component | Validate component/configuration and a reachable path. |
 | Several names resolve to one address | Shared hosting, aliases, or related services | Deduplicate observations while retaining separate scope and host routing. |
+| Directory scan misses a path that responds when probed manually | Redirect-following bounced to another vhost, UA-gated rule, or scanner bug | Re-request with redirects disabled and a fixed UA; record raw statuses. |
 
 ## Interpret failure and finish the task
 

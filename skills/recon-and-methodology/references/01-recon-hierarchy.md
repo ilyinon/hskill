@@ -121,6 +121,12 @@ gobuster dir -u https://target.com -w wordlist.txt -x php,html,js,json
 feroxbuster -u https://target.com -w wordlist.txt -x php,html,txt -r
 ```
 
+### Redirect and UA Pitfalls (Custom Scanners)
+
+Record raw response statuses and do not follow redirects by default. A port-stripped `Location` (host only) bounces the request to another vhost or platform: observed behind an OWL-style proxy, `/backup` returned `301` with `Location: http://host/backup/`, so redirect-following clients landed on the CTFd site, got a 404, and the wordlisted path was filtered as a false negative; a rescan that logged 301/302/403 as hits found the endpoint immediately.
+
+Verify the scanner's effective User-Agent before trusting negatives: rc files and aliases can override it silently (observed: curl 8.5 sending a browser UA via `~/.curlrc`), and UA-gated proxy/WAF rules change responses per UA. Diff the actual wire requests (`curl --trace`) before theorizing; different body sizes for the same status (e.g. two 403 shapes) do not by themselves prove multiple backends.
+
 ### Parameter Discovery
 ```bash
 # Arjun (hidden parameter finder):

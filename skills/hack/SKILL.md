@@ -47,7 +47,7 @@ Follow a partial chain when it can change the conclusion within scope and budget
 
 For local image processing, check required commands and Python imports once. Use the configured Python or a workspace-local virtual environment. Leave system package installation and privilege changes to the operator.
 
-Maintain a compact working record only when task size warrants it: scope, known facts, hypotheses, checks already tried, evidence locations, and next action. Reuse it after context compaction. Match the final answer to the user's requested deliverable.
+Maintain a compact working record: scope, known facts, hypotheses, checks already tried, evidence locations, and next action. Persist it in `work/NOTES.md` and update it after each finding when the task is long-running or likely to hit context compaction; small tasks may keep the record in-conversation. After compaction, read the record first and repeat expensive recon (disassembly, probes, live-state checks) only for gaps it does not cover. Match the final answer to the user's requested deliverable.
 
 Keep bulk tool output (disassembly, dumps, logs, pcaps, large responses) in files and extract answers from it locally; load only decision-changing slices into the conversation. See [context budget](./references/context-budget.md).
 

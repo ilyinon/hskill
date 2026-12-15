@@ -22,6 +22,8 @@ Ownership, DNS names, fingerprints, banners, and scanner matches are leads; reco
 
 For unclear prerequisites or failed attempts, use [diagnostics](./references/diagnostics.md). Read the [worked case](./references/worked-cases.md) when a change of approach needs an example; recheck its assumptions.
 
+Directory brute force must record raw statuses and not follow redirects: a port-stripped `Location` can bounce the request to another vhost and turn a real hit into a false 404, and rc files or aliases can silently change the scanner's User-Agent, which UA-gated rules key on. See [reference 01](./references/01-recon-hierarchy.md), section 5.
+
 ## References
 
 Choose the reference matching the current step; do not preload the catalog. Original section numbers are retained below. Select engine, version, and prerequisites before using examples; version/vendor tables are candidates to verify.
