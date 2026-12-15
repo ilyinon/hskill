@@ -55,6 +55,22 @@ last resort reserved for a target that justifies it. A tangent that answers no
 open completion question — cracking a hash "just in case" — is recorded, not
 pursued; finish or abandon the main path first.
 
+## Spend verification on new facts, not on re-derivation
+
+Once the collected evidence already supports the answer, submit it. A further
+check that re-confirms the same conclusion is re-derivation, not verification:
+it earns nothing and burns the budget. Verification earns its place only when
+it could surface a new fact — a competing candidate, a contradicting record.
+
+Distinguish missing evidence from ambiguous interpretation. More inspection
+resolves the first; the second is resolved by picking the reading the task's
+own wording supports, then submitting. The submission format comes from the
+task statement, not from neighboring challenges or earlier solves.
+
+With limited attempts, price each extra check against a failed attempt: one
+that cannot change the answer is worth less than the submission that tests the
+leading candidate.
+
 ## Join capabilities toward the goal
 
 Keep `capability → required condition → next effect`, with evidence or an unknown

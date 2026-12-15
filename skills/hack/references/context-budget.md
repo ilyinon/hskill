@@ -57,6 +57,10 @@ redirection), then filter/aggregate (`jq`, `tshark -Y`, `awk` counts) and load
 only the matching records. A 12 KB response body is quoted only when its exact
 bytes are the finding.
 
+Parse CSV/TSV logs with a real parser (Python's `csv` module), not `awk -F,`
+or regex field splits: a quoted field containing the delimiter shifts every
+later column and silently corrupts the extraction.
+
 ## Limit
 
 A pasted excerpt must support a specific hypothesis or the final evidence. If
