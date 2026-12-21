@@ -45,5 +45,8 @@ move on to work that can proceed.
 
 Stop a job when its result can no longer change the next decision. If two
 attempts yield no new information, change the approach before trying again.
-Cap writeup search like any job: one query per engine, one or two engines,
-short timeouts; repeated or blocked results mean fall back to local analysis.
+For a CTF/lab branch, use a hard cap of three equivalent probes or five minutes
+without a new discriminating fact; then ask for a title/hint or choose a
+different hypothesis instead of expanding the sweep. Cap writeup search like
+any job: one query per engine, one or two engines, short timeouts; repeated or
+blocked results mean fall back to local analysis.

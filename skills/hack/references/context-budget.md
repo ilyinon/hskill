@@ -16,6 +16,11 @@ symbol, string, or offset, never whole sections.
 One artifact serves many questions: re-extract from the saved file instead of
 re-running the producer command.
 
+Set a per-command output cap (for example, ~4,000 characters). Redirect the
+full artifact to `work/`, use bounded producers/filters (`rg -m`, `head -c`, or
+the tool's output limit), and print only a decision-changing summary. Do not
+rely on truncation after a large `cat`, `sed`, `find`, or HTML dump.
+
 ## Binary / firmware analysis
 
 ```sh

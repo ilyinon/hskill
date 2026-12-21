@@ -41,6 +41,8 @@ A known topic can bypass category routers and engagement documents. Load scenari
 
 Define the requested result → map the relevant boundary → choose the highest-value plausible hypothesis → baseline and control → minimal proof or disproof → record → choose the next useful action.
 
+- Treat an explicit task title or new user hint as routing evidence: switch to the matching branch immediately, record the previous branch as abandoned (not disproved), and do not continue its broad probes.
+
 For broad web/API work, prioritize authentication, object/tenant permissions, and business state changes; use interpreter-specific checks when the observed surface supports them. Keep narrow requests narrow. Do not apply the whole web matrix to a binary, capture, configuration review, or one technical question.
 
 Follow a partial chain when it can change the conclusion within scope and budget. A setup/tool error or an unmet prerequisite is not a valid negative result. Stop or change approach when the hypothesis is disproved, evidence repeats without reducing uncertainty, the permitted proof is sufficient, or a scope/action limit is reached. Record untested work as not covered; N/A requires an applicability reason.

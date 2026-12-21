@@ -67,6 +67,12 @@ resolves the first; the second is resolved by picking the reading the task's
 own wording supports, then submitting. The submission format comes from the
 task statement, not from neighboring challenges or earlier solves.
 
+For a graded challenge whose response explicitly says that an exposed value
+validates it, use the printable value as the answer candidate and preserve raw
+bytes separately. Do not repeatedly submit formatting variants or re-verify the
+same fact; if platform validation is unavailable, mark it unverified and finish
+the requested report.
+
 With limited attempts, price each extra check against a failed attempt: one
 that cannot change the answer is worth less than the submission that tests the
 leading candidate.
