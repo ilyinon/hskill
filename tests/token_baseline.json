@@ -176,7 +176,7 @@
     },
     {
       "skill": "ransomware-file-recovery",
-      "tokens": 459
+      "tokens": 516
     },
     {
       "skill": "network-protocol-attacks",
@@ -240,7 +240,7 @@
     },
     {
       "skill": "recon-and-methodology",
-      "tokens": 442
+      "tokens": 522
     },
     {
       "skill": "kubernetes-pentesting",
@@ -340,7 +340,7 @@
     },
     {
       "skill": "format-string-exploitation",
-      "tokens": 416
+      "tokens": 634
     },
     {
       "skill": "linux-lateral-movement",
@@ -1286,11 +1286,11 @@
     },
     {
       "path": "format-string-exploitation/SKILL.md",
-      "tokens": 416
+      "tokens": 634
     },
     {
       "path": "format-string-exploitation/references/01-vulnerability-identification.md",
-      "tokens": 1616
+      "tokens": 1938
     },
     {
       "path": "format-string-exploitation/references/02-got-overwrite-via-format-string.md",
@@ -2230,11 +2230,11 @@
     },
     {
       "path": "ransomware-file-recovery/SKILL.md",
-      "tokens": 459
+      "tokens": 516
     },
     {
       "path": "ransomware-file-recovery/references/diagnostics.md",
-      "tokens": 734
+      "tokens": 825
     },
     {
       "path": "ransomware-file-recovery/references/worked-cases.md",
@@ -2242,11 +2242,11 @@
     },
     {
       "path": "recon-and-methodology/SKILL.md",
-      "tokens": 442
+      "tokens": 522
     },
     {
       "path": "recon-and-methodology/references/01-recon-hierarchy.md",
-      "tokens": 1528
+      "tokens": 1739
     },
     {
       "path": "recon-and-methodology/references/02-zseano-s-testing-methodology.md",
@@ -2254,7 +2254,7 @@
     },
     {
       "path": "recon-and-methodology/references/diagnostics.md",
-      "tokens": 334
+      "tokens": 380
     },
     {
       "path": "recon-and-methodology/references/worked-cases.md",
