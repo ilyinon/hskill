@@ -8,7 +8,7 @@
   "entry_tokens": [
     {
       "skill": "solve",
-      "tokens": 1407
+      "tokens": 1415
     },
     {
       "skill": "can-bus-uds",
@@ -1382,7 +1382,7 @@
     },
     {
       "path": "solve/SKILL.md",
-      "tokens": 1407
+      "tokens": 1415
     },
     {
       "path": "solve/SOLVING.md",
