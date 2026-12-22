@@ -10,6 +10,10 @@ unknown values distinct. Check required fields, accepted values, data types and
 representation. Do not silently replace an unsupported encoding or invent a
 missing ID. Refresh a contract after a relevant tool/environment change.
 
+Before relying on a local analysis toolchain, check required commands and Python
+imports once. Use the configured Python or a workspace-local virtual environment.
+Leave system package installation and privilege changes to the operator.
+
 The [preflight helper](../scripts/hack_tool_contract.py) checks local JSON without
 executing a tool. From this skill's directory:
 

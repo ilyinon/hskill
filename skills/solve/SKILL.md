@@ -45,9 +45,7 @@ Define the requested result → map the relevant boundary → choose the highest
 
 For broad web/API work, prioritize authentication, object/tenant permissions, and business state changes; use interpreter-specific checks when the observed surface supports them. Keep narrow requests narrow. Do not apply the whole web matrix to a binary, capture, configuration review, or one technical question.
 
-Follow a partial chain when it can change the conclusion within scope and budget. A setup/tool error or an unmet prerequisite is not a valid negative result. Stop or change approach when the hypothesis is disproved, evidence repeats without reducing uncertainty, the permitted proof is sufficient, or a scope/action limit is reached. Record untested work as not covered; N/A requires an applicability reason.
-
-For local image processing, check required commands and Python imports once. Use the configured Python or a workspace-local virtual environment. Leave system package installation and privilege changes to the operator.
+Follow a partial chain when it can change the conclusion within scope and budget. A setup/tool error or an unmet prerequisite is not a valid negative result. Stop or change approach when the hypothesis is disproved, evidence repeats without reducing uncertainty, the permitted proof is sufficient, or a scope/action limit is reached. Record untested work as not covered; N/A requires an applicability reason. Preflight fragile tool arguments and local toolchains per [tool contracts](./references/tool-contracts.md).
 
 Maintain a compact working record: scope, known facts, hypotheses, checks already tried, evidence locations, and next action. Persist it in `work/NOTES.md` and update it after each finding when the task is long-running or likely to hit context compaction; small tasks may keep the record in-conversation. After compaction, read the record first and repeat expensive recon (disassembly, probes, live-state checks) only for gaps it does not cover. Match the final answer to the user's requested deliverable.
 
