@@ -1,4 +1,4 @@
-# Red-Team Execution
+# Assessment Workflow
 
 Use with the shared scope/evidence rules in `SKILL.md`. How to pick targets, expand scope, and close out. Exploit recipes live in deep topic skills.
 
@@ -133,5 +133,5 @@ Then load [unauthorized-access-common-services](../unauthorized-access-common-se
 - Recover test accounts, test objects, temporary privileges
 - High-severity finds already synced immediately
 - The report is an attack chain; the appendix is the inventory
-- Paths the red team used that blue did not see → detection gaps for blue
+- Paths identified during the assessment that blue did not see → detection gaps for blue
 - State clearly: this is a time-box snapshot, and what was not covered

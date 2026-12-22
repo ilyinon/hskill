@@ -41,7 +41,7 @@
 | Задача | Документ |
 |---|---|
 | Аудит исходного кода | [CODE_AUDIT.md](skills/hack/CODE_AUDIT.md) |
-| Планирование и проведение проверки | [RED_TEAM.md](skills/hack/RED_TEAM.md) |
+| Планирование и проведение проверки | [ASSESSMENT.md](skills/hack/ASSESSMENT.md) |
 | SOC, обнаружение и разбор инцидентов | [BLUE_TEAM.md](skills/hack/BLUE_TEAM.md) |
 | Утечка исходников или секретов | [SOURCE_LEAK.md](skills/hack/SOURCE_LEAK.md) |
 | Выбор следующего шага и разбор неудач | [SOLVING.md](skills/hack/SOLVING.md) |
