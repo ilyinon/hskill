@@ -40,7 +40,7 @@ class EvalWorkflow(unittest.TestCase):
         (folder / "answer.md").write_text("This is a unit-test record, not an agent evaluation.\n")
         case = result["cases"][0]
         case.update(answer_file="answer.md", criteria={key: "pass" for key in case["criteria"]}, finding="not_reported",
-                    read_files=["skills/hack/SKILL.md", "skills/jwt-oauth-token-attacks/SKILL.md"], notes="Checks report bookkeeping only")
+                    read_files=["skills/solve/SKILL.md", "skills/jwt-oauth-token-attacks/SKILL.md"], notes="Checks report bookkeeping only")
         path = folder / "results.json"
         path.write_text(json.dumps(result))
         return result, path
@@ -76,7 +76,7 @@ class EvalWorkflow(unittest.TestCase):
                 return list(text)
         with tempfile.TemporaryDirectory() as name:
             result, path = self.reviewed_result(Path(name))
-            read = {"path": "skills/hack/SKILL.md", "start_line": 1, "end_line": 1}
+            read = {"path": "skills/solve/SKILL.md", "start_line": 1, "end_line": 1}
             result["cases"][0]["read_files"] = [read, read]
             path.write_text(json.dumps(result))
             case = eval_skills.report(path, encoding=CharacterEncoding())["cases"][0]

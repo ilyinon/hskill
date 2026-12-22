@@ -1,6 +1,6 @@
 # JWT key lookup and remote key trust
 
-Read for `kid`, `jku`, or `x5u` handling. Signature acceptance and a changed principal/capability are distinct from a fetched URL or a parse error. Status and limits: see the named record in the [verification registry](../../hack/verification.json). Record: `jwt-key-selection`.
+Read for `kid`, `jku`, or `x5u` handling. Signature acceptance and a changed principal/capability are distinct from a fetched URL or a parse error. Status and limits: see the named record in the [verification registry](../../solve/verification.json). Record: `jwt-key-selection`.
 
 ## 5. ATTACK 4 — kid (Key ID) INJECTION
 

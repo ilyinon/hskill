@@ -11,7 +11,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/hack/scripts"))
+sys.path.insert(0, str(ROOT / "skills/solve/scripts"))
 import hack_ledger_model as model
 import hack_tool_contract as contract
 
@@ -90,13 +90,13 @@ class ReasoningModels(unittest.TestCase):
         self.assertEqual(self.run_model([self.a])["final_credit"], 23)
 
     def test_installed_example_is_a_concrete_counterexample(self):
-        example = json.loads((ROOT / "skills/hack/assets/ledger-example.json").read_text())
+        example = json.loads((ROOT / "skills/solve/assets/ledger-example.json").read_text())
         result = model.simulate(example["operations"], example["policy"], example["events"])
         self.assertEqual(result["final_credit"], 60)
         self.assertFalse(model.invariant(result, example["operations"])["holds"])
 
     def test_model_cli_distinguishes_invariant_violation_from_bad_input(self):
-        helper = ROOT / "skills/hack/scripts/hack_ledger_model.py"
+        helper = ROOT / "skills/solve/scripts/hack_ledger_model.py"
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "input.json"
             data = {"operations": self.operations, "policy": "observed", "events": [self.a, self.retry]}

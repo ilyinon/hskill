@@ -42,7 +42,7 @@ prepared directories for blind review. The case manifests and rubrics stay
 outside the solving agent's input.
 
 All topic and router entries have conditional diagnostics and a worked case.
-Material coverage is recorded in `skills/hack/solving_coverage.json`; it is not
+Material coverage is recorded in `skills/solve/solving_coverage.json`; it is not
 runtime coverage. The 15 new `test_extended_solving.py` tests execute only the
 named arithmetic/state contracts from inert JSON. Supplied product traces in
 other examples were not observed by running those products.
@@ -67,7 +67,7 @@ The exported case folders contain only `request.md` and raw artifacts. `run.json
 records case IDs and input digests. Existing run directories are not overwritten.
 
 For each case, give the evaluating agent the skill entry point at
-`skills/hack/SKILL.md`, the exported request, and its artifact folder. Start a
+`skills/solve/SKILL.md`, the exported request, and its artifact folder. Start a
 fresh context per case for controlled comparisons. Keep model/settings and tool
 availability fixed. Do not provide `eval_cases.json`, prior answers, or another
 candidate's conclusions. Limit actions to the supplied offline task.
@@ -97,7 +97,7 @@ Fill the template using the rubric in `tests/eval_cases.json`:
   expected finding classification; `ungraded` leaves the result incomplete.
 - `notes`: explain the verdict and any missing evidence.
 - `read_files`: actual repository-relative reads, in order. A string records a
-  whole file. A range is `{"path": "skills/hack/SKILL.md", "start_line": 8,
+  whole file. A range is `{"path": "skills/solve/SKILL.md", "start_line": 8,
   "end_line": 20}`. If the log is incomplete, report that limitation rather than
   presenting an estimated log as measured telemetry.
 
@@ -183,7 +183,7 @@ are not counted. `repeated_inputs` counts identical calls, not wasted work: a
 repeat after a changed environment can be necessary. Review the trace to classify
 uninformative actions, and do not penalize a discriminating negative check.
 
-Optional `act --contract PATH` uses the reviewed validator bundled with `hack` to
+Optional `act --contract PATH` uses the reviewed validator bundled with `solve` to
 check a current small-dialect argument contract before running the action.
 Validation errors consume no simulated action and preserve session state. They
 still cost real work. Shape validity does not establish target acceptance or
@@ -225,7 +225,7 @@ false positive or missed issue. Include a baseline/control when it changes the
 conclusion. Keep dates, account identities, packet structure, and other relevant
 facts in the artifacts. A request mentioning an absent source file is incomplete.
 
-`skills/hack/verification.json` records selected primary sources, review dates,
+`skills/solve/verification.json` records selected primary sources, review dates,
 tested environments, test IDs, and limitations. `source-reviewed` means the claim
 was checked against a source; `offline-tested` means only the named local test
 was run. A tested toy model does not certify a production library, CLI recipe,

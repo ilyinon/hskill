@@ -1,6 +1,6 @@
 # Token transport and exposure
 
-Read for tokens in URLs, scripts, history, or telemetry. Keep exposure separate from credential validity and permission to use it. Status and limits: see the named record in the [verification registry](../../hack/verification.json). Record: `token-exposure`.
+Read for tokens in URLs, scripts, history, or telemetry. Keep exposure separate from credential validity and permission to use it. Status and limits: see the named record in the [verification registry](../../solve/verification.json). Record: `token-exposure`.
 
 ## 11. TOKEN LEAKAGE VECTORS
 

@@ -17,7 +17,7 @@ Field patterns for where the rest of the surface actually lives: [SURFACE_PATTER
 
 Do **not** use this skill to expand an organization-wide host universe. Map the current application cluster. Finish it. Then, if scope allows, take the next cluster.
 
-Authorization and destruction bounds: [hack](../../hack/SKILL.md) start gate. Stay in scope.
+Authorization and destruction bounds: [solve](../../solve/SKILL.md) start gate. Stay in scope.
 
 ## What must exist (not a file tree)
 

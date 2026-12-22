@@ -18,7 +18,7 @@ actuate outputs, or change vehicle state unless the task explicitly requires it.
   sweep at 0.35 s timeout with 2 retries exceeds half an hour. Measure
   per-request latency on ~20 IDs; positive and negative UDS answers typically
   arrive within tens of milliseconds, so 0.1–0.15 s timeout with at most one
-  retry is the default. Wait discipline: [time budget](../hack/references/time-budget.md).
+  retry is the default. Wait discipline: [time budget](../solve/references/time-budget.md).
 
 ## ECU discovery without full sweeps
 

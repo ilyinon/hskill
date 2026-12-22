@@ -7,8 +7,8 @@
   "unreachable_references": [],
   "entry_tokens": [
     {
-      "skill": "hack",
-      "tokens": 1237
+      "skill": "solve",
+      "tokens": 1332
     },
     {
       "skill": "can-bus-uds",
@@ -1361,87 +1361,87 @@
       "tokens": 263
     },
     {
-      "path": "hack/BLUE_TEAM.md",
+      "path": "solve/BLUE_TEAM.md",
       "tokens": 1284
     },
     {
-      "path": "hack/CODE_AUDIT.md",
+      "path": "solve/CODE_AUDIT.md",
       "tokens": 1287
     },
     {
-      "path": "hack/EVIDENCE_REPORT.md",
+      "path": "solve/EVIDENCE_REPORT.md",
       "tokens": 2135
     },
     {
-      "path": "hack/ASSESSMENT.md",
+      "path": "solve/ASSESSMENT.md",
       "tokens": 1635
     },
     {
-      "path": "hack/ROUTING.md",
+      "path": "solve/ROUTING.md",
       "tokens": 1455
     },
     {
-      "path": "hack/SKILL.md",
-      "tokens": 1237
+      "path": "solve/SKILL.md",
+      "tokens": 1332
     },
     {
-      "path": "hack/SOLVING.md",
-      "tokens": 902
+      "path": "solve/SOLVING.md",
+      "tokens": 1130
     },
     {
-      "path": "hack/SOURCE_LEAK.md",
+      "path": "solve/SOURCE_LEAK.md",
       "tokens": 816
     },
     {
-      "path": "hack/TEST_MATRIX.md",
+      "path": "solve/TEST_MATRIX.md",
       "tokens": 2026
     },
     {
-      "path": "hack/references/backward-planning.md",
+      "path": "solve/references/backward-planning.md",
       "tokens": 461
     },
     {
-      "path": "hack/references/chain-contracts.md",
+      "path": "solve/references/chain-contracts.md",
       "tokens": 485
     },
     {
-      "path": "hack/references/context-budget.md",
-      "tokens": 593
+      "path": "solve/references/context-budget.md",
+      "tokens": 722
     },
     {
-      "path": "hack/references/ephemeral-instances.md",
+      "path": "solve/references/ephemeral-instances.md",
       "tokens": 406
     },
     {
-      "path": "hack/references/evidence-state.md",
+      "path": "solve/references/evidence-state.md",
       "tokens": 693
     },
     {
-      "path": "hack/references/executable-models.md",
+      "path": "solve/references/executable-models.md",
       "tokens": 474
     },
     {
-      "path": "hack/references/metamorphic-checks.md",
+      "path": "solve/references/metamorphic-checks.md",
       "tokens": 466
     },
     {
-      "path": "hack/references/minimization.md",
+      "path": "solve/references/minimization.md",
       "tokens": 483
     },
     {
-      "path": "hack/references/refutation.md",
+      "path": "solve/references/refutation.md",
       "tokens": 445
     },
     {
-      "path": "hack/references/staged-progress.md",
+      "path": "solve/references/staged-progress.md",
       "tokens": 347
     },
     {
-      "path": "hack/references/time-budget.md",
-      "tokens": 514
+      "path": "solve/references/time-budget.md",
+      "tokens": 562
     },
     {
-      "path": "hack/references/tool-contracts.md",
+      "path": "solve/references/tool-contracts.md",
       "tokens": 466
     },
     {

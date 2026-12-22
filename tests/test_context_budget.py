@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class FunctionExtraction(unittest.TestCase):
     def extract(self, listing):
-        reference = ROOT / "skills/hack/references/context-budget.md"
+        reference = ROOT / "skills/solve/references/context-budget.md"
         commands = [
             shlex.split(block)
             for block in re.findall(r"^```sh\n(.*?)^```", reference.read_text(), re.M | re.S)

@@ -11,7 +11,7 @@ From the repository root, choose a new directory outside the checkout:
 
 ```sh
 python3 scripts/ablation_eval.py prepare \
-  --module hack/references/backward-planning.md \
+  --module solve/references/backward-planning.md \
   --case reason-backward-artifact \
   --repeats 2 --seed 17 --output /tmp/hack-ablation-001
 ```

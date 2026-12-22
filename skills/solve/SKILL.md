@@ -1,9 +1,9 @@
 ---
-name: hack
+name: solve
 description: Plan and perform scoped security assessments, code audits, and incident analysis; choose technical playbooks from observed evidence.
 ---
 
-# HackSkills
+# Solve
 
 Use this as the shared entry point. Read only the branch needed for the current task.
 

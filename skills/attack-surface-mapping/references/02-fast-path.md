@@ -127,5 +127,5 @@ Mapping is done when:
 5. Same-skin / same-gate leftovers glanced, not rematrixed
 6. Auth endpoints listed if the inventory has issue-session / reset / rebind / ticket-swap / 2FA — listed, not yet exploited
 
-Then load [hack](../../hack/SKILL.md) for effort order and the matching category skill. Do not start testing inside this file.
+Then load [solve](../../solve/SKILL.md) for effort order and the matching category skill. Do not start testing inside this file.
 

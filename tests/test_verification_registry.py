@@ -16,7 +16,7 @@ def flatten(suite):
 
 class VerificationRegistry(unittest.TestCase):
     def test_sources_versions_and_test_claims_are_traceable(self):
-        registry = json.loads((ROOT / "skills/hack/verification.json").read_text())
+        registry = json.loads((ROOT / "skills/solve/verification.json").read_text())
         self.assertEqual(registry["schema_version"], 1)
         names = set()
         loader = unittest.TestLoader()

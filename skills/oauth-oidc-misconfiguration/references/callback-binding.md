@@ -2,7 +2,7 @@
 
 Read for login CSRF, code substitution, account linking, and transaction binding. Inspect client ID, redirect URI, one-time code consumption, session-held verifier, S256 enforcement, and provider identity. For OIDC, validate nonce where required by the flow and the ID-token issuer/audience/signature. Never treat a decoded ID token as identity proof.
 
-Status and limits: see the named record in the [verification registry](../../hack/verification.json). Record: `oauth-callback-binding`.
+Status and limits: see the named record in the [verification registry](../../solve/verification.json). Record: `oauth-callback-binding`.
 
 <a id="7-oauth-20--state-parameter-missing-csrf"></a>
 

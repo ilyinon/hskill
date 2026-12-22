@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "coverage": "Decision-support material for all topic/router entries except the shared hack entry. Material presence is not demonstrated effectiveness or production validation.",
+  "coverage": "Decision-support material for all topic/router entries except the shared solve entry. Material presence is not demonstrated effectiveness or production validation.",
   "case_basis": "Worked cases explicitly label supplied synthetic evidence. Only named offline arithmetic/models are executed by tests; other traces are teaching contracts, not live product runs.",
   "topics": [
     {

@@ -1,6 +1,6 @@
 # Maintaining the skill collection
 
-Keep `skills/hack/SKILL.md` as the small entry point. Read its role or technical
+Keep `skills/solve/SKILL.md` as the small entry point. Read its role or technical
 routes only when the current task needs them. Specialized `SKILL.md` files should
 explain what to inspect, how to choose a method, what proves the claim, and which
 false positives to rule out. Put detailed recipes and catalogs in linked
@@ -81,7 +81,7 @@ failure, why the revised approach follows, and a control independent of the
 claimed success. Do not turn the case's fix into a universal rule. Mark supplied
 teaching traces as supplied, rather than implying a browser, kernel, provider or
 other product was executed. Keep real test pointers next to executed models and
-update `skills/hack/solving_coverage.json` when adding a topic or named check.
+update `skills/solve/solving_coverage.json` when adding a topic or named check.
 Topic routers should teach the next boundary decision without duplicating all
 of their specialist references.
 
@@ -94,7 +94,7 @@ Use task-oriented reference names and index labels; keep compatibility paths
 when existing links need them.
 
 Record source review and actual offline validation separately in
-`skills/hack/verification.json`. Supply the checked version/configuration and
+`skills/solve/verification.json`. Supply the checked version/configuration and
 limitations. A verification record must not imply that an untested library or
 CLI command was executed.
 

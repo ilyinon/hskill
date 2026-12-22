@@ -15,10 +15,10 @@ class AblationEvaluation(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.folder = Path(self.temporary.name)
         self.root = self.folder / "repo"
-        (self.root / "skills/hack/references").mkdir(parents=True)
-        (self.root / "skills/hack/SKILL.md").write_text("---\nname: hack\ndescription: Test fixture\n---\n")
-        (self.root / "skills/hack/references/conditional.md").write_text("# Guidance\n\nOne optional reasoning procedure.\n")
-        (self.root / "skills/hack/references/other.md").write_text("Unrelated content retained.\n")
+        (self.root / "skills/solve/references").mkdir(parents=True)
+        (self.root / "skills/solve/SKILL.md").write_text("---\nname: solve\ndescription: Test fixture\n---\n")
+        (self.root / "skills/solve/references/conditional.md").write_text("# Guidance\n\nOne optional reasoning procedure.\n")
+        (self.root / "skills/solve/references/other.md").write_text("Unrelated content retained.\n")
         (self.root / "tests/fixtures").mkdir(parents=True)
         (self.root / "tests/fixtures/input.txt").write_text("Raw input, not an answer.\n")
         self.manifest = self.root / "tests/eval_cases.json"
@@ -27,7 +27,7 @@ class AblationEvaluation(unittest.TestCase):
         self.output = self.folder / "experiment"
 
     def prepare(self, repeats=1):
-        return experiment.prepare(self.output, "hack/references/conditional.md", ["unit-case"], repeats, 7, self.root)
+        return experiment.prepare(self.output, "solve/references/conditional.md", ["unit-case"], repeats, 7, self.root)
 
     def populated(self):
         self.prepare()
@@ -35,7 +35,7 @@ class AblationEvaluation(unittest.TestCase):
         for job in data["jobs"]:
             worker = self.output / "workers" / job["id"]
             (worker / "answer.md").write_text("Unit bookkeeping answer, not a real agent evaluation.\n")
-            (worker / "reads.json").write_text(json.dumps(["skills/hack/SKILL.md", "skills/hack/references/conditional.md"]))
+            (worker / "reads.json").write_text(json.dumps(["skills/solve/SKILL.md", "skills/solve/references/conditional.md"]))
         grades = experiment.seal(self.output, self.root)
         grades["reviewer"] = "unit bookkeeping test"
         for row in grades["jobs"]:
@@ -55,13 +55,13 @@ class AblationEvaluation(unittest.TestCase):
             worker = self.output / "workers" / job["id"]
             expected = {"request.md", "artifacts/input.txt"}
             self.assertEqual(set(experiment.files(worker / "task")), expected)
-            self.assertEqual((worker / "skills/hack/SKILL.md").read_bytes(), (self.root / "skills/hack/SKILL.md").read_bytes())
+            self.assertEqual((worker / "skills/solve/SKILL.md").read_bytes(), (self.root / "skills/solve/SKILL.md").read_bytes())
             changed = {k for k, v in job["snapshot"].items() if data["source_snapshot"].get(k) != v}
-            self.assertEqual(changed, {"hack/references/conditional.md"} if data["conditions"][job["condition"]] == "ablated" else set())
+            self.assertEqual(changed, {"solve/references/conditional.md"} if data["conditions"][job["condition"]] == "ablated" else set())
 
     def test_preparation_refuses_entry_ablation_existing_run_or_unknown_case(self):
-        with self.assertRaises(ValueError): experiment.prepare(self.output, "hack/SKILL.md", ["unit-case"], root=self.root)
-        with self.assertRaises(ValueError): experiment.prepare(self.output, "hack/references/conditional.md", ["absent"], root=self.root)
+        with self.assertRaises(ValueError): experiment.prepare(self.output, "solve/SKILL.md", ["unit-case"], root=self.root)
+        with self.assertRaises(ValueError): experiment.prepare(self.output, "solve/references/conditional.md", ["absent"], root=self.root)
         self.prepare()
         with self.assertRaises(ValueError): self.prepare()
 
@@ -119,7 +119,7 @@ class AblationEvaluation(unittest.TestCase):
 
     def test_changed_frozen_inputs_or_rubrics_are_rejected(self):
         _, path, data = self.populated()
-        source = self.output / "workers" / data["jobs"][0]["id"] / "skills/hack/references/other.md"
+        source = self.output / "workers" / data["jobs"][0]["id"] / "skills/solve/references/other.md"
         original = source.read_bytes(); source.write_text("Modified outside intervention.\n")
         with self.assertRaises(ValueError): experiment.report(path, self.root)
         source.write_bytes(original)
@@ -131,7 +131,7 @@ class AblationEvaluation(unittest.TestCase):
     def test_repeated_ranges_count_actual_text_and_read_log_is_frozen(self):
         grades, path, data = self.populated()
         worker = self.output / "workers" / data["jobs"][0]["id"]
-        record = {"path": "skills/hack/SKILL.md", "start_line": 1, "end_line": 1}
+        record = {"path": "skills/solve/SKILL.md", "start_line": 1, "end_line": 1}
         (worker / "reads.json").write_text(json.dumps([record, record]))
         with self.assertRaises(ValueError): experiment.report(path, self.root)
         class CharacterEncoding:

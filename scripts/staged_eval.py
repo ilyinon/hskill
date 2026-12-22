@@ -13,7 +13,7 @@ import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/hack/scripts"))
+sys.path.insert(0, str(ROOT / "skills/solve/scripts"))
 import hack_ledger_model
 import hack_tool_contract
 MANIFEST = ROOT / "tests/staged_cases.json"

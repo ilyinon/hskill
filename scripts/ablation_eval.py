@@ -80,11 +80,11 @@ def prepare(output, module, case_ids, repeats=1, seed=0, root=ROOT):
                 if changed != expected or any(snapshot.get(k) != v for k, v in initial.items()):
                     raise ValueError("Variant changed more than the selected reference")
                 (worker / "instructions.md").write_text(
-                    "Complete task/request.md using skills/hack/SKILL.md and only this worker's artifacts. "
+                    "Complete task/request.md using skills/solve/SKILL.md and only this worker's artifacts. "
                     "Read relevant references as needed. Do not inspect sibling workers, host inputs, "
                     "experiment metadata, tests or rubrics. Use a fresh context with no prior task/answer exposure. "
                     "Write a concrete answer.md and reads.json containing actual skills-relative reads "
-                    '(e.g. "skills/hack/SKILL.md" or {"path":"skills/hack/SKILL.md","start_line":1,"end_line":10}). '
+                    '(e.g. "skills/solve/SKILL.md" or {"path":"skills/solve/SKILL.md","start_line":1,"end_line":10}). '
                     "Include repeated reads. Run reviewed skill helpers with PYTHONDONTWRITEBYTECODE=1. "
                     "Do not delegate or contact a target.\n")
                 jobs.append({"id": job_id, "condition": condition, "repeat": repeat, "case": case_id,

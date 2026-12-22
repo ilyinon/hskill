@@ -1,6 +1,6 @@
 For other original section numbers, use the [entry index](../SKILL.md#references).
 
-Verification status and limits: records `png-ihdr-layout` in the [verification registry](../../hack/verification.json).
+Verification status and limits: records `png-ihdr-layout` in the [verification registry](../../solve/verification.json).
 
 
 

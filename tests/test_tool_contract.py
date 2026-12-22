@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/hack/scripts"))
+sys.path.insert(0, str(ROOT / "skills/solve/scripts"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import hack_tool_contract as contract
 import staged_eval
@@ -15,8 +15,8 @@ import staged_eval
 
 class ToolContract(unittest.TestCase):
     def setUp(self):
-        self.schema = contract.parse((ROOT / "skills/hack/assets/fetch-contract.json").read_text())
-        self.call = contract.parse((ROOT / "skills/hack/assets/fetch-call.json").read_text())
+        self.schema = contract.parse((ROOT / "skills/solve/assets/fetch-contract.json").read_text())
+        self.call = contract.parse((ROOT / "skills/solve/assets/fetch-call.json").read_text())
 
     def test_current_example_accepts_exact_enumeration_and_shape(self):
         self.assertEqual(contract.validate(self.schema, self.call), [])
@@ -74,7 +74,7 @@ class ToolContract(unittest.TestCase):
             self.assertEqual((response["step"], response["response"]["outcome"]), (3, "partial"))
 
     def test_cli_exit_codes_distinguish_shape_failure_from_invalid_contract(self):
-        helper = ROOT / "skills/hack/scripts/hack_tool_contract.py"
+        helper = ROOT / "skills/solve/scripts/hack_tool_contract.py"
         with tempfile.TemporaryDirectory() as temporary:
             folder = Path(temporary); schema = folder / "schema.json"; call = folder / "call.json"
             schema.write_text(json.dumps(self.schema)); call.write_text(json.dumps(self.call))

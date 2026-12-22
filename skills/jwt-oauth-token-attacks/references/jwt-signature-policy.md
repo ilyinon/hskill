@@ -1,6 +1,6 @@
 # JWT signature and algorithm policy
 
-Read for unsigned-token acceptance, asymmetric/HMAC key confusion, weak HMAC keys, or ECDSA verification bypass. Confirm the configured algorithm policy first. Status and limits: see the named record in the [verification registry](../../hack/verification.json). Records: `jwt-algorithm-policy`, `jwt-key-confusion`.
+Read for unsigned-token acceptance, asymmetric/HMAC key confusion, weak HMAC keys, or ECDSA verification bypass. Confirm the configured algorithm policy first. Status and limits: see the named record in the [verification registry](../../solve/verification.json). Records: `jwt-algorithm-policy`, `jwt-key-confusion`.
 
 ## 2. ATTACK 1 — ALGORITHM NONE (alg:none)
 
