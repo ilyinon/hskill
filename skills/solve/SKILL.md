@@ -16,7 +16,7 @@ Use this as the shared entry point. Read only the branch needed for the current 
 - Record the principal/session, object/tenant, expected versus observed behavior, and reproducible evidence. Distinguish observation, hypothesis, supported finding, and impact not yet verified. A complete source path or missing-control proof can support a code finding without testing production.
 - For leaked secrets, report exposure separately from validity. Attempt minimal read-only validation only when the credential, destination, and action are in scope; otherwise mark validity unverified. Redact values.
 
-## Select one branch
+## Select the matching branch
 
 | Current task | Read when needed |
 |---|---|
