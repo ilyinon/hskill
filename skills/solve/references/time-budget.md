@@ -61,8 +61,14 @@ opening this reference. Cap a serial sweep or oracle batch at five minutes or
 prefer binary search over full enumeration, and at the cap record what remains
 untested and switch approach or report the result.
 
-For a CTF/lab branch, use a hard cap of three equivalent probes or five minutes
-without a new discriminating fact; then ask for a title/hint or choose a
-different hypothesis instead of expanding the sweep. Cap writeup search like
-any job: one query per engine, one or two engines, short timeouts; repeated or
-blocked results mean fall back to local analysis.
+For a CTF/lab branch, use a hard cap of three equivalent probes of one
+primitive or five minutes without a new discriminating fact; then ask for a
+title/hint or choose a different hypothesis instead of expanding the sweep.
+A primitive is the mechanism, not one candidate name: three `404`s across
+different paths mean stop that enumeration, and do not rerun it after a
+context compaction. Record the dead end in `work/NOTES.md`.
+
+Cap writeup and RAG search like any job: one query per engine, one or two
+engines, short timeouts; two generic-result searches for the same hypothesis
+mean fall back to the supplied config and local analysis. Do not repeat the
+search after compaction.

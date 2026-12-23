@@ -1,6 +1,6 @@
 {
   "skills": 110,
-  "markdown_files": 640,
+  "markdown_files": 641,
   "full_yaml_validation": true,
   "errors": [],
   "warnings": [],
@@ -8,7 +8,7 @@
   "entry_tokens": [
     {
       "skill": "solve",
-      "tokens": 1571
+      "tokens": 1574
     },
     {
       "skill": "can-bus-uds",
@@ -59,6 +59,10 @@
       "tokens": 615
     },
     {
+      "skill": "ssrf-server-side-request-forgery",
+      "tokens": 602
+    },
+    {
       "skill": "ssti-server-side-template-injection",
       "tokens": 594
     },
@@ -85,10 +89,6 @@
     {
       "skill": "csrf-cross-site-request-forgery",
       "tokens": 542
-    },
-    {
-      "skill": "ssrf-server-side-request-forgery",
-      "tokens": 532
     },
     {
       "skill": "graphql-and-hidden-parameters",
@@ -2358,7 +2358,7 @@
     },
     {
       "path": "solve/SKILL.md",
-      "tokens": 1571
+      "tokens": 1574
     },
     {
       "path": "solve/SOLVING.md",
@@ -2414,7 +2414,7 @@
     },
     {
       "path": "solve/references/time-budget.md",
-      "tokens": 760
+      "tokens": 834
     },
     {
       "path": "solve/references/tool-contracts.md",
@@ -2454,11 +2454,11 @@
     },
     {
       "path": "ssrf-server-side-request-forgery/SCENARIOS.md",
-      "tokens": 2123
+      "tokens": 2363
     },
     {
       "path": "ssrf-server-side-request-forgery/SKILL.md",
-      "tokens": 532
+      "tokens": 602
     },
     {
       "path": "ssrf-server-side-request-forgery/URL_PARSER_TRICKS.md",
@@ -2477,8 +2477,12 @@
       "tokens": 202
     },
     {
+      "path": "ssrf-server-side-request-forgery/references/04-nginx-proxy-pass-host-injection.md",
+      "tokens": 688
+    },
+    {
       "path": "ssrf-server-side-request-forgery/references/diagnostics.md",
-      "tokens": 655
+      "tokens": 741
     },
     {
       "path": "ssrf-server-side-request-forgery/references/worked-cases.md",

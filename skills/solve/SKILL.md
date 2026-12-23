@@ -56,7 +56,7 @@ Keep bulk tool output (disassembly, dumps, logs, pcaps, large responses) in file
 Apply these limits immediately; no linked document is required to activate them. Read the matching playbook before active testing, and [time budget](./references/time-budget.md) only for pricing details.
 
 - Before any batch, sweep, or oracle loop, measure one request and set an enforced deadline. Cap each branch or job at **5 minutes or 100 requests**, whichever comes first. Prefer binary search or the shortest validation path over serial enumeration. Use one persistent HTTP client with paced, backed-off retries, never a separate `curl`+`grep` per probe.
-- Stop the branch after **3 equivalent probes** or **5 minutes without a new decision-changing fact**. A recovered password or token is a validation-string candidate even without flag formatting; submit it once before searching more fields or nodes.
+- Stop the branch after **3 equivalent probes of one primitive** or **5 minutes without a new decision-changing fact**. A recovered password or token is a validation-string candidate even without flag formatting; submit it once before searching more fields or nodes.
 - Run an expensive wait as one blocking command with a deadline; poll background jobs in seconds, not minutes. At the cap, record what remains untested and switch approach or finish the report.
 
 When stuck, use topic diagnostics or the relevant part of [solving decisions](./SOLVING.md).

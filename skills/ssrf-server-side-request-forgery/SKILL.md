@@ -9,6 +9,7 @@ description: >-
 ## Working approach
 
 - Identify the server-side fetcher, allowed schemes, redirect handling, DNS resolution, and destination policy
+- When `proxy_pass` has a variable suffix, test hostname-suffix DNS such as `<host>.127.0.0.1.nip.io` before enumerating upstream content
 - Use a unique benign callback to attribute the request
 - Test an owned restricted destination only when the authorization boundary permits it.
 
@@ -31,5 +32,6 @@ Choose the reference matching the current step; do not preload the catalog. Orig
 | 0. QUICK START; 1. FINDING SSRF SURFACE; 2. BASIC CONFIRMATION METHODOLOGY; 3. CLOUD METADATA ENDPOINTS — MUST-TRY | [Read](./references/01-quick-start.md) |
 | 4. IP ADDRESS FILTER BYPASS TECHNIQUES; 5. URL SCHEME ATTACKS; 6. BLIND SSRF DETECTION; 7. INTERNAL SERVICE EXPLOITATION; 8. SSRF + FILTER BYPASS DECISION TREE | [Read](./references/02-ip-address-filter-bypass-techniques.md) |
 | 9. THE SSRF-FILTER MINDSET | [Read](./references/03-the-ssrf-filter-mindset.md) |
+| Nginx `proxy_pass` variable host/DNS suffix | [Read](./references/04-nginx-proxy-pass-host-injection.md) |
 | Advanced: SSRF — Extended Scenarios & Real-World Cases | [Read](./SCENARIOS.md) |
 | Advanced: URL Parser Differentials & Advanced SSRF Techniques | [Read](./URL_PARSER_TRICKS.md) |

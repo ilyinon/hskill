@@ -181,6 +181,26 @@ http://[fd00:ec2::254]/latest/meta-data/
 
 ---
 
+## 7b. Nginx `proxy_pass` variable host injection
+
+When a config has `proxy_pass http://fixed-upstream$1;` plus `resolver`, the
+capture extends the upstream hostname until the first `:`, `/`, or `?`.
+Request a DNS name that resolves to loopback to make Nginx proxy to itself and
+pass a loopback-only `allow 127.0.0.1;` location:
+
+```text
+# Config: proxy_pass http://web-serveur-ch94-apache$1;
+# Config: /uploads/ { allow 127.0.0.1; deny all; autoindex on; }
+/dir_enum.127.0.0.1.nip.io/uploads/
+/dir_enum.127.0.0.1.nip.io/uploads/nginx.conf.bak
+```
+
+`@127.0.0.1` is not userinfo here and normally yields `502`; an NXDOMAIN
+suffix is the negative control. Full parser and control details:
+[04-nginx-proxy-pass-host-injection.md](./references/04-nginx-proxy-pass-host-injection.md).
+
+---
+
 ## 8. BROWSER-SIDE DNS REBINDING & HEADLESS BROWSER ATTACKS
 
 ### DNS Rebinding (Browser-Side)

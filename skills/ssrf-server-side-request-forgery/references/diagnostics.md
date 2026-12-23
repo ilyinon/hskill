@@ -18,6 +18,7 @@ Read when choosing a technique, interpreting a failed attempt, or deciding the n
 | Direct foreign host is denied; an allowed URL succeeds | Correct first-hop filter; redirect destination may still escape it | Inspect each recorded Location and whether the same policy is applied before each connection. |
 | Client command fails before sending | Tool syntax, proxy configuration, encoding, or unsupported transport | Establish one valid baseline with that client; no SSRF hypothesis is disproved by a local setup error. |
 | Status/time changes without correlated request | Cache, retries, queueing, content variation | Use source or attributed request evidence; repeating an uncorrelated timing probe does not isolate the cause. |
+| Nginx `proxy_pass` with a variable suffix gives `502` on `@host`, while suffixes change the response | Userinfo is not parsed; the capture extends the hostname | Test `<fixed-host>.127.0.0.1.nip.io` or `.sslip.io` with an NXDOMAIN control; a `200` from a loopback-only location confirms runtime DNS self-proxy. |
 
 A valid denial disproves only the tested path/capability. A complete source path with a fetch contract can prove a missing control without a production callback.
 
