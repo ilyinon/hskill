@@ -17,7 +17,8 @@ Keep the user's criterion. An intermediate needs remaining prerequisites;
 sufficient source evidence can complete an audit. A requested proof need not
 expand into further impact. For a graded template or report, identify which
 answer the grader consumes before deep analysis; a flag-like string found in
-data is a candidate, not the answer. For competing routes,
+data is a candidate, not the answer, while a recovered password or token can be
+the validation string even without flag formatting. For competing routes,
 [work backward from the result](references/backward-planning.md).
 
 ## Choose a discriminating check

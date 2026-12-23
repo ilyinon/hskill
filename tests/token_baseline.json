@@ -8,7 +8,7 @@
   "entry_tokens": [
     {
       "skill": "solve",
-      "tokens": 1543
+      "tokens": 1551
     },
     {
       "skill": "can-bus-uds",
@@ -1506,7 +1506,7 @@
     },
     {
       "path": "injection-checking/references/xpath-blind-extraction.md",
-      "tokens": 841
+      "tokens": 887
     },
     {
       "path": "insecure-source-code-management/SKILL.md",
@@ -2358,11 +2358,11 @@
     },
     {
       "path": "solve/SKILL.md",
-      "tokens": 1543
+      "tokens": 1551
     },
     {
       "path": "solve/SOLVING.md",
-      "tokens": 1130
+      "tokens": 1147
     },
     {
       "path": "solve/SOURCE_LEAK.md",

@@ -75,6 +75,9 @@ context compaction.
 
 Once the candidate value is assembled, validate it once against the
 application's expected proof (flag submission, validation form, or a direct
-comparison the challenge exposes). If validation fails, re-check unknown
-positions and the alphabet from raw responses before expanding to unrelated
-fields or hidden nodes.
+comparison the challenge exposes). Treat a recovered password or token as the
+validation-string candidate even when it lacks flag formatting such as
+`flag{...}`; do not dismiss it as an ordinary credential and continue to hidden
+nodes before submitting it once. If validation fails, re-check unknown positions
+and the alphabet from raw responses before expanding to unrelated fields or
+hidden nodes.
