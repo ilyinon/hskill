@@ -45,6 +45,12 @@ move on to work that can proceed.
 
 Stop a job when its result can no longer change the next decision. If two
 attempts yield no new information, change the approach before trying again.
+These are hard limits, not suggestions, and apply from `SKILL.md` without
+opening this reference. Cap a serial sweep or oracle batch at five minutes or
+100 requests per branch, whichever comes first: measure one request first,
+prefer binary search over full enumeration, and at the cap record what remains
+untested and switch approach or report the result.
+
 For a CTF/lab branch, use a hard cap of three equivalent probes or five minutes
 without a new discriminating fact; then ask for a title/hint or choose a
 different hypothesis instead of expanding the sweep. Cap writeup search like

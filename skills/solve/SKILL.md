@@ -51,6 +51,12 @@ Maintain a compact working record: scope, known facts, hypotheses, checks alread
 
 Keep bulk tool output (disassembly, dumps, logs, pcaps, large responses) in files and extract answers from it locally; load only decision-changing slices into the conversation. See [context budget](./references/context-budget.md).
 
-Budget wall-clock time like context: price sweeps by measured per-item cost, run an expensive wait as one blocking command with a deadline, and poll background jobs in seconds rather than minutes. See [time budget](./references/time-budget.md).
+## Hard budget
+
+Apply these limits immediately; no linked document is required to activate them. Read the matching playbook before active testing, and [time budget](./references/time-budget.md) only for pricing details.
+
+- Before any batch, sweep, or oracle loop, measure one request and set an enforced deadline. Cap each branch or job at **5 minutes or 100 requests**, whichever comes first. Prefer binary search or the shortest validation path over serial enumeration of all users or fields.
+- Stop the branch after **3 equivalent probes** or **5 minutes without a new decision-changing fact**. If a candidate can already be validated, test it once instead of expanding the sweep.
+- Run an expensive wait as one blocking command with a deadline; poll background jobs in seconds, not minutes. At the cap, record what remains untested and switch approach or finish the report.
 
 When stuck, use topic diagnostics or the relevant part of [solving decisions](./SOLVING.md).
