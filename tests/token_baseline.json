@@ -75,6 +75,10 @@
       "tokens": 571
     },
     {
+      "skill": "upload-insecure-files",
+      "tokens": 561
+    },
+    {
       "skill": "sqli-sql-injection",
       "tokens": 556
     },
@@ -112,10 +116,6 @@
     },
     {
       "skill": "symmetric-cipher-attacks",
-      "tokens": 508
-    },
-    {
-      "skill": "upload-insecure-files",
       "tokens": 508
     },
     {
@@ -2730,11 +2730,11 @@
     },
     {
       "path": "upload-insecure-files/SCENARIOS.md",
-      "tokens": 1167
+      "tokens": 1462
     },
     {
       "path": "upload-insecure-files/SKILL.md",
-      "tokens": 508
+      "tokens": 561
     },
     {
       "path": "upload-insecure-files/references/01-core-model.md",
@@ -2750,7 +2750,7 @@
     },
     {
       "path": "upload-insecure-files/references/diagnostics.md",
-      "tokens": 373
+      "tokens": 499
     },
     {
       "path": "upload-insecure-files/references/worked-cases.md",

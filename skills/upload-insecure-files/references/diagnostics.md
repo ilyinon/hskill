@@ -16,6 +16,8 @@ Read only the branch supported by this task's evidence.
 |---|---|---|
 | Dangerous extension uploads successfully | Stored inert data or an executable/active handler | Inspect final serving handler and observed effect. |
 | Upload is private but preview is public | Separate access-control decision at a later stage | Compare same-ID retrieval across owned accounts and sharing policy. |
+| `.htaccess` is accepted but uploaded PHP returns source | Override inactive, PHP handler unregistered, or engine disabled for the upload directory | Confirm override with `SetHandler server-status`; then test `php_flag engine on` + `AddType application/x-httpd-php .txt` in a fresh session before FPM/CGI/filename bypasses. |
+| PHP directives in `.htaccess` return HTTP 500 | mod_php absent or directive not allowed | Try an FPM/proxy handler, or read the file with `.htaccess` `ErrorDocument 404 %{file:/absolute/path}`. |
 
 ## Interpret failure and finish the task
 

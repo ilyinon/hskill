@@ -10,6 +10,7 @@ description: >-
 
 - Map accept, store, process, and serve stages with one benign owned marker
 - Identify validation, renaming, handlers, processors, access policy, and tenant ownership
+- When `.htaccess` upload is allowed, verify override with `SetHandler server-status`, then test `php_flag engine on` + `AddType` on a fresh session before FPM/CGI/filename bypasses; validate with one minimal marker.
 - Choose only the processing or retrieval chain the evidence supports.
 
 ## Evidence and limits
