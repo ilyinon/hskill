@@ -18,7 +18,10 @@ class XPathExtraction(unittest.TestCase):
         self.assertIn("binary-search", text)
         self.assertIn("about 7 requests instead of dozens", text)
         self.assertIn("five minutes or 100 requests per branch", text)
-        self.assertIn("persistent HTTP connection", text)
+        self.assertIn("keep-alive HTTP client", text)
+        self.assertIn("Never spawn a separate `curl`+`grep` per probe", text)
+        self.assertIn("exponential backoff (0.5s, then 1s)", text)
+        self.assertIn("then stop and reassess instead of increasing load", text)
 
     def test_entry_links_reference(self):
         entry = normalized("skills/injection-checking/SKILL.md")

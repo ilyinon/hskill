@@ -18,11 +18,16 @@ class TimeBudget(unittest.TestCase):
         self.assertIn("5 minutes or 100 requests", entry)
         self.assertIn("3 equivalent probes", entry)
         self.assertIn("5 minutes without a new decision-changing fact", entry)
+        self.assertIn("one persistent HTTP client", entry)
+        self.assertIn("never a separate `curl`+`grep` per probe", entry)
 
-    def test_time_reference_repeats_hard_caps(self):
+    def test_time_reference_requires_connection_reuse_and_backoff(self):
         reference = normalized("skills/solve/references/time-budget.md")
         self.assertIn("These are hard limits, not suggestions", reference)
         self.assertIn("five minutes or 100 requests per branch", reference)
+        self.assertIn("never spawn a new `curl` and `grep` per probe", reference)
+        self.assertIn("retry at most twice with exponential backoff", reference)
+        self.assertIn("stop the sweep, save progress, and reassess", reference)
 
 
 if __name__ == "__main__":

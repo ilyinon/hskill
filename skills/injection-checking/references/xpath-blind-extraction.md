@@ -13,9 +13,13 @@ needs one answer (for example an administrator password or validation string).
   Measure one position as a pilot; if the estimate exceeds the task budget
   (five minutes or 100 requests per branch), narrow the field/alphabet or
   switch approach instead of starting a serial sweep.
-- Run the whole extraction in one Python process over a persistent HTTP
-  connection with an enforced deadline. Do not launch one `curl` process per
-  candidate and poll it for minutes.
+- Run the whole extraction in one Python process over a keep-alive HTTP client
+  (`http.client.HTTPConnection` or `requests.Session`) with an enforced
+  deadline, parsing each response in memory. Never spawn a separate
+  `curl`+`grep` per probe. Send one probe at a time unless measured throughput
+  permits more; on a timeout, connection reset, 429, or 5xx, retry at most
+  twice with exponential backoff (0.5s, then 1s), then stop and reassess
+  instead of increasing load.
 
 ## Build a full alphabet from observed material
 

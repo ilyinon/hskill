@@ -22,6 +22,16 @@ Save completed results so a rerun can reuse them for the same inputs and
 relevant settings. Record timeouts and transient failures separately. Leave
 those items eligible for another attempt within the retry and time limits.
 
+## Reuse the connection and back off
+
+For HTTP oracle sweeps, run one persistent client process with keep-alive and
+parse responses in memory; never spawn a new `curl` and `grep` per probe. Keep
+one in-flight probe unless measured target capacity permits more. On a timeout,
+connection reset, 429, or 5xx, retry at most twice with exponential backoff
+(0.5s, then 1s) and jitter. If latency triples or two consecutive requests
+still fail after retries, stop the sweep, save progress, and reassess instead
+of adding load.
+
 ## Wait for completion within a deadline
 
 Run the job with an enforced wall-clock deadline and send progress to a log.
