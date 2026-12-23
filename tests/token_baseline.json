@@ -1,6 +1,6 @@
 {
   "skills": 110,
-  "markdown_files": 639,
+  "markdown_files": 640,
   "full_yaml_validation": true,
   "errors": [],
   "warnings": [],
@@ -19,6 +19,10 @@
       "tokens": 736
     },
     {
+      "skill": "injection-checking",
+      "tokens": 706
+    },
+    {
       "skill": "api-recon-and-docs",
       "tokens": 697
     },
@@ -29,10 +33,6 @@
     {
       "skill": "classical-cipher-analysis",
       "tokens": 677
-    },
-    {
-      "skill": "injection-checking",
-      "tokens": 675
     },
     {
       "skill": "ghost-bits-cast-attack",
@@ -49,6 +49,10 @@
     {
       "skill": "business-logic-vulnerabilities",
       "tokens": 636
+    },
+    {
+      "skill": "format-string-exploitation",
+      "tokens": 634
     },
     {
       "skill": "auth-sec",
@@ -87,8 +91,16 @@
       "tokens": 524
     },
     {
+      "skill": "recon-and-methodology",
+      "tokens": 522
+    },
+    {
       "skill": "osint-media-search",
       "tokens": 518
+    },
+    {
+      "skill": "ransomware-file-recovery",
+      "tokens": 516
     },
     {
       "skill": "unauthorized-access-common-services",
@@ -175,10 +187,6 @@
       "tokens": 459
     },
     {
-      "skill": "ransomware-file-recovery",
-      "tokens": 516
-    },
-    {
       "skill": "network-protocol-attacks",
       "tokens": 458
     },
@@ -237,10 +245,6 @@
     {
       "skill": "ntlm-relay-coercion",
       "tokens": 443
-    },
-    {
-      "skill": "recon-and-methodology",
-      "tokens": 522
     },
     {
       "skill": "kubernetes-pentesting",
@@ -337,10 +341,6 @@
     {
       "skill": "type-juggling",
       "tokens": 417
-    },
-    {
-      "skill": "format-string-exploitation",
-      "tokens": 634
     },
     {
       "skill": "linux-lateral-movement",
@@ -1361,90 +1361,6 @@
       "tokens": 263
     },
     {
-      "path": "solve/BLUE_TEAM.md",
-      "tokens": 1284
-    },
-    {
-      "path": "solve/CODE_AUDIT.md",
-      "tokens": 1287
-    },
-    {
-      "path": "solve/EVIDENCE_REPORT.md",
-      "tokens": 2135
-    },
-    {
-      "path": "solve/ASSESSMENT.md",
-      "tokens": 1635
-    },
-    {
-      "path": "solve/ROUTING.md",
-      "tokens": 1455
-    },
-    {
-      "path": "solve/SKILL.md",
-      "tokens": 1543
-    },
-    {
-      "path": "solve/SOLVING.md",
-      "tokens": 1130
-    },
-    {
-      "path": "solve/SOURCE_LEAK.md",
-      "tokens": 816
-    },
-    {
-      "path": "solve/TEST_MATRIX.md",
-      "tokens": 2026
-    },
-    {
-      "path": "solve/references/backward-planning.md",
-      "tokens": 461
-    },
-    {
-      "path": "solve/references/chain-contracts.md",
-      "tokens": 485
-    },
-    {
-      "path": "solve/references/context-budget.md",
-      "tokens": 722
-    },
-    {
-      "path": "solve/references/ephemeral-instances.md",
-      "tokens": 406
-    },
-    {
-      "path": "solve/references/evidence-state.md",
-      "tokens": 693
-    },
-    {
-      "path": "solve/references/executable-models.md",
-      "tokens": 474
-    },
-    {
-      "path": "solve/references/metamorphic-checks.md",
-      "tokens": 466
-    },
-    {
-      "path": "solve/references/minimization.md",
-      "tokens": 483
-    },
-    {
-      "path": "solve/references/refutation.md",
-      "tokens": 445
-    },
-    {
-      "path": "solve/references/staged-progress.md",
-      "tokens": 347
-    },
-    {
-      "path": "solve/references/time-budget.md",
-      "tokens": 635
-    },
-    {
-      "path": "solve/references/tool-contracts.md",
-      "tokens": 506
-    },
-    {
       "path": "hash-attack-techniques/SKILL.md",
       "tokens": 419
     },
@@ -1574,11 +1490,11 @@
     },
     {
       "path": "injection-checking/EXTRA_INJECTION_TYPES.md",
-      "tokens": 3216
+      "tokens": 3264
     },
     {
       "path": "injection-checking/SKILL.md",
-      "tokens": 675
+      "tokens": 706
     },
     {
       "path": "injection-checking/references/diagnostics.md",
@@ -1587,6 +1503,10 @@
     {
       "path": "injection-checking/references/worked-cases.md",
       "tokens": 247
+    },
+    {
+      "path": "injection-checking/references/xpath-blind-extraction.md",
+      "tokens": 841
     },
     {
       "path": "insecure-source-code-management/SKILL.md",
@@ -2415,6 +2335,90 @@
     {
       "path": "smart-contract-vulnerabilities/references/worked-cases.md",
       "tokens": 257
+    },
+    {
+      "path": "solve/ASSESSMENT.md",
+      "tokens": 1635
+    },
+    {
+      "path": "solve/BLUE_TEAM.md",
+      "tokens": 1284
+    },
+    {
+      "path": "solve/CODE_AUDIT.md",
+      "tokens": 1287
+    },
+    {
+      "path": "solve/EVIDENCE_REPORT.md",
+      "tokens": 2135
+    },
+    {
+      "path": "solve/ROUTING.md",
+      "tokens": 1455
+    },
+    {
+      "path": "solve/SKILL.md",
+      "tokens": 1543
+    },
+    {
+      "path": "solve/SOLVING.md",
+      "tokens": 1130
+    },
+    {
+      "path": "solve/SOURCE_LEAK.md",
+      "tokens": 816
+    },
+    {
+      "path": "solve/TEST_MATRIX.md",
+      "tokens": 2026
+    },
+    {
+      "path": "solve/references/backward-planning.md",
+      "tokens": 461
+    },
+    {
+      "path": "solve/references/chain-contracts.md",
+      "tokens": 485
+    },
+    {
+      "path": "solve/references/context-budget.md",
+      "tokens": 722
+    },
+    {
+      "path": "solve/references/ephemeral-instances.md",
+      "tokens": 406
+    },
+    {
+      "path": "solve/references/evidence-state.md",
+      "tokens": 693
+    },
+    {
+      "path": "solve/references/executable-models.md",
+      "tokens": 474
+    },
+    {
+      "path": "solve/references/metamorphic-checks.md",
+      "tokens": 466
+    },
+    {
+      "path": "solve/references/minimization.md",
+      "tokens": 483
+    },
+    {
+      "path": "solve/references/refutation.md",
+      "tokens": 445
+    },
+    {
+      "path": "solve/references/staged-progress.md",
+      "tokens": 347
+    },
+    {
+      "path": "solve/references/time-budget.md",
+      "tokens": 635
+    },
+    {
+      "path": "solve/references/tool-contracts.md",
+      "tokens": 506
     },
     {
       "path": "sqli-sql-injection/SCENARIOS.md",

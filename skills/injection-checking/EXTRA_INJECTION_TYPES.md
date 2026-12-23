@@ -226,7 +226,7 @@ Password: anything' or '1'='1
 
 ### Blind XPath Injection — Step-by-Step Methodology
 
-When results are not directly visible, systematically map the XML structure then extract data:
+When results are not directly visible, map only what the task needs, then use [Blind XPath extraction](./references/xpath-blind-extraction.md): build a full alphabet from observed fields (including uppercase and punctuation) and binary-search subset membership (about 7 requests per character) instead of probing candidates sequentially.
 
 ```text
 # Step 1: Confirm root structure

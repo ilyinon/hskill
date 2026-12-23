@@ -33,6 +33,7 @@ After confirming this is an injection-class issue, use it to decide whether it i
 - [Expression Language Injection](../expression-language-injection/SKILL.md)
 - [CRLF Injection](../crlf-injection/SKILL.md)
 - [Extra Injection Types (SSI, LDAP, XPath)](./EXTRA_INJECTION_TYPES.md)
+- [Blind XPath extraction](./references/xpath-blind-extraction.md) — full-alphabet subset binary search once an XPath parameter is confirmed injectable
 - [Request Smuggling](../request-smuggling/SKILL.md)
 - [Prototype Pollution](../prototype-pollution/SKILL.md)
 - [Type Juggling](../type-juggling/SKILL.md)
