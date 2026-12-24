@@ -11,6 +11,7 @@ description: >-
 - Trace input to the actual query builder, database, driver, and parameter binding
 - Compare a benign baseline with a syntax/semantic control appropriate to that sink
 - Establish query-structure control before selecting extraction or escalation details.
+- Use `curl` or `http.client` for live HTTP probes; a stalled `requests` POST is a transport problem, switch after the first timeout.
 
 ## Evidence and limits
 
@@ -28,9 +29,9 @@ When the task title, source, or a response mentions SQL injection, `filter bypas
 
 For a stored value reused by a later query, map the path `storage sink → trigger page → query type → controllable clause → auth/session effect`. When the trigger is an `UPDATE`, treat a working field change as a write primitive: before resetting or extracting long secrets, test whether the same injection can modify the target's password or role, add a stacked statement, or change login/session behavior. Confirm the `SET`/`WHERE` shape from behavior instead of assuming one working field is the only writable column.
 
-If a stored username changes your own row in an `UPDATE ... WHERE username='$stored'`, immediately try a target-prefixed comment payload (for example `admin'#` or `admin'-- -`) with the same normal action, then verify the target row changed and use the application's login or reset flow. Use an accepted comment even when keyword filters block `union` and `-- -`; do not pivot to UNION extraction once a write to the target row works.
+If a stored username changes your own row in an `UPDATE ... WHERE username='$stored'`, immediately try a target-prefixed comment payload (for example `admin'#` or `admin'-- -`) with the same normal action, then verify the target row changed and use the application's login or reset flow. Use an accepted comment even when keyword filters block `union` and `-- -`; do not pivot to UNION extraction once a write to the target row works. Verify recovered values in chunks that fit the observed input-length limit.
 
-Before extracting a long secret (for example a 40-character hash) through a blind oracle, prove it is usable or crackable, or find the shorter write/session path. Record state-mutating probes in `work/NOTES.md`; do not reset the database until the write primitive and remaining branches have been checked.
+Before extracting a long secret (for example a 40-character hash) through a blind oracle, prove it is usable or crackable, or find the shorter write/session path. Record state-mutating probes and extraction checkpoints in `work/NOTES.md`; do not reset the database until the write primitive and remaining branches have been checked.
 
 ## References
 

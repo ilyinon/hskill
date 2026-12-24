@@ -50,3 +50,8 @@ than the whole response: payload reflection can create false positives. If one
 client transport hangs, switch to a known working transport before debugging the
 payload. Background scripts need a waited session or a supervisor with a log and
 exit status; do not assume they survive the shell that started them.
+
+Tool arguments typed as integers (session IDs, timeouts, counts) must be
+serialized as JSON integers, not floats; after an `invalid type: floating point`
+error, resend once with the integer value instead of repeating the same
+malformed call.

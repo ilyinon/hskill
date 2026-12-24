@@ -31,7 +31,7 @@ Treat structure control and business impact separately. Authorized ordering chan
 | Is long blind extraction worth it? | For a long or hash-like value, first check usability or crackability with a small local test, or find a write/session pivot. Do not spend hundreds of probes extracting a value you cannot use. |
 | Does the probe mutate live state? | Record created rows and changed target fields in `work/NOTES.md` before any reset; prefer a stable baseline and clean up only your own artifacts. |
 
-Keep one baseline account and one payload account; do not register a new account per payload variant. For oracle scripts, verify one true and one false control, parse the specific result field instead of the whole response (payload reflection can create false positives), use an independent cookie jar per identity, and keep background jobs attached to a waited session with a checkpoint log.
+Keep one baseline account and avoid cosmetic duplicate accounts; a condition-carrying username oracle needs one probe account per distinct condition. Verify extracted secrets in chunks that fit the observed input-length limit; do not put the whole value into one oracle payload. For oracle scripts, verify one true and one false control, parse the specific result field instead of the whole response (payload reflection can create false positives), use an independent cookie jar per identity, and keep background jobs attached to a waited session with a checkpoint log.
 
 ## Close the requested task
 

@@ -11,12 +11,12 @@
       "tokens": 1598
     },
     {
-      "skill": "can-bus-uds",
-      "tokens": 964
+      "skill": "sqli-sql-injection",
+      "tokens": 991
     },
     {
-      "skill": "sqli-sql-injection",
-      "tokens": 943
+      "skill": "can-bus-uds",
+      "tokens": 964
     },
     {
       "skill": "api-sec",
@@ -2414,11 +2414,11 @@
     },
     {
       "path": "solve/references/time-budget.md",
-      "tokens": 1226
+      "tokens": 1290
     },
     {
       "path": "solve/references/tool-contracts.md",
-      "tokens": 597
+      "tokens": 649
     },
     {
       "path": "sqli-sql-injection/SCENARIOS.md",
@@ -2426,7 +2426,7 @@
     },
     {
       "path": "sqli-sql-injection/SKILL.md",
-      "tokens": 943
+      "tokens": 991
     },
     {
       "path": "sqli-sql-injection/SQLMAP_ADVANCED.md",
@@ -2446,7 +2446,7 @@
     },
     {
       "path": "sqli-sql-injection/references/diagnostics.md",
-      "tokens": 975
+      "tokens": 1005
     },
     {
       "path": "sqli-sql-injection/references/worked-cases.md",

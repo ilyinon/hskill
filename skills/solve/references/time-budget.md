@@ -86,10 +86,14 @@ Do not model untested outcomes indefinitely: when two consecutive reasoning or
 tool cycles produce no new decision-changing fact, stop, write up to three
 candidate paths, and run the cheapest discriminating check. These are hard
 limits, not suggestions, and apply from `SKILL.md` without opening this
-reference. Cap a serial sweep or oracle batch at five minutes or 100 requests
-per branch, whichever comes first: measure one request first, prefer binary
-search over full enumeration, and at the cap record what remains untested and
-switch approach or report the result.
+reference. Cap an exploratory serial sweep or oracle batch at five minutes or
+100 requests per branch, whichever comes first: measure one request first,
+prefer binary search over full enumeration, and at the cap record what remains
+untested and switch approach or report the result. When one oracle is already
+validated with controls and the target secret is proven useful (for example a
+locally checked crackable hash), price the full extraction and run it as one
+budgeted job (up to ten minutes or roughly 600 requests) with checkpoints
+instead of abandoning it for crossing the exploratory cap.
 
 For a CTF/lab branch, use a hard cap of three equivalent probes of one
 primitive or five minutes without a new discriminating fact; then ask for a
