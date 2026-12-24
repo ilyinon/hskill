@@ -37,6 +37,10 @@ Use this as the shared entry point. Read only the branch needed for the current 
 
 A known topic can bypass category routers and engagement documents. Load scenario catalogs and version tables only when their stated prerequisites match. Existing role documents supply conditional detail; shared scope and evidence rules above apply across them.
 
+## Knowledge lookup
+
+When the task names a known product, protocol, vulnerability class, or failure mode (for example SQL injection, filter bypass, WAF, or SSRF), first run one targeted `search_infosec` query using the observed technology and conditions, then choose the matching local playbook. If the declared MCP tool is unavailable, use the declared RAG search CLI with the same concrete query. Treat returned chunks as hypotheses, fetch a returned chunk when its details matter, and keep local evidence authoritative. Do not repeat the same search after compaction or replace a local discriminating check with a generic result.
+
 ## Work loop
 
 Define the requested result → map the relevant boundary → choose the highest-value plausible hypothesis → [baseline and control](./SOLVING.md#choose-a-discriminating-check) → minimal proof or disproof → record → choose the next useful action.

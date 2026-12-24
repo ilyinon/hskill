@@ -22,7 +22,7 @@ An error, quote reflection, or single delayed response is insufficient; correctl
 
 When a prerequisite is unclear or an attempt fails, use [diagnostics](./references/diagnostics.md) to choose the next discriminating check. For a complete change-of-approach example with controls and a checked result, read the matching [worked case](./references/worked-cases.md). Keep the requested goal and remaining unproved edges explicit.
 
-When the task title, source, or a response mentions a WAF, `filter bypass`, blocked keywords or characters, or `attack detected`, read the [WAF bypass matrix](./references/03-waf-bypass-matrix.md) first. Match the observed filter to its blocked-character rows before sending broad payload batches; keep one baseline and one changed bypass variable per check.
+When the task title, source, or a response mentions SQL injection, `filter bypass`, a WAF, blocked keywords or characters, or `attack detected`, first run one targeted `search_infosec` query with the observed engine, input position, and filter behavior. Then read the [WAF bypass matrix](./references/03-waf-bypass-matrix.md), match the observed filter to its blocked-character rows before sending broad payload batches, and keep one baseline and one changed bypass variable per check.
 
 ## References
 
