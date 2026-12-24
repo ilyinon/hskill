@@ -43,3 +43,10 @@ rejects invalid arguments before consuming a model action. Preflight attempts
 still cost real work; its action count is not total tool/token usage. Do not add
 a mandatory preflight loop to every simple call or repeatedly validate an
 unchanged request and contract without a reason.
+
+For HTTP oracle scripts, verify one true and one false control first, use an
+independent cookie jar per identity, and parse the specific result field rather
+than the whole response: payload reflection can create false positives. If one
+client transport hangs, switch to a known working transport before debugging the
+payload. Background scripts need a waited session or a supervisor with a log and
+exit status; do not assume they survive the shell that started them.

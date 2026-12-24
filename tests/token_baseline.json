@@ -8,11 +8,15 @@
   "entry_tokens": [
     {
       "skill": "solve",
-      "tokens": 1574
+      "tokens": 1598
     },
     {
       "skill": "can-bus-uds",
       "tokens": 964
+    },
+    {
+      "skill": "sqli-sql-injection",
+      "tokens": 849
     },
     {
       "skill": "api-sec",
@@ -81,10 +85,6 @@
     {
       "skill": "upload-insecure-files",
       "tokens": 561
-    },
-    {
-      "skill": "sqli-sql-injection",
-      "tokens": 556
     },
     {
       "skill": "csrf-cross-site-request-forgery",
@@ -2358,7 +2358,7 @@
     },
     {
       "path": "solve/SKILL.md",
-      "tokens": 1574
+      "tokens": 1598
     },
     {
       "path": "solve/SOLVING.md",
@@ -2390,7 +2390,7 @@
     },
     {
       "path": "solve/references/evidence-state.md",
-      "tokens": 693
+      "tokens": 739
     },
     {
       "path": "solve/references/executable-models.md",
@@ -2414,11 +2414,11 @@
     },
     {
       "path": "solve/references/time-budget.md",
-      "tokens": 834
+      "tokens": 1029
     },
     {
       "path": "solve/references/tool-contracts.md",
-      "tokens": 506
+      "tokens": 597
     },
     {
       "path": "sqli-sql-injection/SCENARIOS.md",
@@ -2426,7 +2426,7 @@
     },
     {
       "path": "sqli-sql-injection/SKILL.md",
-      "tokens": 556
+      "tokens": 849
     },
     {
       "path": "sqli-sql-injection/SQLMAP_ADVANCED.md",
@@ -2438,7 +2438,7 @@
     },
     {
       "path": "sqli-sql-injection/references/02-out-of-band-oob-exfiltration-critical.md",
-      "tokens": 1744
+      "tokens": 1829
     },
     {
       "path": "sqli-sql-injection/references/03-waf-bypass-matrix.md",
@@ -2446,7 +2446,7 @@
     },
     {
       "path": "sqli-sql-injection/references/diagnostics.md",
-      "tokens": 648
+      "tokens": 897
     },
     {
       "path": "sqli-sql-injection/references/worked-cases.md",

@@ -22,6 +22,14 @@ Save completed results so a rerun can reuse them for the same inputs and
 relevant settings. Record timeouts and transient failures separately. Leave
 those items eligible for another attempt within the retry and time limits.
 
+Before a long oracle extraction, price the whole job
+(`items × probes_per_item × measured_time_per_probe`) and checkpoint each unit.
+If the recovered value is a hash or other credential, first test whether it is
+usable or crackable, or whether a write/auth pivot removes the need; do not
+extract 40 characters only to discover no dictionary hits. Wait on the job's
+session or a supervised log instead of polling a multi-minute job every 30
+seconds.
+
 ## Reuse the connection and back off
 
 For HTTP oracle sweeps, run one persistent client process with keep-alive and
@@ -40,7 +48,10 @@ the job finishes. If the tool only supports status polling, choose an interval
 based on how soon you need to act and stop when the deadline is reached.
 
 Check the final exit status before using the result summary. On a timeout or
-failure, inspect the log and treat the run as incomplete. A platform-provided
+failure, inspect the log and treat the run as incomplete. A background process
+is not complete when the shell returns: use the tool's session/wait mechanism
+or an explicit supervisor with a log and exit status; if it dies at shell exit,
+rerun it as a waited/foreground job instead of assuming progress. A platform-provided
 instance may need minutes of cold start after it reports running; price that
 window before calling the service down ([ephemeral instances](ephemeral-instances.md)).
 
@@ -55,11 +66,14 @@ move on to work that can proceed.
 
 Stop a job when its result can no longer change the next decision. If two
 attempts yield no new information, change the approach before trying again.
-These are hard limits, not suggestions, and apply from `SKILL.md` without
-opening this reference. Cap a serial sweep or oracle batch at five minutes or
-100 requests per branch, whichever comes first: measure one request first,
-prefer binary search over full enumeration, and at the cap record what remains
-untested and switch approach or report the result.
+Do not model untested outcomes indefinitely: when two consecutive reasoning or
+tool cycles produce no new decision-changing fact, stop, write up to three
+candidate paths, and run the cheapest discriminating check. These are hard
+limits, not suggestions, and apply from `SKILL.md` without opening this
+reference. Cap a serial sweep or oracle batch at five minutes or 100 requests
+per branch, whichever comes first: measure one request first, prefer binary
+search over full enumeration, and at the cap record what remains untested and
+switch approach or report the result.
 
 For a CTF/lab branch, use a hard cap of three equivalent probes of one
 primitive or five minutes without a new discriminating fact; then ask for a

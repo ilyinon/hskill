@@ -25,7 +25,10 @@ A useful claim names its evidence location, conditions, status, and the claims i
 depends on. Keep **observed fact**, **inference**, **hypothesis**, **contradicted**,
 and **stale/needs recheck** distinct. Confidence words alone cannot replace a
 missing dependency. Negative results also depend on the baseline, valid tool
-operation, and tested conditions.
+operation, and tested conditions. Mark settled facts explicitly, including any
+condition that would invalidate them, and record probes that mutate shared state
+such as database rows or sessions. After compaction, do not re-test a settled
+fact unless its condition changed.
 
 For a puzzle answer, record the artifact hash, task page, exact validator input,
 input format (raw or wrapped), and verbatim verdict in the task's working

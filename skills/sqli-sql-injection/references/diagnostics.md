@@ -21,6 +21,17 @@ Read when choosing a technique, interpreting a failed attempt, or deciding the n
 
 Treat structure control and business impact separately. Authorized ordering changes are ordinary features; an input that selects raw SQL outside a finite sort policy demonstrates a different boundary.
 
+## Second-order write before blind extraction
+
+| Question | Smallest useful check |
+|---|---|
+| Where is the stored value reused? | Trace storage sink → trigger page → query type (SELECT/UPDATE/INSERT) and whether the value controls a clause. |
+| What can the reusable payload change? | Use one controlled row and verify from behavior whether it controls `SET` or `WHERE`, accepts stacked statements, or changes password/role/session validation. Do not infer the whole statement from one writable field. |
+| Is long blind extraction worth it? | For a long or hash-like value, first check usability or crackability with a small local test, or find a write/session pivot. Do not spend hundreds of probes extracting a value you cannot use. |
+| Does the probe mutate live state? | Record created rows and changed target fields in `work/NOTES.md` before any reset; prefer a stable baseline and clean up only your own artifacts. |
+
+For oracle scripts, verify one true and one false control, parse the specific result field instead of the whole response (payload reflection can create false positives), use an independent cookie jar per identity, and keep background jobs attached to a waited session with a checkpoint log.
+
 ## Close the requested task
 
 Map `input component → constructed statement/binding → observed semantic change → policy impact`. A source audit can finish at a complete unsafe construction plus a valid controlled query. Extraction, file access, and execution require separate capabilities and are unnecessary when the task is to identify/fix the construction. Verify a fix with a legitimate sort, a rejected raw expression, and unchanged literal-value behavior. [SQLite ORDER BY](https://www.sqlite.org/lang_select.html#orderby) and [Python binding API](https://docs.python.org/3/library/sqlite3.html) describe the example's engine/API.
