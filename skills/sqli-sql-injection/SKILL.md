@@ -22,6 +22,8 @@ An error, quote reflection, or single delayed response is insufficient; correctl
 
 When a prerequisite is unclear or an attempt fails, use [diagnostics](./references/diagnostics.md) to choose the next discriminating check. For a complete change-of-approach example with controls and a checked result, read the matching [worked case](./references/worked-cases.md). Keep the requested goal and remaining unproved edges explicit.
 
+When the task title, source, or a response mentions a WAF, `filter bypass`, blocked keywords or characters, or `attack detected`, read the [WAF bypass matrix](./references/03-waf-bypass-matrix.md) first. Match the observed filter to its blocked-character rows before sending broad payload batches; keep one baseline and one changed bypass variable per check.
+
 ## References
 
 Choose the reference matching the current step; do not preload the catalog. Original section numbers are retained below. Select engine, version, and prerequisites before using examples; version/vendor tables are candidates to verify.
@@ -30,6 +32,6 @@ Choose the reference matching the current step; do not preload the catalog. Orig
 |---|---|
 | 1. QUICK START; 1. DETECTION — SUBTLE INDICATORS; 2. DATABASE FINGERPRINTING; 3. UNION-BASED DATA EXTRACTION; 4. BLIND INJECTION — INFERENCE TECHNIQUES | [Read](./references/01-quick-start.md) |
 | 5. OUT-OF-BAND (OOB) EXFILTRATION — CRITICAL; 6. ESCALATION — OS COMMAND EXECUTION; 7. SECOND-ORDER INJECTION; 8. PARAMETERIZED QUERY BYPASS SCENARIOS; 9. FILTER EVASION TECHNIQUES; 10. DATABASE METADATA EXTRACTION; 11. STORED PROCEDURE ABUSE; 12. QUICK REFERENCE — INJECTION TEST STRINGS | [Read](./references/02-out-of-band-oob-exfiltration-critical.md) |
-| 13. WAF BYPASS MATRIX; 14. WAF BYPASS MATRIX | [Read](./references/03-waf-bypass-matrix.md) |
+| 13. WAF BYPASS MATRIX; 14. WAF BYPASS MATRIX — **read first** when WAF/filter bypass is named or input is blocked | [Read](./references/03-waf-bypass-matrix.md) |
 | Advanced: SQL Injection — Extended Scenarios & Real-World Cases | [Read](./SCENARIOS.md) |
 | Advanced: SQLMap Advanced Workflow & Deep SQL Injection Techniques | [Read](./SQLMAP_ADVANCED.md) |
