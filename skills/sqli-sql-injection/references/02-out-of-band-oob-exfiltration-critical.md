@@ -97,7 +97,7 @@ EXEC dbms_java.grant_permission('SCOTT','SYS:java.io.FilePermission','<<ALL FILE
 
 **Key insight**: Any application function that reads stored data and uses it in a new DB query is a second-order candidate. Review: password change, profile update, admin action on user data.
 
-When the second-order sink is an `UPDATE`, first establish whether the stored payload can modify the target row's password or role, whether stacked statements are accepted, or whether changing one field alters login/session state. Do not assume the writable columns from one working field; confirm the constructed `SET`/`WHERE` shape. Blind extraction of a long hash is a fallback only after proving the value is usable or crackable.
+When the second-order sink is an `UPDATE`, first establish whether the stored payload can modify the target row's password or role, whether stacked statements are accepted, or whether changing one field alters login/session state. Do not assume the writable columns from one working field; confirm the constructed `SET`/`WHERE` shape. If a stored username changes your own row, a target-prefixed comment (`admin'#`) exercises the same write on the target row; finish through the application's login/reset flow instead of extracting the target hash. Blind extraction of a long hash is a fallback only after proving the value is usable or crackable.
 
 ---
 

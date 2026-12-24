@@ -16,7 +16,7 @@
     },
     {
       "skill": "sqli-sql-injection",
-      "tokens": 849
+      "tokens": 943
     },
     {
       "skill": "api-sec",
@@ -2390,7 +2390,7 @@
     },
     {
       "path": "solve/references/evidence-state.md",
-      "tokens": 739
+      "tokens": 775
     },
     {
       "path": "solve/references/executable-models.md",
@@ -2414,7 +2414,7 @@
     },
     {
       "path": "solve/references/time-budget.md",
-      "tokens": 1029
+      "tokens": 1226
     },
     {
       "path": "solve/references/tool-contracts.md",
@@ -2426,7 +2426,7 @@
     },
     {
       "path": "sqli-sql-injection/SKILL.md",
-      "tokens": 849
+      "tokens": 943
     },
     {
       "path": "sqli-sql-injection/SQLMAP_ADVANCED.md",
@@ -2438,7 +2438,7 @@
     },
     {
       "path": "sqli-sql-injection/references/02-out-of-band-oob-exfiltration-critical.md",
-      "tokens": 1829
+      "tokens": 1870
     },
     {
       "path": "sqli-sql-injection/references/03-waf-bypass-matrix.md",
@@ -2446,7 +2446,7 @@
     },
     {
       "path": "sqli-sql-injection/references/diagnostics.md",
-      "tokens": 897
+      "tokens": 975
     },
     {
       "path": "sqli-sql-injection/references/worked-cases.md",

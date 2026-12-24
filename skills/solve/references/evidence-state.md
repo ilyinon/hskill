@@ -28,7 +28,9 @@ missing dependency. Negative results also depend on the baseline, valid tool
 operation, and tested conditions. Mark settled facts explicitly, including any
 condition that would invalidate them, and record probes that mutate shared state
 such as database rows or sessions. After compaction, do not re-test a settled
-fact unless its condition changed.
+fact unless its condition changed. When a blocker's cause changes (for example
+connection refused → explicit unauthorized IP), update the record before further
+probes; stale blocker text causes more retries after compaction.
 
 For a puzzle answer, record the artifact hash, task page, exact validator input,
 input format (raw or wrapped), and verbatim verdict in the task's working

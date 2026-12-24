@@ -40,6 +40,22 @@ connection reset, 429, or 5xx, retry at most twice with exponential backoff
 still fail after retries, stop the sweep, save progress, and reassess instead
 of adding load.
 
+## Access revoked or target down
+
+Classify the failure before retrying. `Connection refused` or `no route to host`
+means the service or port is down, not rate limiting; HTTP 429/503 or timeouts
+suggest throttling. When a port refuses, one request to the base host or another
+service port may return an explicit denial (for example "IP is not authorized"
+or "authenticate first").
+
+On an explicit authorization or access denial, stop retrying: no sleep loops,
+background retry daemons, or proxy/alternate-IP variants. Record the exact
+server message in `work/NOTES.md`, state the blocker, and stop instead of
+searching public writeups or repositories for the solution. Do not search the
+filesystem or environment for credentials or sessions unless the task supplies
+or authorizes them. At most one bounded retry after a short pause is allowed for
+an unexplained transient failure; a retry loop is not a wait.
+
 ## Wait for completion within a deadline
 
 Run the job with an enforced wall-clock deadline and send progress to a log.
