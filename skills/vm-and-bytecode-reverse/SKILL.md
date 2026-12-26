@@ -23,6 +23,11 @@ the response. A solver timeout after one retry closes the solver branch: inspect
 protocol/session/resume edge cases or use the live baseline. Do not reconstruct
 the whole PRNG or solver offline while the service is reachable.
 
+If reversing identifies a PRNG/LCG and the goal is state or next-output
+prediction, hand off to [symmetric-cipher-attacks](../symmetric-cipher-attacks/SKILL.md)
+diagnostics and [lattice-crypto-attacks](../lattice-crypto-attacks/SKILL.md);
+do not hand-roll repeated SMT or lattice encodings in the reversing branch.
+
 ## Evidence and limits
 
 Reconstructed semantics explain the observed execution and recovered inputs work in the original program.

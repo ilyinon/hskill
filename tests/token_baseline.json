@@ -1,6 +1,6 @@
 {
   "skills": 110,
-  "markdown_files": 641,
+  "markdown_files": 642,
   "full_yaml_validation": true,
   "errors": [],
   "warnings": [],
@@ -8,7 +8,7 @@
   "entry_tokens": [
     {
       "skill": "solve",
-      "tokens": 1598
+      "tokens": 1596
     },
     {
       "skill": "sqli-sql-injection",
@@ -75,6 +75,14 @@
       "tokens": 589
     },
     {
+      "skill": "symmetric-cipher-attacks",
+      "tokens": 584
+    },
+    {
+      "skill": "vm-and-bytecode-reverse",
+      "tokens": 584
+    },
+    {
       "skill": "deserialization-insecure",
       "tokens": 576
     },
@@ -115,19 +123,11 @@
       "tokens": 510
     },
     {
-      "skill": "symmetric-cipher-attacks",
-      "tokens": 508
-    },
-    {
       "skill": "steganography-techniques",
       "tokens": 506
     },
     {
       "skill": "idor-broken-object-authorization",
-      "tokens": 503
-    },
-    {
-      "skill": "vm-and-bytecode-reverse",
       "tokens": 503
     },
     {
@@ -2354,15 +2354,15 @@
     },
     {
       "path": "solve/ROUTING.md",
-      "tokens": 1455
+      "tokens": 1479
     },
     {
       "path": "solve/SKILL.md",
-      "tokens": 1598
+      "tokens": 1596
     },
     {
       "path": "solve/SOLVING.md",
-      "tokens": 1210
+      "tokens": 1299
     },
     {
       "path": "solve/SOURCE_LEAK.md",
@@ -2414,7 +2414,7 @@
     },
     {
       "path": "solve/references/time-budget.md",
-      "tokens": 1428
+      "tokens": 1550
     },
     {
       "path": "solve/references/tool-contracts.md",
@@ -2614,11 +2614,11 @@
     },
     {
       "path": "symmetric-cipher-attacks/BLOCK_CIPHER_ATTACKS.md",
-      "tokens": 3409
+      "tokens": 3516
     },
     {
       "path": "symmetric-cipher-attacks/SKILL.md",
-      "tokens": 508
+      "tokens": 584
     },
     {
       "path": "symmetric-cipher-attacks/references/01-padding-oracle-attack-cbc-mode.md",
@@ -2631,6 +2631,10 @@
     {
       "path": "symmetric-cipher-attacks/references/03-meet-in-the-middle.md",
       "tokens": 906
+    },
+    {
+      "path": "symmetric-cipher-attacks/references/04-truncated-lcg-recovery.md",
+      "tokens": 1117
     },
     {
       "path": "symmetric-cipher-attacks/references/diagnostics.md",
@@ -2762,7 +2766,7 @@
     },
     {
       "path": "vm-and-bytecode-reverse/SKILL.md",
-      "tokens": 503
+      "tokens": 584
     },
     {
       "path": "vm-and-bytecode-reverse/references/01-custom-vm-identification.md",

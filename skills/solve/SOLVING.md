@@ -38,6 +38,13 @@ of the target. When a live service is available, prefer one small live
 observation over another local hypothesis. If the local model and live behavior
 disagree, update the model; do not continue defending it.
 
+Rewriting the same solver or encoding (bit-vector, integer-linear, lattice,
+MILP, or SMT) without a new observation is the same branch, not a new
+hypothesis. Cap it at two or three formulations or ten minutes; validate
+against a known synthetic seed trace and a withheld next observation before
+applying it to target data. If still unverified, stop and use the reviewed
+reference method or collect new observations.
+
 ## Interpret failure before retrying
 
 | Failure | What it supports | Next action |

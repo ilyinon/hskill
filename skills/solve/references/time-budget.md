@@ -113,6 +113,15 @@ service, make one minimal live request/connection or close the branch. Two
 compactions on the same branch, or a solver timeout after one retry, are stop
 signals. Compaction does not reset the gate.
 
+Treat a state-recovery solver as one branch too: rewriting bit-vector,
+integer-linear, lattice, MILP, or SMT encodings of the same unexplained state
+without a new observation is not a new hypothesis. Cap it at two or three
+formulations or ten minutes without a verified recovery on a known synthetic
+seed trace, then use the reviewed reference method, collect more consecutive
+observations from the same stream/session, or switch approach. Do not tune a
+solver only on a synthetic trace when a live capture is available, and do not
+discard the next observation at a capture boundary.
+
 Cap writeup and RAG search like any job: one query per engine, one or two
 engines, short timeouts; two generic-result searches for the same hypothesis
 mean fall back to the supplied config and local analysis. Do not repeat the

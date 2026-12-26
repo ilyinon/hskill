@@ -5,7 +5,7 @@ description: Plan and perform scoped security assessments, code audits, and inci
 
 # Solve
 
-Use this as the shared entry point. Read only the branch needed for the current task.
+Read only the branch needed for the current task.
 
 ## Scope and evidence
 
@@ -35,11 +35,11 @@ Use this as the shared entry point. Read only the branch needed for the current 
 | Broad assessment coverage | [Test matrix](./TEST_MATRIX.md), limited to observed surfaces and requested coverage |
 | Requested report or finding ready to preserve | Relevant template in [evidence/report](./EVIDENCE_REPORT.md) |
 
-Known topics may bypass routers and engagement documents. Load catalogs and version tables only when prerequisites match; shared rules above still apply.
+Known topics may bypass routers; load catalogs only when prerequisites match. Shared rules still apply.
 
 ## Knowledge lookup
 
-When the task names a known product, protocol, vulnerability class, or failure mode (for example SQL injection, filter bypass, WAF, or SSRF), first run one targeted `search_infosec` query using observed technology and conditions, then choose the matching local playbook. If MCP is unavailable, use the declared RAG CLI with the same query. Treat chunks as hypotheses, fetch one when details matter, and keep local evidence authoritative. When stuck, run one new targeted query. Do not repeat searches after compaction or replace a local check with a generic result.
+When the task names a known product, protocol, vulnerability class, or failure mode, first run one targeted `search_infosec` query using observed technology and conditions, then choose the matching local playbook. If MCP is unavailable, use the declared RAG CLI with the same query. Treat chunks as hypotheses, fetch one when details matter, and keep local evidence authoritative. When stuck, run one new targeted query. Do not repeat searches after compaction or replace a local check with a generic result.
 
 ## Work loop
 
@@ -53,14 +53,15 @@ Follow a partial chain when the next check can change the conclusion within scop
 
 Keep a compact record in `work/NOTES.md` (create `work/` if absent): scope, known facts, hypotheses, tried checks, evidence locations, next action. Small tasks may keep it in-conversation. After compaction, read it first and repeat expensive recon only for uncovered gaps. Match the final answer to the requested deliverable.
 
-Keep bulk tool output (disassembly, dumps, logs, pcaps, large responses) in files and extract answers from it locally; load only decision-changing slices into the conversation. See [context budget](./references/context-budget.md).
+Keep bulk output (disassembly, dumps, logs, pcaps, large responses) in files and extract answers locally; load only decision-changing slices into the conversation. See [context budget](./references/context-budget.md).
 
 ## Hard budget
 
-Apply these limits immediately; no linked document is required to activate them. Read the matching playbook before active testing, and [time budget](./references/time-budget.md) only for pricing details.
+Apply these limits immediately; no linked document is required. Read the matching playbook before active testing; [time budget](./references/time-budget.md) is only for pricing details.
 
 - Before any batch, sweep, or oracle loop, measure one request and set an enforced deadline. Cap each branch or job at **5 minutes or 100 requests**, whichever comes first. Prefer binary search or the shortest validation path over serial enumeration. Use one persistent HTTP client with paced, backed-off retries, never a separate `curl`+`grep` per probe.
 - Stop the branch after **3 equivalent probes of one primitive** or **5 minutes without a new decision-changing fact**. A recovered password or token is a validation-string candidate even without flag formatting; submit it once before searching more fields or nodes.
 - Run an expensive wait as one blocking command with a deadline; poll background jobs in seconds, not minutes. At the cap, record what remains untested and switch approach or finish the report.
+- Compaction does not reset a branch: update `work/NOTES.md` first. Rewriting one solver or encoding for the same state is the same branch.
 
 When stuck, use topic diagnostics or the relevant part of [solving decisions](./SOLVING.md).
