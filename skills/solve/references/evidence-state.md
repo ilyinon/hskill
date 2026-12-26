@@ -30,7 +30,10 @@ condition that would invalidate them, and record probes that mutate shared state
 such as database rows or sessions. After compaction, do not re-test a settled
 fact unless its condition changed. When a blocker's cause changes (for example
 connection refused → explicit unauthorized IP), update the record before further
-probes; stale blocker text causes more retries after compaction.
+probes; stale blocker text causes more retries after compaction. Record each
+active branch's attempt budget and closed branches with their evidence before a
+long or compaction-prone step. Compaction is a reorientation, not a new attempt
+budget; resume the recorded next check instead of reopening a closed branch.
 
 For a puzzle answer, record the artifact hash, task page, exact validator input,
 input format (raw or wrapped), and verbatim verdict in the task's working

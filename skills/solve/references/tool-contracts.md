@@ -49,7 +49,11 @@ independent cookie jar per identity, and parse the specific result field rather
 than the whole response: payload reflection can create false positives. If one
 client transport hangs, switch to a known working transport before debugging the
 payload. Background scripts need a waited session or a supervisor with a log and
-exit status; do not assume they survive the shell that started them.
+exit status; do not assume they survive the shell that started them. When a
+command returns `Process running with session ID`, treat it as an open job:
+finish it with one blocking wait to a deadline (or stop it) before starting
+another probe. Use `python -u` or flush progress so waits reflect real work;
+repeated empty `write_stdin` or status polls are not progress.
 
 Tool arguments typed as integers (session IDs, timeouts, counts) must be
 serialized as JSON integers, not floats; after an `invalid type: floating point`

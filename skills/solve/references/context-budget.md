@@ -60,7 +60,10 @@ empty slice is inconclusive.
 Same shape: capture to file (`tcpdump -w`, `curl -o`, tool output
 redirection), then filter/aggregate (`jq`, `tshark -Y`, `awk` counts) and load
 only the matching records. A 12 KB response body is quoted only when its exact
-bytes are the finding.
+bytes are the finding. Do not `cat` or `sed` a saved HTML/JS/JSON body into the
+conversation even after redirecting it: extract only paths, keys, counts, or a
+matching slice with `rg`, `jq`, or a small parser, and re-read the artifact only
+for that narrow question after compaction.
 
 Parse CSV/TSV logs with a real parser (Python's `csv` module), not `awk -F,`
 or regex field splits: a quoted field containing the delimiter shifts every

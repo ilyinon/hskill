@@ -102,6 +102,11 @@ A primitive is the mechanism, not one candidate name: three `404`s across
 different paths mean stop that enumeration, and do not rerun it after a
 context compaction. Record the dead end in `work/NOTES.md`.
 
+Treat PRNG or token reverse engineering as one such branch: after two or three
+standard constructions or five minutes without a new target observation, close
+it and try another surface. A new seed, salt, or payload variant is not a new
+hypothesis, and compaction does not reset the branch cap.
+
 Cap writeup and RAG search like any job: one query per engine, one or two
 engines, short timeouts; two generic-result searches for the same hypothesis
 mean fall back to the supplied config and local analysis. Do not repeat the

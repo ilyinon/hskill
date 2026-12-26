@@ -53,6 +53,8 @@ Alive ≠ grind the form. Captcha OCR, slider farms, and login-box dictionaries 
 
 Form checks that are in-scope for mapping (once, then stop): empty password, skip-password step, extra fields on the login API (`tenant` / `corpId` / `moduleId`), business paths already visible next to the form (list / detail / stats). Username and password boxes are not business parameters.
 
+Before deep auth or token analysis, run one quick route check (one request each, no directory brute): `/robots.txt`, `/sitemap.xml`, `/.well-known/`, routes named in HTML/JS, and any observed `/admin`, `/flag`, or debug route. A 200/403/redirect is inventory; a response exposing a recipe, route map, or cache marker becomes the next surface. Do not reverse a deterministic-looking token until this short inventory has run.
+
 ### 3. Inventory from the application
 
 **Frontend present:** open a business page → collect scripts (including async chunks and sourcemaps) → extract APIs **and keys** → capture traffic to fill gaps → persist endpoints and keys in the local evidence store.

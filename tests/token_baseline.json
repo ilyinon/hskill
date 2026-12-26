@@ -706,7 +706,7 @@
     },
     {
       "path": "attack-surface-mapping/references/02-fast-path.md",
-      "tokens": 1615
+      "tokens": 1712
     },
     {
       "path": "attack-surface-mapping/references/03-handoff.md",
@@ -2382,7 +2382,7 @@
     },
     {
       "path": "solve/references/context-budget.md",
-      "tokens": 722
+      "tokens": 789
     },
     {
       "path": "solve/references/ephemeral-instances.md",
@@ -2390,7 +2390,7 @@
     },
     {
       "path": "solve/references/evidence-state.md",
-      "tokens": 775
+      "tokens": 826
     },
     {
       "path": "solve/references/executable-models.md",
@@ -2414,11 +2414,11 @@
     },
     {
       "path": "solve/references/time-budget.md",
-      "tokens": 1290
+      "tokens": 1353
     },
     {
       "path": "solve/references/tool-contracts.md",
-      "tokens": 649
+      "tokens": 718
     },
     {
       "path": "sqli-sql-injection/SCENARIOS.md",
