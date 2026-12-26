@@ -33,6 +33,11 @@ For changing inputs or context resets, keep an
 [evidence state](references/evidence-state.md). Challenge consequential conclusions
 with a plausible alternative using a [refutation pass](references/refutation.md).
 
+A local simulator, decompilation, or solver result is a model, not an observation
+of the target. When a live service is available, prefer one small live
+observation over another local hypothesis. If the local model and live behavior
+disagree, update the model; do not continue defending it.
+
 ## Interpret failure before retrying
 
 | Failure | What it supports | Next action |

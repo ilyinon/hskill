@@ -107,6 +107,12 @@ standard constructions or five minutes without a new target observation, close
 it and try another surface. A new seed, salt, or payload variant is not a new
 hypothesis, and compaction does not reset the branch cap.
 
+For a live-service lab, local reverse engineering is a bounded branch: after
+10 minutes or ~10 local analysis calls without a new observation from the
+service, make one minimal live request/connection or close the branch. Two
+compactions on the same branch, or a solver timeout after one retry, are stop
+signals. Compaction does not reset the gate.
+
 Cap writeup and RAG search like any job: one query per engine, one or two
 engines, short timeouts; two generic-result searches for the same hypothesis
 mean fall back to the supplied config and local analysis. Do not repeat the

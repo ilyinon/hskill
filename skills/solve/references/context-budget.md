@@ -21,6 +21,10 @@ full artifact to `work/`, use bounded producers/filters (`rg -m`, `head -c`, or
 the tool's output limit), and print only a decision-changing summary. Do not
 rely on truncation after a large `cat`, `sed`, `find`, or HTML dump.
 
+For WAT, decompiler output, or large source, save the artifact once and reopen
+only fixed line slices with `rg`/`nl`/`sed -n 'N,Mp'`; do not `cat` or reread the
+whole artifact after compaction.
+
 ## Binary / firmware analysis
 
 ```sh

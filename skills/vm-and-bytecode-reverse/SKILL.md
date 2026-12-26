@@ -14,6 +14,15 @@ description: >-
 - Map opcode operands, widths, side effects, control flow, and I/O
 - Extract the program and verify a small disassembler/emulator against native traces.
 
+## Live service discipline
+
+When the task supplies a server archive and a live endpoint, local reverse
+engineering is a hypothesis, not a result. Spend at most 10 minutes or ~10 local
+probes mapping the protocol, then make one harmless live connection and record
+the response. A solver timeout after one retry closes the solver branch: inspect
+protocol/session/resume edge cases or use the live baseline. Do not reconstruct
+the whole PRNG or solver offline while the service is reachable.
+
 ## Evidence and limits
 
 Reconstructed semantics explain the observed execution and recovered inputs work in the original program.

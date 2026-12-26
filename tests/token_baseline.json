@@ -127,6 +127,10 @@
       "tokens": 503
     },
     {
+      "skill": "vm-and-bytecode-reverse",
+      "tokens": 503
+    },
+    {
       "skill": "api-authorization-and-bola",
       "tokens": 502
     },
@@ -368,10 +372,6 @@
     },
     {
       "skill": "401-403-bypass-techniques",
-      "tokens": 403
-    },
-    {
-      "skill": "vm-and-bytecode-reverse",
       "tokens": 403
     },
     {
@@ -2362,7 +2362,7 @@
     },
     {
       "path": "solve/SOLVING.md",
-      "tokens": 1147
+      "tokens": 1210
     },
     {
       "path": "solve/SOURCE_LEAK.md",
@@ -2382,7 +2382,7 @@
     },
     {
       "path": "solve/references/context-budget.md",
-      "tokens": 789
+      "tokens": 847
     },
     {
       "path": "solve/references/ephemeral-instances.md",
@@ -2390,7 +2390,7 @@
     },
     {
       "path": "solve/references/evidence-state.md",
-      "tokens": 826
+      "tokens": 865
     },
     {
       "path": "solve/references/executable-models.md",
@@ -2414,7 +2414,7 @@
     },
     {
       "path": "solve/references/time-budget.md",
-      "tokens": 1353
+      "tokens": 1428
     },
     {
       "path": "solve/references/tool-contracts.md",
@@ -2762,7 +2762,7 @@
     },
     {
       "path": "vm-and-bytecode-reverse/SKILL.md",
-      "tokens": 403
+      "tokens": 503
     },
     {
       "path": "vm-and-bytecode-reverse/references/01-custom-vm-identification.md",
